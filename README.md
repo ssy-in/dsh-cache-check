@@ -2,7 +2,7 @@
 
 [![Version](https://img.shields.io/badge/version-1.1.0-405cf5)](https://github.com/ssy-in/dsh-cache-check/tree/v1.1.0) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-**开工前，先测 API 线路的缓存表现。** 在 DeepSeek Harness 侧栏，用同一套五轮小游戏开发对话横向比较不同线路与模型的缓存命中率、延迟和费用估算。
+**开工前，先测 API 线路的缓存率和智商表现。** 在 DeepSeek Harness 侧栏，用同一套五轮小游戏开发对话横向比较不同线路与模型的缓存命中率、延迟和费用估算，还能勾选鹈鹕测试模型智商。
 
 [English](#english) · [界面与使用说明](docs/DETAIL.md) · [版本说明](CHANGELOG.md)
 
