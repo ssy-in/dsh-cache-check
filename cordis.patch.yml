@@ -1,0 +1,3 @@
+- insert:
+    - id: 'dsh-cache-check:plugin'
+      name: 'dsh-cache-check'

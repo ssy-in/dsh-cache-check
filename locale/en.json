@@ -1,0 +1,1 @@
+{"meta":{"title":"Cache Check & Pelican Test","description":"Compare cache hit rates, latency and estimated costs across models and endpoints using five rounds of coding prompts. The optional pelican SVG test adds one request per model.","detail":"docs/DETAIL.md"}}

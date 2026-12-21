@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="title desc">
+  <title id="title">A pelican riding a bicycle</title>
+  <desc id="desc">A friendly pelican rides a blue bicycle under a sunny sky.</desc>
+  <rect width="800" height="500" fill="#dff3ff"/>
+  <circle cx="680" cy="92" r="48" fill="#ffd45c"/>
+  <path d="M0 390 Q180 330 360 390 T800 380 V500 H0Z" fill="#9bd17b"/>
+  <path d="M0 430 Q200 385 420 430 T800 420 V500 H0Z" fill="#75b85c"/>
+  <g fill="none" stroke="#263746" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="220" cy="390" r="70" fill="#e9f5ff"/>
+    <circle cx="520" cy="390" r="70" fill="#e9f5ff"/>
+    <path d="M220 390 L325 275 L430 390 L220 390 L520 390 L430 275 L325 275"/>
+    <path d="M325 275 L305 245 M305 245 L350 245"/>
+    <path d="M430 275 L455 238 L490 238"/>
+  </g>
+  <g stroke="#263746" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M322 275 Q360 245 410 270" fill="none"/>
+    <path d="M322 275 L285 220" fill="none"/>
+    <path d="M430 390 L470 350" fill="none"/>
+  </g>
+  <g>
+    <path d="M340 245 Q320 150 380 105 Q440 62 500 122 Q530 155 514 220 L470 286 Q420 315 370 286Z" fill="#f7fbff" stroke="#263746" stroke-width="8"/>
+    <path d="M377 124 Q420 75 472 120 Q500 145 492 192 L458 178 Q430 145 377 160Z" fill="#b9d5e8"/>
+    <ellipse cx="458" cy="147" rx="11" ry="14" fill="#263746"/>
+    <path d="M485 160 Q585 150 630 184 Q585 228 480 202Z" fill="#f2a34a" stroke="#263746" stroke-width="8"/>
+    <path d="M500 185 Q570 190 622 184" fill="none" stroke="#c8752c" stroke-width="5"/>
+    <path d="M385 270 Q425 300 470 275" fill="none" stroke="#263746" stroke-width="8"/>
+    <path d="M382 286 L345 330 M470 280 L500 330" fill="none" stroke="#f2a34a" stroke-width="12"/>
+    <path d="M345 330 L320 365 M500 330 L535 360" fill="none" stroke="#263746" stroke-width="8"/>
+  </g>
+  <g fill="#ffffff" stroke="#263746" stroke-width="7">
+    <path d="M110 115 Q145 80 180 115 Q145 150 110 115Z"/>
+    <path d="M170 80 Q205 45 240 80 Q205 115 170 80Z"/>
+  </g>
+  <text x="32" y="465" font-family="sans-serif" font-size="22" fill="#263746">SVG capability test · pelican riding a bicycle</text>
+</svg>
