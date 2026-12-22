@@ -1,6 +1,6 @@
 {
   "name": "dsh-cache-check",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Compare cache hit rates across models with five-round probes and an optional pelican SVG test.",
   "repository": { "type": "git", "url": "git+https://github.com/ssy-in/dsh-cache-check.git" },
   "keywords": ["deepseek-harness", "cache", "chat-completions", "telemetry"],
@@ -15,7 +15,7 @@
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg"
   },
-  "files": ["index.js", "client.js", "background.js", "cordis.patch.yml", "locale/*.json", "docs", "CHANGELOG.md", "icon.svg"],
+  "files": ["index.js", "client.js", "background.js", "cordis.patch.yml", "locale/*.json", "docs/DETAIL.md", "docs/pelican-bicycle.svg", "docs/v120-*.png", "CHANGELOG.md", "icon.svg"],
   "dsh": {
     "bundle": { "patch": "./cordis.patch.yml" },
     "client": { "platform": "web", "immediately": true }

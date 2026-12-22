@@ -109,7 +109,9 @@ export function apply(ctx) {
     const cached = usage?.prompt_tokens_details?.cached_tokens ?? usage?.input_tokens_details?.cached_tokens ?? usage?.prompt_cache_hit_tokens;
     results.push({ ...row, status: response.status, elapsedMs: Date.now() - started,
       usage: safeUsage, cachedTokens: typeof cached === 'number' ? cached : null,
-      hasResponse: Array.isArray(data?.choices) && data.choices.length > 0,
+      // A one-token reasoning probe may end at its length limit without visible text.
+      hasResponse: Array.isArray(data?.choices) && data.choices.some(c=>c?.finish_reason==='length'||
+        [c?.message?.content,c?.message?.reasoning_content,c?.text].some(v=>typeof v==='string'?!!v.trim():Array.isArray(v)&&v.some(p=>typeof p?.text==='string'&&p.text.trim()))),
       ...(job.svgMode?{svgContent:(typeof content==='string'?content:Array.isArray(content)?content.map(part=>typeof part?.text==='string'?part.text:'').join(''):'').slice(0,200001)}:{}),
       error: auth?'认证失败，请检查本组 Key':funds?'余额或额度不足':missing?`模型「${job.model}」不存在或不支持`:incompatible?`模型「${job.model}」参数不兼容：${param||'请求参数'}${param==='reasoning_effort'?'，可选不指定':''}`:response.status===429?'请求限流，已停止，请稍后再试':!response.ok||data?.error?`HTTP ${response.status}（请检查接口或额度）`:!data?'上游未返回有效 JSON':null });
   } catch (error) {

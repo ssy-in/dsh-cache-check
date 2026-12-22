@@ -1,30 +1,31 @@
 # DSH Cache Check
 
-[![Version](https://img.shields.io/badge/version-1.1.0-405cf5)](https://github.com/ssy-in/dsh-cache-check/tree/v1.1.0) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+**在 DeepSeek Harness 左侧提供缓存线路测试面板，快速比较多个模型的缓存命中率和鹈鹕智商测试，帮助你在开工前选择更适合当前长上下文任务的线路。**
 
-**开工前，先测 API 线路的缓存率和智商表现。** 在 DeepSeek Harness 侧栏，用同一套五轮小游戏开发对话横向比较不同线路与模型的缓存命中率、延迟和费用估算，还能勾选鹈鹕测试模型智商。
+A cache-route testing panel in the DeepSeek Harness sidebar. Quickly compare cache hit rates and pelican intelligence test results across models to choose a route suited to your long-context work before getting started.
 
-[English](#english) · [界面与使用说明](docs/DETAIL.md) · [版本说明](CHANGELOG.md)
+![线路推荐与模型对比 · Route recommendations and model comparison · Demo data](docs/v120-dashboard.png)
 
-![缓存测试面板](docs/preview-dashboard.png)
+[测试结果 · Results](docs/v120-results.png)　/　[线路设置 · Settings](docs/v120-settings.png)　/　[使用指南 · Guide](docs/DETAIL.md)　/　[v1.2.0 · Release notes](CHANGELOG.md)
 
-## 快速开始
+## 开工前看这三项 · What to compare
 
-1. 在 DSH 插件安装入口输入 `github:ssy-in/dsh-cache-check`，安装后打开侧栏里的「缓存率测试 + 鹈鹕智商测试」。
-2. 添加 OpenAI 兼容 Chat Completions 接口，填写 API Key，选择分组、模型和节奏。
-3. 运行五轮测试，对比缓存表现；通过「五轮详情」查看明细，用「账单核对」核对缺失统计。鹈鹕测试是可选项，每个模型额外请求一次，可把认可的生成图保存为同模型参考图。
+| | 中文 | English |
+| :--- | :--- | :--- |
+| **缓存 · Cache** | 用同一段五轮小游戏开发对话，区分连续追问和原样重复的命中率。 | Run the same five-round coding task to compare follow-up cache hits with exact repeats. |
+| **选线 · Routes** | 看本次表现和近 24 小时稳定性，按预计用量对比费用。 | Compare the latest run with 24-hour stability and estimate costs for your workload. |
+| **鹈鹕 · Pelican** | 让模型画一只骑自行车的鹈鹕，与参考图并排看。只做目测，不打智力分。 | Compare a model’s SVG of a cycling pelican with a reference image. It’s a visual check, not an IQ score. |
 
-## 数据、费用与限制
+## 安装 · Install
 
-- 测试请求和 Key 发送到你配置的服务商，可能产生费用。建议使用有额度限制的专用 Key。核对价格可能访问 OpenAI 或 DeepSeek 官方文档；OpenAI 查询地址包含型号，不携带 Key。
-- Key 在当前 DSH 浏览器的 localStorage 中明文保存；配置和历史也存在本地，参考图存在 IndexedDB。清理站点数据会移除这些记录。
-- 命中率取决于上游返回的缓存统计；缺少字段不等于零。费用是估算，不替代服务商账单。
-- 鹈鹕测试用于目测 SVG 生成效果，不是智力评分。单次最多等待 300 秒，输出上限 8192 Token；预览会过滤脚本和外部资源。
+在 DeepSeek Harness 插件管理器中输入以下地址。安装后打开侧栏，添加兼容 OpenAI Chat Completions 的接口，填入分组 API Key，选择模型并开始测试。
 
-## English
+Enter this address in the DeepSeek Harness plugin manager. Open the sidebar, add an OpenAI-compatible Chat Completions endpoint, enter the group’s API key and select models to test.
 
-**Compare API routes before starting a long-context task.** DSH Cache Check runs the same five-round coding conversation against your OpenAI-compatible endpoints. Compare cache hits, latency and estimated costs, then open individual rounds or reconcile missing usage with billing records. The optional pelican SVG test adds one potentially billable request per model and is a visual comparison, not an intelligence score.
+```text
+github:ssy-in/dsh-cache-check
+```
 
-Install using `github:ssy-in/dsh-cache-check` in the DeepSeek Harness plugin manager, then open the sidebar panel. Requests and API keys go to your configured endpoints. Keys are stored in plain text in the current browser's localStorage; reference images are stored in IndexedDB. Price checks may access OpenAI or DeepSeek documentation without your key and may include the model ID. Missing cache statistics are not treated as zero by default.
+**费用与密钥**　每条线路每个模型默认请求 5 次，手动开启鹈鹕测试再加 1 次。请求可能计费，以服务商账单为准。获取模型列表和测试时，Key 会发往配置的服务商，并以明文保存在当前浏览器的 localStorage 中。建议使用限额专用 Key。
 
-[Interface and usage guide](docs/DETAIL.md) · [Release notes](CHANGELOG.md)
+**Costs & keys**　Each model on each route uses five requests, plus one if you enable Pelican. Requests may incur charges; your provider’s bill is authoritative. Model listing and tests send your key to the configured provider. Keys are stored in plain text in browser localStorage. Use a dedicated key with a spending limit.
