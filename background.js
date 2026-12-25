@@ -4,6 +4,7 @@ import {setTimeout as sleep} from 'node:timers/promises';
 // Only public snapshots survive completion. Never store credentials or prompts in them.
 export function scheduler(signal,request,validate,pause=sleep){
   const active=new Map(),finished=new Map(),seen=new Map();
+  const serverEpoch=randomUUID();let snapshotSeq=0;
   // Active and unacknowledged submissions never expire. Only trim receipts after ack.
   function trimReceipts(){
     const cutoff=Date.now()-86400000;
@@ -47,7 +48,8 @@ export function scheduler(signal,request,validate,pause=sleep){
       slots.push({until:time-now,origin:t.origin,link:t.link});
     }
     progress.remainingMs=Math.round(Math.max(0,...slots.map(r=>r.until))+svgTime);
-    return {progress,tasks:[...live,...[...finished.values()].filter(t=>t.owner===owner)].map(t=>t.view)};
+    const seq=++snapshotSeq;
+    return {serverEpoch,progress,tasks:[...live,...[...finished.values()].filter(t=>t.owner===owner)].map(t=>({...t.view,serverEpoch,snapshotSeq:seq}))};
   }
   function end(t,state,reason){
     if(!active.delete(t.view.id))return;
@@ -115,15 +117,19 @@ export function scheduler(signal,request,validate,pause=sleep){
     const bad=t.view.results.find(r=>r.error||!r.hasResponse);
     end(t,'done',bad?(bad.error||'部分请求失败'):'');
   }
+  const drawing=job=>({...job,svgMode:true,messages:[{role:'user',content:'Generate an SVG of a pelican riding a bicycle'}],caseName:job.title+' / 鹈鹕测试'});
   async function svg(t){
     const {view:v,controller}=t;
     controller.signal.throwIfAborted();
     const result=v.svgResults.find(r=>r.status==='pending'),job=t.jobs.find(j=>j.id===result.id);
     v.model=job.model;result.startedAt=Date.now();
-    const row=await request({...job,svgMode:true,messages:[{role:'user',content:'Generate an SVG of a pelican riding a bicycle'}],caseName:job.title+' / 鹈鹕测试'},controller);
+    const row=await request(drawing(job),controller);
     controller.signal.throwIfAborted();
     observe(t.batch,'svgMean',Date.now()-result.startedAt);v.completedRequests++;
-    Object.assign(result,{status:row.error?'failed':row.svgContent?'received':'missing',svgContent:row.svgContent||'',error:row.error||(!row.svgContent?'模型未返回文字 SVG':null)});
+    const issue=row.error?null:row.svgIssue||(!row.svgContent?'blank':null);
+    const error=row.error||(issue==='oversize'?'返回内容超过 200000 字符':issue==='filtered'?'上游拦截了输出':!row.svgContent?(issue==='length'?'达到输出上限，未返回 SVG':'模型未返回文字 SVG'):null);
+    const output=row.usage?.completion_tokens??row.usage?.output_tokens;
+    Object.assign(result,{elapsedMs:row.elapsedMs??Date.now()-result.startedAt,outputTokens:Number.isSafeInteger(output)&&output>=0?output:null,status:row.error?'failed':error?'missing':'received',svgContent:error?'':row.svgContent,svgIssue:issue,error});
     if(limited(t,row,job.title+' · '+(row.error||'SVG 请求失败')))return;
     if(v.svgResults.some(r=>r.status==='pending')){v.state='queued';v.model='';}else finish(t);
   }
@@ -154,24 +160,27 @@ export function scheduler(signal,request,validate,pause=sleep){
       const tasks=groups.map(g=>{
         if(typeof g.key!=='string'||!g.key||keys.has(g.key))throw Error('分组已在后台运行，请勿重复启动');
         keys.add(g.key);
-        if(!Array.isArray(g.jobs)||!g.jobs.length||![11,'pair'].includes(g.pace))throw Error('测试计划无效');
+        if(!Array.isArray(g.jobs)||!g.jobs.length||g.pace!==11||g.standard==='delay-pair-v1')throw Error('测试计划无效');
         if(g.svgTest!==undefined&&typeof g.svgTest!=='boolean')throw Error('SVG 测试标记无效');
+        const svgOnly=g.svgOnly===true;
+        if((g.svgOnly!==undefined&&typeof g.svgOnly!=='boolean')||(svgOnly&&(!g.svgTest||g.pace!==11||g.standard!=='pelican-v1'))||(!svgOnly&&g.standard==='pelican-v1'))throw Error('测试模式不一致');
         const origin=new URL(g.jobs[0].baseUrl).origin;
         const ids=new Set(),models=new Set();
         const jobs=g.jobs.map(j=>{
           if(ids.has(j.id)||models.has(j.model.trim()))throw Error('同组模型重复');
           ids.add(j.id);models.add(j.model.trim());
-          if(j.baseUrl!==g.jobs[0].baseUrl||j.key!==g.jobs[0].key||j.rounds.length!==(g.pace==='pair'?4:5))throw Error('分组参数不一致');
+          if(j.baseUrl!==g.jobs[0].baseUrl||j.key!==g.jobs[0].key||!Array.isArray(j.rounds)||j.rounds.length!==(svgOnly?0:5))throw Error('分组参数不一致');
           const rounds=j.rounds.map((r,i)=>{
             validate({jobs:[{...j,...r,reasoning_effort:g.effort}]});
-            if(++total>200||i&&!(g.pace==='pair'?[11,30].includes(r.wait):r.wait===g.pace))throw Error('请求数量或间隔无效');
+            if(++total>200||i&&r.wait!==g.pace)throw Error('请求数量或间隔无效');
             return {...r,wait:i?r.wait:0};
           });
-          const svgTest=g.svgTest===true&&g.pace!=='pair';
+          const svgTest=g.svgTest===true;
+          if(svgTest)validate({jobs:[drawing({...j,reasoning_effort:g.effort})]});
           if(svgTest&&++total>200)throw Error('请求数量超过 200');
           return {...j,rounds,svgMode:false,svgTest,reasoning_effort:g.effort};
         });
-        const view={phase:'cache',schedule:'interleaved-v1',skipped:0,id:randomUUID(),groupKey:g.key,name:g.name,pace:g.pace,effort:g.effort,standard:g.standard,five:g.pace!=='pair',svgTest:jobs.some(j=>j.svgTest),requests:jobs.reduce((n,j)=>n+j.rounds.length+(j.svgTest?1:0),0),completedRequests:0,results:[],svgResults:jobs.filter(j=>j.svgTest).map(j=>({id:j.id,model:j.model,title:j.title,status:'pending'})),stops:[],state:'queued',rate:g.rate,rates:g.rates,verified:g.verified};
+        const view={svgOnly,phase:svgOnly?'svg':'cache',schedule:'interleaved-v1',skipped:0,id:randomUUID(),groupKey:g.key,name:g.name,pace:g.pace,effort:g.effort,standard:g.standard,five:true,svgTest:jobs.some(j=>j.svgTest),requests:jobs.reduce((n,j)=>n+j.rounds.length+(j.svgTest?1:0),0),completedRequests:0,results:[],svgResults:jobs.filter(j=>j.svgTest).map(j=>({id:j.id,model:j.model,title:j.title,revision:j.revision||0,status:'pending'})),stops:[],state:'queued',rate:g.rate,rates:g.rates,verified:g.verified};
         const lanes=jobs.map(job=>({job,i:0,due:0,streak:0}));
         return {view,owner,origin,batch,lanes,link:g.key.split(':')[0],jobs,parallel:input.parallel===true,controller:new AbortController()};
       });
@@ -182,6 +191,7 @@ export function scheduler(signal,request,validate,pause=sleep){
     }else if(operation==='ack'){
       for(const id of input.ids){
         const task=finished.get(id);if(task?.owner!==owner)continue;
+        if(input.receipts&&!input.receipts.some(r=>r.id===id&&r.state===task.view.state&&r.rows===task.view.results.length&&r.completedRequests===task.view.completedRequests))continue;
         finished.delete(id);if(--task.batch.pending===0)task.batch.ackedAt=Date.now();
       }
       trimReceipts();

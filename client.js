@@ -24,16 +24,16 @@ window.__ModuleLoader__.load({
       '读取或迁移官方参考图失败：':'Could not read or migrate reference: ','图片或 SVG 文件不能超过 10 MB。':'Image or SVG must be 10 MB or smaller.','文件扩展名与 MIME 类型不匹配，请重新选择有效图片。':'File extension and MIME type do not match. Choose a valid image.','图片内容与文件类型不匹配或文件已损坏。':'Image content does not match its type or is damaged.','仅支持 MIME 与扩展名匹配的 PNG、JPG、JPEG 或 SVG。':'Only PNG, JPG, JPEG or SVG with matching extension and MIME type are supported.','SVG 内容无效或无法安全展示。':'SVG is invalid or cannot be displayed safely.','无法读取或保存所选文件：':'Could not read or save the selected file: ',
       '读取或迁移官方参考图失败：':'Could not load or migrate the reference image: ','鹈鹕测试 · ':'Pelican test · ','SVG 内容不完整或无法安全渲染':'SVG is incomplete or cannot be rendered safely','粘贴 ':'Paste ',' 的官方 SVG':' official SVG','官方价目表':'Official pricing','搜索官方价格':'Search official pricing',
       '后台任务 · ':'Background tasks · ','全部停止':'Stop all','停止本组':'Stop group','正在核价并提交后台任务，显示进度后即可关闭页面。':'Checking prices and starting tasks. You can close this page once progress appears.',
-      '缓存完整度 ':'Cache telemetry ','查看详情':'Details','删除整批':'Delete batch','删除本次模型记录':'Delete this model result','查看各轮 usage':'View usage by round','五轮详情':'Five-round details','等待时间对照 · 4 次':'Wait comparison · 4 runs','账单核对':'Billing check','撤销零值推定':'Undo zero-hit inference',
-      '最近延迟对照':'Recent wait comparison','实时结果 · ':'Live results · ','开发对话历史':'Development history','旧版记录 · 不参与对比':'Legacy results · excluded from comparison','全部历史 · ':'All history · ',
-      '延迟对照 · 11 秒与 30 秒':'Wait comparison · 11 s vs 30 s','缓存率':'Cache hit rate','预计单次费用':'Estimated cost per run','旧 → 最新':'Old → new','最新开发':'Latest development','近期加权命中率':'Recent weighted','追加零命中次数':'Zero-hit follow-ups','平均耗时':'Average latency','请求成功':'Successful requests','模拟读文件':'Simulated file read','完全重复':'Exact repeat','综合':'Overall','可判断':'Measurable','实际等待':'Actual wait','预热':'Warm-up','未报告':'Not reported','缺数据':'Missing data','有效覆盖':'Coverage','历史测试':'Historical test','历史连接':'Historical connection','历史分组':'Historical group','旧节奏':'Legacy pace','第 ':'Round ','轮':'rounds','轮 ':'rounds ','次请求':'requests','批':'batches',' 个模型':' models',' 个分组':' groups','已选 ':'Selected ','成功 ':'Succeeded ','平均 ':'avg. ',' 秒':' s','分钟':'min','小时前':'h ago','刚刚':'just now',
+      '缓存完整度 ':'Cache telemetry ','查看详情':'Details','删除整批':'Delete batch','删除本次模型记录':'Delete this model result','查看各轮 usage':'View usage by round','账单核对':'Billing check','撤销零值推定':'Undo zero-hit inference',
+      '实时结果 · ':'Live results · ','开发对话历史':'Development history','旧版记录 · 不参与对比':'Legacy results · excluded from comparison','全部历史 · ':'All history · ',
+      '缓存率':'Cache hit rate','预计单次费用':'Estimated cost per run','旧 → 最新':'Old → new','最新开发':'Latest development','近期加权命中率':'Recent weighted','追加零命中次数':'Zero-hit follow-ups','平均耗时':'Average latency','请求成功':'Successful requests','模拟读文件':'Simulated file read','完全重复':'Exact repeat','综合':'Overall','可判断':'Measurable','实际等待':'Actual wait','预热':'Warm-up','未报告':'Not reported','缺数据':'Missing data','有效覆盖':'Coverage','历史测试':'Historical test','历史连接':'Historical connection','历史分组':'Historical group','旧节奏':'Legacy pace','第 ':'Round ','轮':'rounds','轮 ':'rounds ','次请求':'requests','批':'batches',' 个模型':' models',' 个分组':' groups','已选 ':'Selected ','成功 ':'Succeeded ','平均 ':'avg. ',' 秒':' s','分钟':'min','小时前':'h ago','刚刚':'just now',
       '新增或移动模型':'Add or move models','批量测试可勾选多个连接、分组和模型；后台最多同时运行 3 组，其余排队。':'Batch testing can select multiple connections, groups and models. Up to 3 groups run at once; others queue.',
       '每轮响应后等 ':'Wait ','请输入模型':'Enter a model','连接信息不完整':'Connection details are incomplete','请先填写地址和 API Key':'Enter the endpoint and API key first','停止状态待核实：':'Stop status needs checking: ','后台状态未同步：':'Background status not synced: ','请重启 DSH 加载后台任务服务':'Restart DSH to load the background task service','浏览器存储已满或不可用，当前变更未保存。':'Browser storage is full or unavailable. Changes were not saved.',
       '官方 SVG 已保存在本机。':'Reference SVG saved locally.','价格和来源已保存在本机。':'Price and source saved locally.','保存本机价格':'Save price locally','连接':'Connection','缓存率测试':'Cache Check','English':'中文'
     };
     Object.assign(english,{
-      '缓存率测试 + 鹈鹕智商测试':'Cache Hit Rate & Pelican Test','连续对话对比':'Chat cache comparison','快速 11 秒':'Quick · 11s','慢速 30 秒':'Slow · 30s','复测':'Retest','五轮详情':'Round details','延迟对照':'Interval test','账单核对':'Check billing','最新开发':'Latest chat','可判断':'Usable','接口直接报告':'Reported','推定零值':'Inferred zero','样本不足':'Limited data','无响应':'No response','失败':'Failed','成功':'Successful','切换到英文':'Switch to English','Switch to Chinese':'切换到中文',
-      '对照不完整或预热已命中，不作比较。':'Comparison unavailable: incomplete data or warm-up was cached.','30 秒比 11 秒相差 ':'30 s vs 11 s differs by ',' 个百分点。单次差异不能证明原因。':' percentage points. One result cannot explain the cause.','连续对话 ':'Chat cache ','综合保守估值 ':'Conservative overall estimate ','（缺失按零，仅供参考）':' (missing data counted as zero; reference only)',
+      '缓存率测试 + 鹈鹕智商测试':'Cache Hit Rate & Pelican Test','连续对话对比':'Chat cache comparison','快速 11 秒':'Quick · 11s','慢速 30 秒':'Slow · 30s','复测':'Retest','账单核对':'Check billing','最新开发':'Latest chat','可判断':'Usable','接口直接报告':'Reported','推定零值':'Inferred zero','样本不足':'Limited data','无响应':'No response','失败':'Failed','成功':'Successful','切换到英文':'Switch to English','Switch to Chinese':'切换到中文',
+      ' 个百分点。单次差异不能证明原因。':' percentage points. One result cannot explain the cause.','连续对话 ':'Chat cache ','综合保守估值 ':'Conservative overall estimate ','（缺失按零，仅供参考）':' (missing data counted as zero; reference only)',
       '本次追加对话命中较高':'Strong cache hits on new content','本次追加对话命中低于 80%':'New-content cache hits below 80%','仅原样重复命中':'Only exact repeats were cached','四轮均未命中':'No hits across four rounds',
       '本次第 2–4 轮的缓存量合计 ÷ 输入量合计。三轮都可判断才评分。星号表示含零值推定。':'Cache tokens ÷ input tokens across rounds 2–4. Scored only when all three rounds are measurable. An asterisk marks billing-based inference.',
       '当前筛选内最近最多 5 次测试，每次取 3 轮追加。只用可判断的请求计算，输入越多权重越大。分数旁是可判断数 / 应测数。':'Up to 5 recent tests in this filter, using 3 new-content rounds each. Only measurable requests count; larger inputs carry more weight. The score shows measurable / expected.',
@@ -49,7 +49,7 @@ window.__ModuleLoader__.load({
     });
     Object.assign(english,{
       '项目预热':'Project warm-up','追加需求':'Add a request','追加修复':'Add a fix','原样重复':'Exact repeat','末尾换题':'New ending','追加对话 1':'Follow-up 1','追加对话 2':'Follow-up 2','旧版':'Legacy','未完成':'Incomplete','未报告':'Not reported','无响应':'No response','未运行':'Not run','请求失败':'Request failed','统计未知':'Stats unavailable','接口未报告':'Not reported by API','待核对零值':'Zero needs review','接口明确报零':'API reported zero','本机录入':'Entered locally','本地参考':'Local reference','官网实时核对':'Live provider check','单价待核对':'Price needs review','待填倍率':'Set a rate','输出价待核对':'Output price needs review','缺命中率':'Hit rate unavailable',
-      '账单核对 · 粘贴表格 / CSV':'Billing check · paste table / CSV','粘贴含时间的消费明细':'Paste billing rows with timestamps','确认校准':'Confirm calibration','零值证据':'zero-hit records','最近延迟对照':'Recent interval test','延迟对照 · 11 秒与 30 秒':'Interval test · 11s vs 30s','开发对话历史':'Development chat history','旧版记录 · 不参与对比':'Legacy records · excluded from comparison','查看详情':'View details','查看各轮 usage':'View usage by round','删除整批':'Delete batch','删除本次模型记录':'Delete this model result','删除所选记录':'Delete selected result','删除未保存，请检查浏览器存储。':'Deletion was not saved. Check browser storage.',
+      '账单核对 · 粘贴表格 / CSV':'Billing check · paste table / CSV','粘贴含时间的消费明细':'Paste billing rows with timestamps','确认校准':'Confirm calibration','零值证据':'zero-hit records','开发对话历史':'Development chat history','旧版记录 · 不参与对比':'Legacy records · excluded from comparison','查看详情':'View details','查看各轮 usage':'View usage by round','删除整批':'Delete batch','删除本次模型记录':'Delete this model result','删除所选记录':'Delete selected result','删除未保存，请检查浏览器存储。':'Deletion was not saved. Check browser storage.',
       '全不选':'Select none','全选':'Select all','本组测试进度':'Group test progress','缓存占比':'Cache share','本组每个模型额外发送一次鹈鹕测试':'Run one extra pelican test per model in this group','已选 ':'Selected ','条需关注':'need attention','选择图片或 SVG 文件':'Choose an image or SVG file','保存官方 SVG':'Save reference SVG','官方图片已保存到本机 IndexedDB。':'Reference image saved locally.','官方 SVG 已保存在本机。':'Reference SVG saved locally.','保存失败：':'Save failed: ','读取或迁移官方参考图失败：':'Could not load or migrate the reference image: ','SVG 内容无效或无法安全展示。':'SVG is invalid or cannot be displayed safely.',
       '当前节奏和配置暂无成绩。旧记录保留在页尾历史中。':'No results for this pace and setup yet. Older results remain in history.','单次安全预算':'Per-submission safety budget','按字节保守拦截，非计费用量 ':'Conservative byte-based limit check; not billable usage ','倍率按小数填写，如 0.04 表示官方价的 4%。':'Enter the rate as a decimal, e.g. 0.04 means 4% of listed price.','正在核价并提交后台任务，显示进度后即可关闭页面。':'Checking prices and starting tasks. You can close this page once progress appears.',
       '本机参考':'Local reference','官方价目表':'Official pricing','复制官方价目表链接':'Paste the official pricing URL','普通输入单价':'Regular input price','缓存输入单价':'Cached input price','输出单价':'Output price','保存本机价格':'Save price locally','价格和来源已保存在本机。':'Price and source saved locally.','请填写普通/缓存输入价和官方 HTTPS 价格来源。':'Enter regular and cached input prices and an official HTTPS source.',
@@ -59,8 +59,8 @@ window.__ModuleLoader__.load({
     });
     Object.assign(english,{
       '全部历史':'All history','只跑此模型五轮':'Retest this model only','未报告':'Not reported',
-      '全部连接':'All connections','全部分组':'All groups','全部模型':'All models','待填':'Unset','如 0.07':'e.g. 0.07','人民币 ¥':'CNY ¥','预热不评分':'Warm-up excluded','适合连续开发':'Stable for development','建议核对账单':'Check billing','追加对话数据不全，请核对账单':'Missing follow-up data. Check billing.','录入查到的官方价格 · 每百万 token':'Enter official prices per million tokens','延迟对照用两份独立资料，分别等 11 秒、30 秒再重复。结果见专项历史。':'Two separate prompts are repeated after 11s and 30s. See interval history below.',
-      '接口明确报零':'Explicit zero','待核对零值':'Check missing counts','已报告缓存':'Cache reported','数据不足':'Insufficient data','本次追加对话命中低于 80%':'Follow-ups below 80%','本次追加对话命中低于 80% · 样本不足':'Follow-ups below 80% · Small sample','项目预热':'Warm-up','追加需求':'New requirement','模拟读文件':'Read file','追加修复':'Fix','原样重复':'Exact repeat','开发对话历史':'Chat history','延迟对照历史':'Interval history','其他历史':'Other history','单价待核对':'Check prices','长档待核对':'Check long tier','输出价待核对':'Check output price','待填倍率':'Set multiplier','缺命中率':'Missing hit rate','待定价':'Price unavailable'
+      '全部连接':'All connections','全部分组':'All groups','全部模型':'All models','待填':'Unset','如 0.07':'e.g. 0.07','人民币 ¥':'CNY ¥','预热不评分':'Warm-up excluded','适合连续开发':'Stable for development','建议核对账单':'Check billing','追加对话数据不全，请核对账单':'Missing follow-up data. Check billing.','录入查到的官方价格 · 每百万 token':'Enter official prices per million tokens',
+      '接口明确报零':'Explicit zero','待核对零值':'Check missing counts','已报告缓存':'Cache reported','数据不足':'Insufficient data','本次追加对话命中低于 80%':'Follow-ups below 80%','本次追加对话命中低于 80% · 样本不足':'Follow-ups below 80% · Small sample','项目预热':'Warm-up','追加需求':'New requirement','模拟读文件':'Read file','追加修复':'Fix','原样重复':'Exact repeat','开发对话历史':'Chat history','其他历史':'Other history','单价待核对':'Check prices','长档待核对':'Check long tier','输出价待核对':'Check output price','待填倍率':'Set multiplier','缺命中率':'Missing hit rate','待定价':'Price unavailable'
     });
     function diagnostic(value){
       if(!value||language!=='en')return value;
@@ -126,8 +126,7 @@ window.__ModuleLoader__.load({
       ...['启用本组零值推定','Enable for group'].map(s=>[s,'仅对近 7 天符合条件的模型，把疑似漏报的缓存量按零计算。会影响评分和估价，原始记录不变。','Treat eligible missing counts from the last 7 days as zero for scoring and estimates. Raw records stay unchanged.']),
       ['撤销零值推定','取消此模型的零值校准，保留原始用量记录。','Remove this model’s calibration without deleting raw usage.'],
       ...['确认复测','Confirm retry'].map(s=>[s,'每条线路 5 次缓存请求。过期复测勾选鹈鹕时每条再加 1 次，确认后才发送。','Five calls per route, plus one if Pelican is checked for stale routes. Review before sending.']),
-      ['等待时间对照 · 4 次','用两份材料各预热一次，分别等 11 秒和 30 秒后原样重发。共 4 次付费请求，比较等待更久是否更容易命中缓存，不是测网速。结果在页尾。','Warm two samples, then repeat them after 11s and 30s. Four paid calls compare cache hits, not network speed. See history below.'],
-      ['五轮详情','查看每轮实际间隔、命中量和接口用量。第 1 轮预热，第 2–4 轮算对话命中率，第 5 轮原样重复。','Inspect each round. Round 1 warms up, 2–4 measure chat hits, 5 repeats the last prompt.'],
+
       ['账单核对','粘贴服务商消费明细，核对未报告的缓存量是否实际为零。确认前不会改变成绩。','Match provider billing rows to missing counts. Scores only change after confirmation.'],
       ['复测','只重测这条线路的当前模型，发送 5 次付费请求。勾选鹈鹕会再发 1 次。','Retest this model on this route: 5 paid calls, plus 1 if Pelican is selected.'],
       ['测试本组','立即测试本组勾选的模型。每个模型 5 次付费请求，开启鹈鹕再加 1 次。','Start selected models in this group now. Five paid calls each, plus one per pelican.'],
@@ -136,7 +135,7 @@ window.__ModuleLoader__.load({
       ['同模型对比','把相同模型放在一起，比较各条线路的命中率和耗时。','Compare routes for the same model.'],
       ['按分组','按连接和分组查看，适合比较同一线路上的不同模型。','Compare models on the same route.'],
       ['紧凑对比','将筛选范围内所有线路放入同一份排名，点击单行查看详情。','Rank all filtered routes together. Open a row for details.'],
-      ['鹈鹕测试','额外请求模型绘制骑自行车的鹈鹕，供目视比较。不影响缓存评分，也不能证明模型身份。','One extra drawing request for visual comparison. Not a cache score or proof of identity.'],
+      ['鹈鹕测试','每个选中模型发 1 次绘图请求。不影响缓存评分，也不能证明模型身份。','One drawing request per selected model. Not a cache score or proof of identity.'],
       ['设为参考图','将这张图存为本机同名模型共用的参考，不代表官方认证。','Save this as a local reference shared by the same model. Not official verification.'],
       ['获取模型列表','使用本组密钥向配置的服务商查询可用模型，不启动测试。','Query the provider for models using this group’s key. No test is started.'],
       ['保存本机价格','按每百万 Token 录入单价，仅用于本机估算，不改变实际计费。','Save prices per million tokens for local estimates only.'],
@@ -173,13 +172,15 @@ window.__ModuleLoader__.load({
     const KEY = 'dsh-cache-probe:v1', PUBLISHED_KEY='dsh-cache-check:v1';
     const workKey='dsh-cache-check:work:v1';
     const freshWork=(at,now)=>Number.isFinite(at)&&now>=at&&now-at<14400000&&new Date(at).toDateString()===new Date(now).toDateString();
-    function workDefaults(){return {hours:'today',filters:['','',''],filtersOpen:false,panels:{},families:{},folded:{}}}
+    function workDefaults(){return {hours:4,resultsClosed:false,filters:['','',''],filtersOpen:false,panels:{},families:{},folded:{}}}
     function readWork(){
       const raw=readStored(workKey),now=Date.now(),base=workDefaults();
       if(freshWork(raw?.at,now)){
         if(['today','yesterday',0,2,4,8,24,168].includes(raw.hours))base.hours=raw.hours;
         if(Array.isArray(raw.filters)&&raw.filters.length===3&&raw.filters.every(x=>typeof x==='string'))base.filters=raw.filters;
         base.filtersOpen=raw.filtersOpen===true;
+        base.resultsClosed=raw.resultsClosed===true;
+        if(raw.hours==='today'&&!Object.hasOwn(raw,'resultsClosed'))base.hours=4;
         for(const k of ['panels','families','folded'])if(raw[k]&&typeof raw[k]==='object'&&!Array.isArray(raw[k])&&Object.values(raw[k]).every(v=>typeof v==='boolean'))base[k]=raw[k];
         return {...base,at:raw.at};
       }
@@ -197,7 +198,7 @@ window.__ModuleLoader__.load({
       const [value,set]=React.useState(()=>{try{const v=localStorage.getItem(storage);if(choices.includes(v))return v;}catch{}return choices[0]});
       return [value,v=>{if(!choices.includes(v))return;set(v);try{localStorage.setItem(storage,v)}catch{}}];
     }
-    const emptyData=()=>({groups:[{id:'default',name:'默认分组',connections:[]}],limit:200000,history:[]});
+    const emptyData=()=>({groups:[{id:'default',name:'默认分组',connections:[]}],history:[]});
     const readStored=key=>{try{return JSON.parse(localStorage.getItem(key)||'null')}catch{return null}};
     const load=()=>{
       const localRaw=readStored(KEY),publishedRaw=readStored(PUBLISHED_KEY);
@@ -222,14 +223,14 @@ window.__ModuleLoader__.load({
         }
       }
       const merged=new Map();
-      for(const item of [...(published.history||[]),...(local.history||[])]){const id=item.id||JSON.stringify([item.at,item.groupKey,item.results?.map(row=>row.id+':'+row.round)]);merged.set(id,item);}
+      for(const item of [...(published.history||[]),...(local.history||[])]){const id=item.id||JSON.stringify([item.at,item.groupKey,item.results?.map(row=>row.id+':'+row.round)]);if(!olderRun(merged.get(id),item))merged.set(id,item);}
       const mergedHistory=[...merged.values()].sort((a,b)=>Date.parse(b.at)-Date.parse(a.at));
       const mergeValues=(a,b)=>{const result={...(a||{})};for(const [key,value] of Object.entries(b||{}))if(!result[key]||(value?.at||0)>=(result[key]?.at||0))result[key]=value;return result;};
       const mergeRecords=(a,b,keyOf)=>{const result=new Map();for(const item of [...(a||[]),...(b||[])]){const key=keyOf(item),old=result.get(key);if(!old||(item.updatedAt||item.at||0)>=(old.updatedAt||old.at||0))result.set(key,item);}return [...result.values()];};
       return {...published,...local,mergedPublishedStorage:true,links,history:mergedHistory,prices:mergeValues(published.prices,local.prices),userPrices:mergeValues(published.userPrices,local.userPrices),officialSvgs:mergeRecords(published.officialSvgs,local.officialSvgs,item=>item.model.toLocaleLowerCase())};
     };
     const legacy = ['预热','重复 1','重复 2','换题 1','换题 2'];
-    const prior='game-chat-5s-v1', standard='game-dev-v2', delayMode='delay-pair-v1';
+    const prior='game-chat-5s-v1', standard='game-dev-v2';
     const svgPrompt='Generate an SVG of a pelican riding a bicycle';
     const labels=['项目预热','追加需求','模拟读文件','追加修复','原样重复'];
     const oldLabels=['预热','原样重复','末尾换题','追加对话 1','追加对话 2'];
@@ -312,20 +313,48 @@ window.__ModuleLoader__.load({
       const fourth=[...third,yes,user('Fix scoring with enemy.reward * math.min(combo,3). Keep the actual combo on the HUD. Is the corrected reward 33?')];
       return [first,second,third,fourth,fourth];
     }
-    function sanitizeSvg(source){
-      if(typeof source!=='string'||source.length>200000)return null;
-      const match=source.match(/<svg\b[^>]*>[\s\S]*?<\/svg\s*>/i);
-      if(!match)return null;
+    const imageErrors={
+      missing:['本地没有这张生成图的记录','No local record for this image'],
+      read:['本地数据库读取失败，请收起再展开重试','Database read failed. Collapse and reopen to retry.'],
+      absent:['返回内容中没有 SVG','No SVG in the response'],
+      blank:['模型没有返回可显示的文字或 SVG','No text or SVG returned by the model'],
+      filtered:['上游拦截了图片输出','The provider filtered the image output'],
+      oversize:['上游返回内容超过 200000 字符','Response exceeds 200,000 characters'],
+      length:['达到输出上限，SVG 未完成','Output limit reached before the SVG was complete'],
+      truncated:['SVG 缺少结束标签','Incomplete SVG: missing closing tag'],
+      xml:['SVG 格式错误，无法解析','Invalid SVG markup'],
+      empty:['过滤后没有可绘制的图形','No drawable elements after filtering'],
+      large:['SVG 超过 200000 字符限制','SVG exceeds 200,000 characters'],
+      invalid:['图片文件无法解码','Image decoding failed']
+    };
+    const imageMessage=code=>(imageErrors[code]||imageErrors.xml)[language==='en'?1:0];
+    function sanitizeSvg(source,diagnosis={}){
+      const fail=code=>{diagnosis.code=code;return null};
+      if(typeof source!=='string')return fail('absent');
+      if(source.length>200000)return fail('large');
+      // Extract one complete root, not the first closing tag inside a nested drawing.
+      let start=-1,depth=0,fragment='';
+      for(const m of source.matchAll(/<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<\/?svg(?=[\s/>])(?:[^<>"']|"[^"]*"|'[^']*')*>/gi)){
+        const tag=m[0];if(tag.startsWith('<!'))continue;
+        if(tag.startsWith('</')){if(!depth)continue;depth--;}
+        else {if(start<0)start=m.index;if(!/\/\s*>$/.test(tag))depth++;}
+        if(!depth){fragment=source.slice(start,m.index+tag.length);break;}
+      }
+      if(!fragment)return fail(start<0?'absent':'truncated');
+      // Older stored SVGs may have lost the namespace of xlink:href.
+      if(/\bxlink:href\s*=/.test(fragment)&&!/^<svg\b[^>]*\sxmlns:xlink\s*=/i.test(fragment))fragment=fragment.replace(/^<svg/i,'<svg xmlns:xlink="http://www.w3.org/1999/xlink"');
       try{
-        const parsed=new DOMParser().parseFromString(match[0],'image/svg+xml'),root=parsed.documentElement;
-        if(root?.localName!=='svg'||parsed.querySelector('parsererror'))return null;
+        const parsed=new DOMParser().parseFromString(fragment,'image/svg+xml'),root=parsed.documentElement;
+        if(root?.localName!=='svg'||parsed.querySelector('parsererror'))return fail('xml');
         const tags=new Set(['svg','g','path','rect','circle','ellipse','line','polyline','polygon','defs','linearGradient','radialGradient','stop','title','desc','text','tspan','clipPath','mask','pattern','symbol','use','marker','filter','feGaussianBlur','feColorMatrix','feOffset','feBlend','feFlood','feComposite','feMerge','feMergeNode','feTurbulence','feDisplacementMap','feMorphology','feTile','feImage','feConvolveMatrix','feDiffuseLighting','feSpecularLighting','feDistantLight','fePointLight','feSpotLight','animate','animateTransform','image','style']);
         const attrs=new Set(['xmlns','id','width','height','viewBox','preserveAspectRatio','fill','fill-rule','clip-rule','stroke','stroke-width','stroke-linecap','stroke-linejoin','stroke-dasharray','stroke-dashoffset','opacity','fill-opacity','stroke-opacity','transform','d','x','y','x1','y1','x2','y2','cx','cy','r','rx','ry','points','offset','stop-color','stop-opacity','gradientUnits','gradientTransform','fx','fy','href','xlink:href','font-size','font-family','font-weight','font-style','text-anchor','dominant-baseline','letter-spacing','textLength','lengthAdjust','clip-path','mask','filter','marker-start','marker-mid','marker-end','clipPathUnits','maskUnits','maskContentUnits','patternUnits','patternContentUnits','patternTransform','markerWidth','markerHeight','refX','refY','orient','markerUnits','filterUnits','primitiveUnits','stdDeviation','in','in2','result','mode','type','values','flood-color','flood-opacity','operator','k1','k2','k3','k4','numOctaves','seed','surfaceScale','scale','color-interpolation-filters','filterRes','spreadMethod','display','visibility','color','shape-rendering','text-rendering','image-rendering','vector-effect','paint-order','stroke-miterlimit','stroke-dashcorner','text-decoration','alignment-baseline','baseline-shift','begin','dur','end','repeatCount','repeatDur','attributeName','attributeType','from','to','by','additive','accumulate','keyTimes','keySplines','calcMode','keyPoints','rotate','path','systemLanguage','requiredFeatures','requiredExtensions']);
         const clean=node=>{
           const name=node.localName;if(!tags.has(name))return null;
           const out=document.createElementNS('http://www.w3.org/2000/svg',name);
           for(const a of [...node.attributes]){
-            const key=a.name,value=a.value.trim();if(!attrs.has(key))continue;
+            const key=a.name,value=a.value.trim();
+            if(key==='class'&&/^[\w\s-]{1,256}$/.test(value)){out.setAttribute('class',value);continue;}
+            if(!attrs.has(key)||key==='xmlns')continue;
             if(key==='viewBox'&&!/^[\d.+\-\s,]+$/.test(value))continue;
             if(key==='id'&&!/^[a-zA-Z_][\w.-]{0,63}$/.test(value))continue;
             if(['fill','stroke','stop-color'].includes(key)&&!(/^(?:none|currentColor|transparent|#[\da-f]{3,8}|[a-z]{1,24}|url\(#[a-zA-Z_][\w.-]{0,63}\))$/i.test(value)))continue;
@@ -336,6 +365,7 @@ window.__ModuleLoader__.load({
             if(['font-size','letter-spacing','textLength','stdDeviation','x','y','x1','y1','x2','y2','cx','cy','r','rx','ry','stroke-width','stroke-dashoffset','offset','stop-opacity','opacity','fill-opacity','stroke-opacity','fx','fy','width','height','markerWidth','markerHeight','refX','refY','scale','k1','k2','k3','k4','numOctaves','seed','surfaceScale','filterRes'].includes(key)&&!/^(?:[\d.+\-]+%?(?:\s+[\d.+\-]+%?)*|0)$/.test(value))continue;
             if(key==='d'&&!/^[\da-zA-Z.,+\-\s]+$/.test(value))continue;
             if(key==='points'&&!/^[\d.,+\-\s]+$/.test(value))continue;
+            if(key==='xlink:href'){if(!node.hasAttribute('href'))out.setAttribute('href',value);continue;}
             out.setAttribute(key,value);
           }
           if(name==='style'){const css=node.textContent.slice(0,8000);if(/@import|url\s*\(|expression\s*\(|javascript\s*:|data\s*:/i.test(css))return null;out.textContent=css;}
@@ -343,33 +373,57 @@ window.__ModuleLoader__.load({
           else for(const child of [...node.children]){const safe=clean(child);if(safe)out.appendChild(safe);}
           return out;
         };
-        const svg=clean(root);if(!svg)return null;
-        svg.setAttribute('xmlns','http://www.w3.org/2000/svg');
+        const svg=clean(root);
+        if(!svg||![...svg.querySelectorAll('path,rect,circle,ellipse,line,polyline,polygon,text,use,image')].some(node=>{
+          if(node.closest('defs,symbol,clipPath,mask,marker,pattern'))return false;
+          const attr=k=>node.getAttribute(k)?.trim();
+          if(node.localName==='use')return !!attr('href')&&!!svg.getElementById(attr('href').slice(1));
+          if(node.localName==='image')return !!attr('href');
+          if(node.localName==='text')return !!node.textContent.trim();
+          if(node.localName==='path')return !!attr('d');
+          if(node.localName==='polygon'||node.localName==='polyline')return !!attr('points');
+          return true;
+        }))return fail('empty');
         for(const el of [svg,...svg.querySelectorAll('*')])for(const key of ['fill','stroke','stop-color']){
           const ref=el.getAttribute(key)?.match(/^url\(#([a-zA-Z_][\w.-]{0,63})\)$/);
           if(ref&&!svg.querySelector('#'+CSS.escape(ref[1])))el.removeAttribute(key);
         }
-        const result=new XMLSerializer().serializeToString(svg);return result.length<=64000?result:null;
-      }catch{return null;}
+        const result=new XMLSerializer().serializeToString(svg);return result.length<=200000?result:fail('large');
+      }catch{return fail('xml');}
     }
     function safeSvgResults(items){
       return (items||[]).map(item=>{
         const {svgContent,...rest}=item;
         if(item.status==='not-run')return {...rest,svg:null};
-        if(item.error)return {...rest,svg:null,status:'failed'};
+        if(item.error)return {...rest,svg:null,status:'failed',imageIssue:item.status==='missing'?item.svgIssue:null};
         if(item.status==='pending')return {...rest,svg:null};
-        const svg=sanitizeSvg(svgContent);
-        return {...rest,svg,status:svg?'ready':'unavailable',error:svg?null:(item.error||'未返回可安全预览的 SVG')};
+        const diagnosis={},svg=sanitizeSvg(svgContent,diagnosis);
+        const imageIssue=svg?null:item.svgIssue==='length'?'length':diagnosis.code;
+        return {...rest,svg,imageIssue,status:svg?'ready':'unavailable',error:svg?null:imageErrors[imageIssue][0]};
       });
     }
     function SvgCanvas({svg,image,title,placeholder='暂无图像'}){
-      if(image)return h('img',{src:image,alt:title,style:{display:'block',width:'min(100%,480px)',height:240,objectFit:'contain',background:'#fff',border:'1px solid #40516a',borderRadius:8}});
+      const [broken,setBroken]=React.useState(null);
+      if(image&&broken===image)return h('div',{role:'status'},imageMessage('invalid'));
+      if(image)return h('img',{src:image,alt:title,onError:()=>setBroken(image),style:{display:'block',width:'min(100%,480px)',height:240,objectFit:'contain',background:'#fff',border:'1px solid #40516a',borderRadius:8}});
       if(!svg)return h('div',{className:'cp-svg-empty',role:'status'},placeholder);
-      return h('iframe',{title,sandbox:'',srcDoc:`<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:white}svg{width:100%;height:100%;object-fit:contain}</style>${svg}`,style:{display:'block',width:'100%',height:240,border:0,background:'#fff'}});
+      return h('iframe',{title,sandbox:'',srcDoc:`<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'"><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:white}body>svg{width:100%;height:100%;object-fit:contain}</style>${svg}`,style:{display:'block',width:'100%',height:240,border:0,background:'#fff'}});
     }
     const OFFICIAL_DB='dsh-cache-official-v1',OFFICIAL_STORE='references';
     function openOfficialDb(){return new Promise((resolve,reject)=>{if(!indexedDB)return reject(new Error('当前环境不支持 IndexedDB'));const request=indexedDB.open(OFFICIAL_DB,1);request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains(OFFICIAL_STORE))request.result.createObjectStore(OFFICIAL_STORE,{keyPath:'key'});};request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error||new Error('无法打开 IndexedDB'));request.onblocked=()=>reject(new Error('IndexedDB 正被其他页面占用，请关闭旧页面后重试'));});}
-    async function putOfficial(record){const db=await openOfficialDb();return new Promise((resolve,reject)=>{const tx=db.transaction(OFFICIAL_STORE,'readwrite');tx.objectStore(OFFICIAL_STORE).put(record);tx.oncomplete=()=>{db.close();resolve();};tx.onerror=tx.onabort=()=>{const error=tx.error||new Error('IndexedDB 写入失败');db.close();reject(error);};});}
+    // Serialize reference replacement and insert-only legacy migration in IndexedDB.
+    async function putOfficial(record,insertOnly=false){
+      const db=await openOfficialDb();
+      try{return await new Promise((resolve,reject)=>{
+        const tx=db.transaction(OFFICIAL_STORE,'readwrite'),store=tx.objectStore(OFFICIAL_STORE);
+        let winner=record;
+        tx.oncomplete=()=>resolve(winner);
+        tx.onerror=tx.onabort=()=>reject(tx.error||Error('IndexedDB write failed'));
+        if(!insertOnly){store.put(record);return;}
+        const lookup=store.get(record.key);
+        lookup.onsuccess=()=>{if(lookup.result)winner=lookup.result;else store.put(record)};
+      })}finally{db.close()}
+    }
     async function getOfficial(key){const db=await openOfficialDb();return new Promise((resolve,reject)=>{const tx=db.transaction(OFFICIAL_STORE,'readonly'),request=tx.objectStore(OFFICIAL_STORE).get(key);request.onsuccess=()=>resolve(request.result||null);tx.oncomplete=()=>db.close();tx.onerror=tx.onabort=()=>{db.close();reject(tx.error||new Error('IndexedDB 读取失败'));};});}
     function validImage(file,type){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>{const b=new Uint8Array(reader.result),ok=type==='image/png'?b.length>=8&&[137,80,78,71,13,10,26,10].every((v,i)=>b[i]===v):b.length>=3&&b[0]===255&&b[1]===216&&b[2]===255;resolve(ok);};reader.onerror=()=>reject(reader.error);reader.readAsArrayBuffer(file.slice(0,16));});}
     // Generated images have a separate lifecycle from manually saved references.
@@ -390,37 +444,104 @@ window.__ModuleLoader__.load({
         };
       });
     }
+    const allRuns=d=>[...d.history,...(d.pelicans||[])];
+    const terminal=t=>t?.state==='done'||t?.state==='stopped';
+    function olderRun(old,t){
+      if(!old)return false;
+      if(old.results.length>t.results.length)return true;
+      if(old.results.length<t.results.length)return false;
+      if(old.syncMissing)return false;
+      if(terminal(old)&&!terminal(t))return true;
+      if((old.completedRequests||0)>(t.completedRequests||0))return true;
+      return old.serverEpoch&&old.serverEpoch===t.serverEpoch&&old.snapshotSeq>t.snapshotSeq;
+    }
+    function sameRun(a,b){
+      return !!a&&a.state===b.state&&a.reason===b.reason&&a.completedRequests===b.completedRequests&&
+        JSON.stringify(a.results)===JSON.stringify(b.results)&&JSON.stringify(a.stops||[])===JSON.stringify(b.stops||[])&&
+        JSON.stringify(a.svgResults||[])===JSON.stringify(b.svgResults||[]);
+    }
+    // Keep the most recent attempt and successful picture per route even after
+    // the associated cache batch leaves the 100-run window.
+    function pictureIndex(batches){
+      const index=new Map();
+      for(const b of [...batches].sort((a,b)=>Date.parse(b.at)-Date.parse(a.at))){
+        for(const p of b.svgResults||[]){
+          if(['pending','not-run'].includes(p.status))continue;
+          const revision=p.revision??b.results?.find(r=>r.id===p.id)?.revision??0;
+          const key=JSON.stringify([b.groupKey,p.id,p.model,revision,b.effort||'medium']);
+          if(!index.has(key))index.set(key,{attempt:b,success:null});
+          if(p.status==='ready'&&(p.imageKey||p.svg))index.get(key).success??=b;
+        }
+      }
+      return index;
+    }
     const picturesOf=history=>history.flatMap(b=>b.svgResults||[]);
-    async function archiveImages(history){
+    const cleanupKey='dsh-cache-check:cleanup:v1',pendingCleanup=new Set(),deleting=new Set();
+    function queueCleanup(add,remove,onError){
+      const stored=readStored(cleanupKey);
+      if(Array.isArray(stored))for(const key of stored)if(typeof key==='string')pendingCleanup.add(key);
+      for(const key of add)pendingCleanup.add(key);
+      for(const key of remove)pendingCleanup.delete(key);
+      try{localStorage.setItem(cleanupKey,JSON.stringify([...pendingCleanup]))}catch{onError()}
+    }
+    async function archiveImages(history,created){
       for(const b of history)for(const item of b.svgResults||[]){
         if(!item.svg)continue;
-        const key=JSON.stringify([b.id,b.at,b.groupKey,item.id,item.model,b.svgResults.indexOf(item)]);
+        // Each writer owns a unique key, including competing tabs migrating the same image.
+        const key=crypto.randomUUID();
         const prior=await pictureStore('get',key);
         if(prior?.svg!==item.svg){
           await pictureStore('put',key,item.svg);
+          if(!prior)created.add(key);
           if((await pictureStore('get',key))?.svg!==item.svg)throw Error('SVG verification failed');
         }
         item.imageKey=key;item.bytes=new TextEncoder().encode(item.svg).length;delete item.svg;
       }
     }
     function cleanPictures(before,after,onError){
-      const keep=new Set(picturesOf(after).map(p=>p.imageKey));
-      for(const p of picturesOf(before))if(p.imageKey&&!keep.has(p.imageKey))pictureStore('delete',p.imageKey).catch(onError);
+      if(localStorage.getItem(KEY)&&!readStored(KEY))return;
+      const keep=new Set(picturesOf([...after,...allRuns(load())]).map(p=>p.imageKey));
+      queueCleanup(picturesOf(before).map(p=>p.imageKey).filter(Boolean),keep,onError);
+      for(const key of pendingCleanup){
+        if(deleting.has(key))continue;
+        deleting.add(key);
+        pictureStore('delete',key).then(()=>queueCleanup([],[key],onError)).catch(onError).finally(()=>deleting.delete(key));
+      }
     }
-    function SvgPreview({batch,id,model,data,update,setNotice}){
+    function PelicanGallery({routes,data,update,setNotice,retry,busy}){
+      const [choice,choose]=React.useState(''),en=language==='en';
+      const models=[...new Set(routes.map(r=>r.model))];
+      const model=models.includes(choice)?choice:routes.find(r=>r.attempt)?.model||models[0];
+      if(!model)return h('p',null,en?'Add a model first.':'请先添加模型。');
+      const common={model,data,update,setNotice};
+      return h('section',{className:'cp-preview cp-gallery'},
+        h('div',{className:'cp-row cp-between'},h('strong',null,en?'Compare pelicans':'鹈鹕对比'),h('select',{className:'cp-models','aria-label':en?'Gallery model':'对比模型',value:model,onChange:e=>choose(e.target.value)},models.map(m=>h('option',{key:m,value:m},m)))),
+        h('div',{className:'cp-art-grid'},h('article',{className:'cp-art',key:'ref:'+model},h('b',null,en?'Local reference':'本地参考图'),h(SvgPreview,{...common,mode:'reference'})),
+          routes.filter(r=>r.model===model).map(r=>h('article',{className:'cp-art',key:r.id},h('b',null,r.name),h(SvgPreview,{...common,...r,mode:'output'}),
+            h('button',{type:'button',disabled:busy||!r.enabled,onClick:()=>retry(r)},!r.enabled?(en?'Disabled':'模型已停用'):(en?'Generate · 1 paid call':'重新生成 · 1 次付费请求'))))));
+    }
+    function SvgPreview({batch,id,model,data,update,setNotice,attempt,success,mode}){
+      const last=attempt?.svgResults?.find(p=>p.id===id);
+      batch=success||attempt||batch||{};
+      const [reload,setReload]=React.useState(0);
       const [expanded,setExpanded]=React.useState(true),[draft,setDraft]=React.useState(''),[official,setOfficial]=React.useState(null),imageUrl=React.useRef(null);
       const requested=batch.svgTest===true,entry=batch.svgResults?.find(item=>item.id===id),key=model.toLocaleLowerCase();
       const [loaded,setLoaded]=React.useState(null),imageKey=entry?.imageKey;
       React.useEffect(()=>{
         if(!imageKey||!expanded)return;
         let alive=true;
-        pictureStore('get',imageKey).then(record=>{if(alive)setLoaded({imageKey,svg:sanitizeSvg(record?.svg||'')})})
-          .catch(()=>{if(alive)setLoaded({imageKey,svg:null})});
+        setLoaded(null);
+        pictureStore('get',imageKey).then(record=>{
+          if(!alive)return;
+          const diagnosis={},svg=record?.svg?sanitizeSvg(record.svg,diagnosis):null;
+          setLoaded({imageKey,svg,issue:record?.svg?diagnosis.code:'missing'});
+        }).catch(()=>{if(alive)setLoaded({imageKey,svg:null,issue:'read'})});
         return ()=>{alive=false};
-      },[imageKey,expanded]);
+      },[imageKey,expanded,reload]);
       const result=imageKey?{...entry,svg:loaded?.imageKey===imageKey?loaded.svg:null}:entry;
       const active=requested&&batch.state&&!['done','stopped'].includes(batch.state);
-      const label=!requested?'未测试':result?.status==='not-run'?'未运行':active&&(!result||result.status==='pending')?'测试中':result?.status==='ready'&&result.svg?'已生成':'无法预览';
+      const loading=imageKey&&loaded?.imageKey!==imageKey;
+      const label=loading?(language==='en'?'Loading':'读取中'):!requested?'未测试':result?.status==='not-run'?'未运行':active&&(!result||result.status==='pending')?'测试中':result?.status==='ready'&&result.svg?'已生成':'无法预览';
       const en=language==='en';
       let placeholder;
       if(label==='测试中')placeholder=result?.startedAt
@@ -435,33 +556,105 @@ window.__ModuleLoader__.load({
         else if(result.status==='unavailable')placeholder=en?'Cannot preview this SVG.':'无法预览：'+reason;
         else placeholder=en?'Generation failed. '+(reason.match(/HTTP \d+/)?.[0]||'Please retry.'):'生成失败：'+(reason||'请重试');
       }
-      if(imageKey&&!result.svg)placeholder=loaded?.imageKey===imageKey?(en?'Saved image unavailable':'无法读取已保存的图片'):(en?'Loading image…':'正在读取图片…');
+      if(result?.imageIssue)placeholder=imageMessage(result.imageIssue);
+      if(imageKey&&!result.svg)placeholder=loading?(en?'Loading saved image…':'正在读取已保存的图片…'):imageMessage(loaded.issue);
       const legacy=data.officialSvgs?.find(item=>item.model.toLocaleLowerCase()===key);
-      React.useEffect(()=>{let alive=true;setOfficial(legacy||null);getOfficial(key).then(async record=>{if(!alive)return;if(record){const next={model:record.model,type:record.type};if(record.type==='image'){imageUrl.current=URL.createObjectURL(record.blob);next.image=imageUrl.current;}else next.svg=record.svg;setOfficial(next);return;}if(!legacy)return;let migrated;if(legacy.image?.startsWith('data:image/')){const blob=await(await fetch(legacy.image)).blob();migrated={key,model,type:'image',blob,updatedAt:legacy.updatedAt||Date.now()};}else if(legacy.svg){migrated={key,model,type:'svg',svg:sanitizeSvg(legacy.svg),updatedAt:legacy.updatedAt||Date.now()};if(!migrated.svg)return;}else return;await putOfficial(migrated);if(!alive)return;const meta={model,type:migrated.type,updatedAt:migrated.updatedAt};update(d=>{d.officialSvgs=(d.officialSvgs||[]).filter(item=>item.model.toLocaleLowerCase()!==key);d.officialSvgs.push(meta);});const next={model,type:migrated.type};if(migrated.type==='image'){imageUrl.current=URL.createObjectURL(migrated.blob);next.image=imageUrl.current;}else next.svg=migrated.svg;setOfficial(next);}).catch(error=>{if(alive)setNotice('读取或迁移官方参考图失败：'+error.message);});return()=>{alive=false;if(imageUrl.current){URL.revokeObjectURL(imageUrl.current);imageUrl.current=null;}};},[key,legacy?.revision,legacy?.updatedAt,legacy?.type]);
-      async function save(source=draft){const svg=sanitizeSvg(source);if(!svg)return setNotice('没有找到可安全展示的 SVG，请检查粘贴内容或文件。');try{await putOfficial({key,model,type:'svg',svg,updatedAt:Date.now()});if(update(d=>{d.officialSvgs=(d.officialSvgs||[]).filter(item=>item.model.toLocaleLowerCase()!==key);d.officialSvgs.push({model,type:'svg',updatedAt:Date.now(),revision:crypto.randomUUID()});})===false)return;setOfficial({model,type:'svg',svg});setDraft('');setNotice('官方 SVG 已保存在本机。','success');}catch(error){setNotice('保存失败：'+error.message);}}
-      async function saveImage(file,type){try{await putOfficial({key,model,type:'image',blob:file,updatedAt:Date.now()});if(update(d=>{d.officialSvgs=(d.officialSvgs||[]).filter(item=>item.model.toLocaleLowerCase()!==key);d.officialSvgs.push({model,type:'image',updatedAt:Date.now(),revision:crypto.randomUUID()});})===false)return;if(imageUrl.current)URL.revokeObjectURL(imageUrl.current);imageUrl.current=URL.createObjectURL(file);setOfficial({model,type,image:imageUrl.current});setDraft('');setNotice('官方图片已保存到本机 IndexedDB。','success');}catch(error){setNotice('保存失败：'+error.message);}}
-      async function importFile(file){if(!file)return;if(official&&!uiConfirm(en?'Replace this model’s local reference?':'替换该模型已有的本地参考图？'))return;const type=file.type.toLowerCase(),ext=file.name.split('.').pop().toLowerCase();if(file.size>10000000)return setNotice('图片或 SVG 文件不能超过 10 MB。');try{if(['png','jpg','jpeg'].includes(ext)){const expected=ext==='png'?'image/png':'image/jpeg';if(type!==expected)return setNotice('文件扩展名与 MIME 类型不匹配，请重新选择有效图片。');if(!await validImage(file,expected))return setNotice('图片内容与文件类型不匹配或文件已损坏。');await saveImage(file,expected);return;}if(ext!=='svg'||type!=='image/svg+xml')return setNotice('仅支持 MIME 与扩展名匹配的 PNG、JPG、JPEG 或 SVG。');const text=await file.text();if(!sanitizeSvg(text))return setNotice('SVG 内容无效或无法安全展示。');await save(text);}catch(error){setNotice('无法读取或保存所选文件：'+error.message);}}
+      const epoch=React.useRef(0),writing=React.useRef(false);
+      const [referenceError,setReferenceError]=React.useState('');
+      function showReference(record){
+        const next=record?{model:record.model,type:record.type}:null;
+        if(record?.type==='image')next.image=URL.createObjectURL(record.blob);
+        else if(record){const info={};next.svg=sanitizeSvg(record.svg,info);if(!next.svg)setReferenceError(imageMessage(info.code));}
+        if(imageUrl.current)URL.revokeObjectURL(imageUrl.current);
+        imageUrl.current=next?.image||null;setOfficial(next);
+      }
+      React.useEffect(()=>{
+        const ticket=++epoch.current;
+        setReferenceError('');setOfficial(null);
+        (async()=>{
+          let record=await getOfficial(key);
+          if(epoch.current!==ticket)return;
+          if(!record&&legacy){
+            const old={key,model,updatedAt:legacy.updatedAt||Date.now()};
+            if(legacy.image?.startsWith('data:image/')){old.type='image';old.blob=await(await fetch(legacy.image)).blob();}
+            else if(legacy.svg){old.type='svg';const info={};old.svg=sanitizeSvg(legacy.svg,info);if(!old.svg)return setReferenceError(imageMessage(info.code));}
+            else return setReferenceError(en?'Reference record not found':'本地参考图记录不存在');
+            if(epoch.current!==ticket)return;
+            record=await putOfficial(old,true);
+            if(epoch.current!==ticket)return;
+            if(record===old)update(d=>{d.officialSvgs=(d.officialSvgs||[]).map(item=>item.model.toLocaleLowerCase()===key&&item.updatedAt===legacy.updatedAt?{model,type:old.type,updatedAt:old.updatedAt}:item)});
+          }
+          if(epoch.current!==ticket)return;
+          showReference(record);
+          if(record?.revision&&record.revision!==legacy?.revision){
+            const {type,revision,updatedAt}=record;
+            update(d=>{
+              const rows=d.officialSvgs||[],current=rows.find(r=>r.model.toLocaleLowerCase()===key);
+              if(current?.revision!==legacy?.revision)return;
+              d.officialSvgs=[...rows.filter(r=>r!==current),{model,type,revision,updatedAt}];
+            });
+          }
+        })().catch(()=>{if(epoch.current===ticket)setReferenceError(imageMessage('read'))});
+        return ()=>{epoch.current++;if(imageUrl.current)URL.revokeObjectURL(imageUrl.current);imageUrl.current=null;};
+      },[key,legacy?.revision,legacy?.updatedAt,legacy?.type,reload]);
+      async function storeReference(content){
+        if(writing.current)return;
+        writing.current=true;
+        const ticket=epoch.current;
+        try{
+          const meta={model,type:content.type,updatedAt:Date.now(),revision:crypto.randomUUID()};
+          const record=await putOfficial({...meta,key,...content});
+          if(ticket!==epoch.current)return;
+          epoch.current++;setReferenceError('');showReference(record);setDraft('');
+          const ok=update(d=>{d.officialSvgs=(d.officialSvgs||[]).filter(item=>item.model.toLocaleLowerCase()!==key);d.officialSvgs.push(meta)});
+          if(ok===false)return setNotice(en?'Reference saved, but the settings index was not updated. Reopen the card.':'参考图已写入本机，但配置索引未更新。请重新打开卡片核对。');
+          setNotice(en?'Reference saved locally.':'参考图已保存在本机。','success');
+        }catch(error){setNotice((en?'Save failed: ':'保存失败：')+error.message)}finally{writing.current=false}
+      }
+      async function save(source=draft){const info={},svg=sanitizeSvg(source,info);if(!svg)return setNotice(imageMessage(info.code));await storeReference({type:'svg',svg})}
+      async function importFile(file){
+        if(!file)return;
+        if(official&&!uiConfirm(en?'Replace this model’s local reference?':'替换该模型已有的本地参考图？'))return;
+        const type=file.type.toLowerCase(),ext=file.name.split('.').pop().toLowerCase();
+        if(file.size>10000000)return setNotice('图片或 SVG 文件不能超过 10 MB。');
+        try{
+          if(['png','jpg','jpeg'].includes(ext)){
+            const expected=ext==='png'?'image/png':'image/jpeg';
+            if(type!==expected)return setNotice('文件扩展名与 MIME 类型不匹配，请重新选择有效图片。');
+            if(!await validImage(file,expected))return setNotice(imageMessage('invalid'));
+            const url=URL.createObjectURL(file);
+            try{const img=new Image();img.src=url;await img.decode()}catch{return setNotice(imageMessage('invalid'))}finally{URL.revokeObjectURL(url)}
+            return await storeReference({type:'image',blob:file});
+          }
+          if(ext!=='svg'||type!=='image/svg+xml')return setNotice('仅支持 MIME 与扩展名匹配的 PNG、JPG、JPEG 或 SVG。');
+          await save(await file.text());
+        }catch(error){setNotice((en?'Import failed: ':'无法读取或保存所选文件：')+error.message)}
+      }
       const [zoom,setZoom]=React.useState(null),dialog=React.useRef(null);
-      const picture=(title,svg,image,empty)=>{
+      const picture=(title,svg,image,empty,generated=false)=>{
         const props={title:model+' · '+title,svg,image,placeholder:empty};
-        return h('div',{className:'cp-picture'},h('strong',{className:'cp-svg-heading',title:en?'Local references are shared across groups by model name.':'同名模型跨分组共用本地参考图。'},title),
+        return h('div',{className:'cp-picture'},h('div',{className:'cp-picture-head'},h('strong',{className:'cp-svg-heading',title:en?'Local references are shared across groups by model name.':'同名模型跨分组共用本地参考图。'},title),generated&&result?.svg&&h('button',{type:'button',className:'cp-reference-accept',onClick:()=>{if(!official||uiConfirm(en?'Replace this model’s local reference?':'替换该模型已有的本地参考图？'))save(result.svg)}},en?'Use as reference':'设为参考图')),
           h('div',{className:'cp-frame'},h(SvgCanvas,props),
             (svg||image)&&h('button',{type:'button',className:'cp-zoom','aria-label':(en?'Enlarge ':'放大')+title,onClick:()=>{setZoom(props);dialog.current.showModal();}},h('span',null,'⤢'))));
       };
-      return h('details',{className:'cp-svg-preview',open:expanded,onToggle:e=>setExpanded(e.currentTarget.open)},h('summary',null,'鹈鹕测试 · '+label),
-        h('div',{className:'cp-pictures'},picture(en?'This run':'本次生成',result?.svg,null,placeholder),picture(en?'Local reference':'本地参考图',official?.svg,official?.image,en?'No reference yet':'尚未设置参考图')),
+      const stamp=(b,p)=>{
+        const date=new Date(p?.startedAt||b?.at);
+        return [Number.isFinite(+date)&&date.toLocaleString(en?'en-US':'zh-CN'),Number.isFinite(p?.elapsedMs)&&(p.elapsedMs/1000).toFixed(1)+'s',Number.isFinite(p?.outputTokens)&&p.outputTokens+(en?' output tokens':' 输出 Token')].filter(Boolean).join(' · ');
+      };
+      const failed=last&&last.status!=='ready'&&last.status!=='pending';
+      return h('details',{className:'cp-svg-preview',open:expanded,onToggle:e=>setExpanded(e.currentTarget.open)},h('summary',null,mode==='reference'?(en?'Shared by model':'同模型共享'):(en?'Pelican · ':'鹈鹕测试 · ')+uiText(label)),
+        h('div',{className:'cp-pictures'},mode!=='reference'&&picture(en?'Latest success':'最近成功',result?.svg,null,placeholder,true),mode!=='output'&&picture(en?'Local reference':'本地参考图',official?.svg,official?.image,referenceError||(en?'No reference yet':'尚未设置参考图'))),
+        mode!=='reference'&&entry&&h('small',{style:{display:'block'}},stamp(batch,entry)),
+        failed&&success&&h('p',{className:'cp-error'},(en?'Latest attempt failed · ':'最新尝试失败 · ')+stamp(attempt,last)+' · '+(last.imageIssue?imageMessage(last.imageIssue):diagnostic(last.error||'生成失败'))),
+        ((imageKey&&!loading&&!result.svg)||referenceError)&&h('button',{type:'button',onClick:()=>setReload(n=>n+1)},en?'Reload locally · free':'重新读取 · 免费'),
         h('dialog',{className:'cp-zoom-dialog',ref:dialog,'aria-label':zoom?.title||model,onClose:()=>setZoom(null),onClick:e=>{if(e.target===e.currentTarget)dialog.current.close()}},
           h('div',{className:'cp-row cp-between'},h('strong',null,zoom?.title),h('button',{type:'button',onClick:()=>dialog.current.close()},en?'Close':'关闭')),zoom&&h(SvgCanvas,zoom)),
-        result?.svg&&h('button',{type:'button',className:'cp-reference-accept',onClick:()=>{if(!official||uiConfirm(en?'Replace this model’s local reference?':'替换该模型已有的本地参考图？'))save(result.svg)}},en?'Use as reference':'设为参考图'),
-        h('details',{className:'cp-reference-edit'},h('summary',null,en?'Upload an image or paste SVG':'上传图片或粘贴 SVG 源码'),
+
+        mode!=='output'&&h('details',{className:'cp-reference-edit'},h('summary',null,en?'Upload an image or paste SVG':'上传图片或粘贴 SVG 源码'),
           h('textarea',{value:draft,onChange:e=>setDraft(e.target.value),placeholder:en?'Paste SVG':'粘贴 SVG 源码',rows:4,'aria-label':model+' SVG'}),
           h('div',{className:'cp-svg-controls'},h('label',null,'选择图片或 SVG 文件',h('input',{type:'file',accept:'.svg,.png,.jpg,.jpeg,image/svg+xml,image/png,image/jpeg',onChange:e=>importFile(e.target.files?.[0])})),h('button',{type:'button',disabled:!draft.trim(),onClick:()=>{if(!official||uiConfirm(en?'Replace this model’s local reference?':'替换该模型已有的本地参考图？'))save()}},en?'Save SVG':'保存参考图'))));
     }
-    function sequence(delay,reverse){
-      if(!delay)return {messages:questions(),waits:[0,11,11,11,11]};
-      const a=questions()[0],b=questions()[0];
-      return {messages:[a,a,b,b],waits:reverse?[0,30,11,11]:[0,11,11,30]};
-    }
+
     const css = `
       .cp-page .cp-wrap button[aria-pressed=true]{background:#1d4ed8!important;color:white!important;border-color:#93b4ff}
       .cp-page .cp-filter input{flex:1 1 170px;width:170px}
@@ -537,7 +730,7 @@ window.__ModuleLoader__.load({
     reference['gpt-4.1'].out=8;
     const color=v=>v==null?'#8898af':v>=.9?'#42dba3':v>=.8?'#a7db75':v>=.6?'#ffd665':v>=.3?'#ff985c':'#ff717c';
     const dot=(bg,title,key)=>h('i',{key,title,'aria-label':title,role:'img',style:{display:'inline-block',width:9,height:9,borderRadius:'50%',background:bg,marginRight:5,verticalAlign:'middle'}});
-    // Display only: never feed partial scores into ranking, cost or stability.
+    // Partial scores may inform estimates, never ranking or stability.
     function trendPoint(t){
       const en=language==='en', rows=[2,3,4].map(n=>t.dev.find(r=>r.round===n));
       const good=rows.filter(r=>r&&valid(r)), n=good.length;
@@ -576,24 +769,32 @@ window.__ModuleLoader__.load({
         onFocus:e=>{e.currentTarget.dataset.closed='no';},onBlur:close,
         onClick:e=>{e.currentTarget.focus({preventScroll:true});e.currentTarget.dataset.closed=e.currentTarget.dataset.closed==='no'?'yes':'no';}};
     }
-    function costs(p,rate,v,detail=false,custom=null){
+    function costs(p,rate,point,detail=false,custom=null){
       if(!p)return h('div',null,'待定价');
+      const {value:v,n:count}=point;
+      const partial=count>0&&count<3;
+      const en=language==='en';
+      const annotation=v==null?(en?'Theoretical range · 0/3':'理论范围 · 0/3'):partial?(count===1?(en?'Rough estimate':'粗略估算'):(en?'Partial estimate':'参考估算'))+' '+count+'/3 · '+pct(v):'';
       const output=custom?.output??2000;
       const money=n=>p.currency+Number(n.toPrecision(5));
       const scenario=(n,t,label)=>{
         const calc=(a,b,out)=>{
-          if(![a,b,out].every(x=>Number.isFinite(x)&&x>=0)||b>a)return '单价待核对';
+          const missing=(en?['input','cached input','output']:['普通输入','缓存输入','输出']).filter((_,i)=>!Number.isFinite([a,b,out][i])||[a,b,out][i]<0);
+          if(missing.length)return (en?'Missing price: ':'缺少单价：')+missing.join(' / ');
+          if(b>a)return '单价待核对';
+          if(v==null)return money((n*b+out*output)*rate/1e6)+' – '+money((n*a+out*output)*rate/1e6);
           const read=n*((1-v)*a+v*b)*rate/1e6,write=out*output*rate/1e6;
           if(!Number.isFinite(read+write))return '单价待核对';
           return detail?'输入 '+money(read)+' · 输出 '+money(write)+' · 全未命中 '+money(n*a*rate/1e6+write)+' · 每百万普通/缓存/输出 '+[a,b,out].join('/') : money(read+write);
         };
-        const result=!t?'长档待核对':rate==null||String(rate).trim()===''||!Number.isFinite(+rate)||+rate<0?'待填倍率':!Number.isFinite(t.out)?'输出价待核对':v==null?'缺命中率':calc(t.a,t.b,t.out)+(t.peak!=null?' – '+calc(t.peak,t.hit,t.peakOut):'');
+        const result=!t?'长档待核对':rate==null||String(rate).trim()===''||!Number.isFinite(+rate)||+rate<0?'待填倍率':calc(t.a,t.b,t.out)+(t.peak!=null?' – '+calc(t.peak,t.hit,t.peakOut):'');
         const name=custom?label:language==='en'?`${n/1000}K in + 2K out ${label==='长档'?'· Long tier':label?'· Short tier':''}`:n/1000+'K 输入 + 2K 输出 '+label;
-        if(custom)return h('b',null,result);
+        const shown=partial&&typeof result==='string'&&result.startsWith(p.currency)?'≈ '+result:result;
+        if(custom)return h('b',null,annotation&&annotation+' · ',shown);
         const rule=p.boundary?`输入超过 ${p.boundary/1000}K 才进入长档，整次请求按长档价计算。${label==='长档'?'这里取超过门槛的第一个整 K，方便估算刚进入长档时的费用。':'100K 在短档内。'}`:'100K 是统一比较用量。未列长档不代表一定没有分档。';
         const rates=t&&[t.a,t.b,t.out].every(Number.isFinite)?`每百万普通输入 ${p.currency}${t.a}、缓存输入 ${p.currency}${t.b}、输出 ${p.currency}${t.out}。`:'单价不完整时不套用其他档位。';
-        const tip=language==='en'?`${p.boundary?'Above '+p.boundary/1000+'K input tokens, the entire call uses the long tier. ':''}${t?'Regular / cached / output per million: '+p.currency+[t.a,t.b,t.out].join(' / ')+'. ':''}Uses ${pct(v)} cache hits, 2K output and group multiplier. Excludes cache write fees.`:rule+rates+`按最新开发命中率（${pct(v)}）拆分输入，加 2K 计费输出，再乘分组倍率。仅模拟，不含另计的缓存写入费。`;
-        return h('div',detail?null:explain(name+' '+result,tip),h('small',null,name),h(detail?'span':'b',null,result));
+        const tip=v==null?(en?'All hits to all misses, including output. No measured rate.':'按输入全命中到全未命中计算，含输出费用。没有实测命中率。'):language==='en'?`${p.boundary?'Above '+p.boundary/1000+'K input tokens, the entire call uses the long tier. ':''}${t?'Regular / cached / output per million: '+p.currency+[t.a,t.b,t.out].join(' / ')+'. ':''}Uses ${pct(v)} cache hits, 2K output and group multiplier. Excludes cache write fees.`:rule+rates+`按最新开发命中率（${pct(v)}）拆分输入，加 2K 计费输出，再乘分组倍率。仅模拟，不含另计的缓存写入费。`;
+        return h('div',detail?null:explain(name+' '+shown,tip),h('small',null,name,annotation&&' · '+annotation),h(detail?'span':'b',null,shown));
       };
       if(custom)return scenario(custom.input,p.boundary&&custom.input>p.boundary?p.long:p,'');
       return h('div',{className:'cp-scenarios'},scenario(100000,p,p.boundary?'短档':''),p.boundary&&scenario((Math.floor(p.boundary/1000)+1)*1000,p.long,'长档'));
@@ -613,13 +814,8 @@ window.__ModuleLoader__.load({
         const score = measured.length===4 && total ? hits/total : null;
         const s=summary(rows,batch.standard===prior);
         const stopped=batch.stops?.find(t=>t.id===id);
-        if(batch.standard===delayMode){
-          const pairs=[0,2].map(i=>({warm:rows[i],again:rows[i+1]})).filter(p=>p.warm);
-          const complete=pairs.length===2&&pairs.every(p=>!p.warm.error&&p.warm.hasResponse&&p.again&&valid(p.again)&&!(p.warm.cachedTokens>0));
-          const byWait=new Map(pairs.filter(p=>p.again&&valid(p.again)).map(p=>[p.again.wait===6?11:p.again.wait,p.again.cachedTokens/input(p.again)]));
-          const diff=complete?100*(byWait.get(30)-byWait.get(11)):null;
-          return h('section',{key:id,className:'cp-group'},h('strong',null,rows[0].title),h('div',{className:'cp-grid'},pairs.map(({warm,again},i)=>h('div',{className:'cp-cell',key:i},again?again.wait+' 秒后重复':'未完成',h('b',null,!again?'—':again.error||(!again.hasResponse?'无响应':valid(again)?pct(again.cachedTokens/input(again)):'未报告')),h('small',null,'实际等待 '+(again?.gap??'—')+' 秒 · 预热 '+(warm.error||(!warm.hasResponse?'失败':valid(warm)?pct(warm.cachedTokens/input(warm)):'未报告')))))),h('small',null,diff==null?'对照不完整或预热已命中，不作比较。':'30 秒比 11 秒相差 '+(diff>0?'+':'')+diff.toFixed(1)+' 个百分点。单次差异不能证明原因。'));
-        }
+        if(batch.pace==='pair')return h('section',{key:id,className:'cp-group'},h('strong',null,rows[0].title||rows[0].model),h('pre',null,rows.map(r=>[r.round,r.caseName,diagnostic(r.error)||JSON.stringify(r.usage)].join(' · ')).join('\n')));
+
         const phase=(label,start)=>{
           const rowsInPhase=measured.filter(r=>r.round===start || r.round===start+1);
           const tokens=rowsInPhase.reduce((s,r)=>s+input(r),0);
@@ -640,7 +836,7 @@ window.__ModuleLoader__.load({
               ratio!=null && h('progress',{value:ratio,max:1,'aria-label':'缓存占比'}),
               h('small',null,diagnostic(r.error) || `${fmt(r.cachedTokens)} / ${fmt(input(r))} · ${fmt(r.elapsedMs)} ms`));
           })),
-          batch.rates?.[rows[0].model]&&h('details',null,h('summary',null,'测试时估价 · ×'+(batch.rate??'待填')),costs(batch.rates[rows[0].model],batch.rate,s.chat.value,true)),
+          batch.rates?.[rows[0].model]&&h('details',null,h('summary',null,'测试时估价 · ×'+(batch.rate??'待填')),costs(priceFor(rows[0].model,batch.rates[rows[0].model]),batch.rate,batch.standard===standard?trendPoint({at:batch.at,dev:rows}):{value:s.chat.value,n:3},true)),
           h('details',null,h('summary',null,'查看各轮 usage'),h('pre',null,rows.map(r=>`${language==='en'?String(r.caseName).replace(/[^/]+$/,s=>' '+uiText(s.trim())):r.caseName}\n${diagnostic(r.error) || JSON.stringify(r.usage,null,2) || uiText('未报告')}`).join('\n\n'))));
       });
     }
@@ -699,7 +895,8 @@ window.__ModuleLoader__.load({
           h('div',{className:'cp-row cp-between'},h('b',null,(en?'Completed ':'已完成 ')+p.completed+'/'+p.total+(p.skipped?(en?' · Skipped ':' · 跳过 ')+p.skipped:'')),
             h('small',null,(en?'Elapsed ':'已用 ')+duration(now-p.startedAt)+(en?' · Est. remaining ':' · 预计剩余 ')+duration(p.remainingMs)+(p.svgPending?(en?' · Pelicans left ':' · 待完成鹈鹕 ')+p.svgPending:'')))),
         tasks.map(t=>{
-          const phase=t.phase==='svg'?(en?'Pelican':'鹈鹕'):t.round?(en?'Round ':'第 ')+t.round+'/'+(t.five?5:4)+(en?'':' 轮'):'';
+          const started=t.svgResults?.find(p=>p.status==='pending'&&p.startedAt)?.startedAt;
+          const phase=t.phase==='svg'?(en?'Pelican':'鹈鹕')+(started?' '+duration(now-started)+' / 5:00':''):t.round?(en?'Round ':'第 ')+t.round+'/'+5+(en?'':' 轮'):'';
           const state=t.state==='waiting'?(en?'Wait ':'等待 ')+duration(t.next-now):t.state==='queued'?(en?'Queued':'排队中'):t.state==='stopping'?(en?'Stopping':'停止中'):(en?'Requesting':'请求中');
           return h('div',{key:t.id,className:'cp-row cp-between'},h('span',null,[t.name,t.model,(t.completedRequests??t.results.length)+'/'+t.requests,phase,state].filter(Boolean).join(' · ')),button('停止本组',()=>stop(t.id),'',t.state==='stopping'));
         }));
@@ -721,7 +918,7 @@ window.__ModuleLoader__.load({
         h('button',{type:'button','aria-label':'关闭提示',onClick:close},'×'));
     }
     function normalizeData(old){
-        if(old.links) return {...old,history:Array.isArray(old.history)?old.history:[],limit:old.limit??200000,pace:normalizePace(old.pace),links:old.links.map(({key,...link})=>({...link,baseUrl:link.baseUrl??'',
+        if(old.links) return {...old,history:Array.isArray(old.history)?old.history:[],pace:normalizePace(old.pace),links:old.links.map(({key,...link})=>({...link,baseUrl:link.baseUrl??'',
           groups:(link.groups||[]).map(g=>({...g,models:g.models||[],key:g.key??key??''}))}))};
         const links=[];
         for(const g of old.groups) for(const c of g.connections){
@@ -733,7 +930,7 @@ window.__ModuleLoader__.load({
         }
         // Keep every historical batch. The selected pace only filters the dashboard; it must never delete old results.
         const {groups,...rest}=old;
-        return {...rest,links:links.map(({key,...link})=>({...link,groups:link.groups.map(g=>({...g,key:key||''}))})),limit:old.limit??200000,pace:normalizePace(old.pace),history:old.history||[]};
+        return {...rest,links:links.map(({key,...link})=>({...link,groups:link.groups.map(g=>({...g,key:key||''}))})),pace:normalizePace(old.pace),history:old.history||[]};
     }
     function Page() {
       const [uiLanguage,setUiLanguage]=React.useState(()=>{try{return localStorage.getItem(LANGUAGE_KEY)==='en'?'en':'zh'}catch{return 'zh'}});
@@ -749,28 +946,47 @@ window.__ModuleLoader__.load({
       const busy=sending||tasks.length>0;
       const ownerKey=KEY+':background';
       function ownerId(){let id=localStorage.getItem(ownerKey);if(!id||!/^[a-f0-9-]{36}$/i.test(id)){id=crypto.randomUUID();localStorage.setItem(ownerKey,id);}return id;}
-      const generation=React.useRef(0),idleChecked=React.useRef(false);
+      const generation=React.useRef(0),idleChecked=React.useRef(false),lastRead=React.useRef(null);
       const storageSize=React.useMemo(()=>{
         const kib=bytes=>Math.ceil(bytes/1024);
         return {index:kib(new TextEncoder().encode(JSON.stringify(data)).length),
-          svg:kib(picturesOf(data.history).reduce((n,p)=>n+(p.bytes||0),0))};
+          count:picturesOf(allRuns(data)).filter(p=>p.imageKey||p.svg).length,
+          svg:kib(picturesOf(allRuns(data)).reduce((n,p)=>n+(p.bytes||0),0))};
       },[data]);
       async function command(operation,extra={}){
         const owner=ownerId(),seq=++generation.current;
         const response=await post({operation,owner,...extra});
         if(!Array.isArray(response.tasks))throw Error('请重启 DSH 加载后台任务服务');
         if(seq!==generation.current)return;
-        if(operation==='status'&&!response.tasks.length&&idleChecked.current)return;
-        idleChecked.current=false;
-        const done=response.tasks.filter(t=>['done','stopped'].includes(t.state));
-        const active=response.tasks.filter(t=>!done.includes(t));
-        setTasks(active);setProgress(response.progress);setLive(active.find(t=>t.state==='running')||active[0]||null);
+        const sync=()=>reconcile(operation,owner,seq,response);
+        if(window.navigator?.locks)return window.navigator.locks.request(KEY+':sync',sync);
+        return sync();
+      }
+      async function reconcile(operation,owner,seq,response){
+        if(seq!==generation.current)return;
         const baseline=localStorage.getItem(KEY);
+        if(operation==='status'&&!response.tasks.length&&idleChecked.current&&lastRead.current===baseline)return;
+        idleChecked.current=false;
         if(baseline&&!readStored(KEY))throw Error(language==='en'?'Unreadable local data. Saving paused.':'本地数据无法读取，已暂停写入。');
         const saved=load();
-        const migrate=picturesOf(saved.history).some(p=>p.svg);
-        const prior=new Map(saved.history.map(b=>[b.id,b]));
-        const synced=response.tasks.filter(t=>t.results.length).map(t=>{
+        // Storage events never fire in the writing window. Other mounted panes still need the final snapshot.
+        if(lastRead.current!==baseline){setData(saved);lastRead.current=baseline;}
+        const previous=allRuns(saved);
+        const migrate=picturesOf(previous).some(p=>p.svg);
+        const prior=new Map(previous.map(b=>[b.id,b]));
+        const invalid=response.tasks.filter(t=>{
+          if(!terminal(t))return false;
+          const svgCount=(t.svgResults||[]).filter(p=>!['pending','not-run'].includes(p.status)).length;
+          const seen=new Set(t.results.map(r=>JSON.stringify([r.id,r.round])));
+          return seen.size!==t.results.length||t.completedRequests!=null&&(
+            t.completedRequests!==t.results.length+svgCount||
+            t.requests!=null&&t.completedRequests+(t.skipped||0)!==t.requests);
+        });
+        if(invalid.length)setNotice(language==='en'?'Incomplete task snapshot. Awaiting redelivery.':'部分任务的轮次与后台计数不符，已保留等待同步，不会重新发起测试。');
+        const accepted=response.tasks.filter(t=>!invalid.includes(t)&&!olderRun(prior.get(t.id),t));
+        const done=accepted.filter(terminal),active=accepted.filter(t=>!terminal(t));
+        setTasks(active);setProgress(response.progress);setLive(active.find(t=>t.state==='running')||active[0]||null);
+        const synced=accepted.filter(t=>terminal(t)||t.results.length||t.svgResults?.some(p=>p.status!=='pending')).map(t=>{
           const old=prior.get(t.id);
           // A completed image is immutable for this task. Avoid reparsing it on every poll.
           const svgResults=(t.svgResults||[]).map(item=>{
@@ -779,42 +995,64 @@ window.__ModuleLoader__.load({
           });
           return {...t,svgResults};
         });
-        const fresh=synced.filter(t=>{const old=prior.get(t.id);return !old||old.results.length!==t.results.length||old.state!==t.state||JSON.stringify(old.svgResults||[])!==JSON.stringify(t.svgResults||[])});
-        const orphaned=saved.history.filter(b=>b.state&&!['done','stopped'].includes(b.state)&&!response.tasks.some(t=>t.id===b.id));
+        const fresh=synced.filter(t=>!sameRun(prior.get(t.id),t));
+        const orphaned=previous.filter(b=>b.state&&!terminal(b)&&!response.tasks.some(t=>t.id===b.id)&&(!b.serverEpoch||!response.serverEpoch||b.serverEpoch!==response.serverEpoch));
         if(fresh.length||orphaned.length||migrate){
-          for(const b of orphaned)prior.set(b.id,{...b,state:'stopped',reason:'后台已退出'});
+          for(const b of orphaned)prior.set(b.id,{...b,state:'stopped',syncMissing:true,reason:b.serverEpoch&&response.serverEpoch?'后台已重启，未收到最终成绩':'未找到后台任务，最终成绩未确认'});
           const ids=new Set(fresh.map(t=>t.id));
           // Queue delivery can lag behind newer tests. Trim acknowledged history only.
           const protectedIds=new Set(synced.map(t=>t.id));
-          let room=Math.max(0,100-protectedIds.size);
-          const history=!fresh.length&&!orphaned.length?saved.history:[...fresh,...saved.history.filter(b=>!ids.has(b.id)).map(b=>b.id?prior.get(b.id):b)]
-            .sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)).filter(b=>protectedIds.has(b.id)||room-- > 0);
+          const combined=[...fresh,...previous.filter(b=>!ids.has(b.id)).map(b=>b.id?prior.get(b.id):b)]
+            .sort((a,b)=>Date.parse(b.at)-Date.parse(a.at));
+          const cache=combined.filter(b=>!b.svgOnly);
+          let room=Math.max(0,100-cache.filter(b=>protectedIds.has(b.id)).length);
+          const history=cache.filter(b=>protectedIds.has(b.id)||room-- > 0);
+          const pinned=new Set([...pictureIndex(combined).values()].flatMap(x=>[x.attempt,x.success]));
+          const retained=new Set(history);
+          const pelicans=combined.filter(b=>!retained.has(b)&&(pinned.has(b)||protectedIds.has(b.id))).map(b=>b.svgOnly?b:{
+            id:b.id,at:b.at,groupKey:b.groupKey,effort:b.effort,svgOnly:true,svgTest:true,results:[],
+            svgResults:b.svgResults.map(p=>({...p,revision:p.revision??b.results.find(r=>r.id===p.id)?.revision??0}))});
           const prices={...saved.prices};for(const t of fresh)for(const id of t.verified||[])if(t.rates[id]?.at>=(prices[id]?.at||0))prices[id]=t.rates[id];
 
-          if(picturesOf(history).some(p=>p.svg))await archiveImages(history);
-          if(seq!==generation.current||baseline!==localStorage.getItem(KEY))return;
-          const next={...saved,history,prices};localStorage.setItem(KEY,JSON.stringify(next));setData(next);
-          cleanPictures(saved.history,history,cleanupWarning);
+          const created=new Set(),next={...saved,history,pelicans,prices};
+          let committed=false;
+          try{
+            if(picturesOf(allRuns(next)).some(p=>p.svg))await archiveImages(allRuns(next),created);
+            if(seq!==generation.current||baseline!==localStorage.getItem(KEY))return;
+            const encoded=JSON.stringify(next);
+            localStorage.setItem(KEY,encoded);
+            if(localStorage.getItem(KEY)!==encoded)throw Error(language==='en'?'Save verification failed. Retrying.':'成绩写入后核验失败，将重新同步。');
+            committed=true;lastRead.current=encoded;setData(next);
+          }finally{
+            // A competing tab may have committed the same key. Recheck on the next successful sync.
+            if(!committed&&created.size)queueCleanup(created,[],cleanupWarning);
+          }
+          cleanPictures(previous,allRuns(next),cleanupWarning);
         }
         idleChecked.current=!response.tasks.length;
         if(done.length){
           const completed=synced.filter(t=>done.some(d=>d.id===t.id));
+          const durable=new Map(allRuns(load()).map(b=>[b.id,b]));
+          if(completed.length!==done.length||!completed.every(t=>sameRun(durable.get(t.id),t)))throw Error(language==='en'?'Final result not verified. Retrying.':'最终成绩未核验，后台保留任务等待重试。');
           const ids=completed.filter(t=>t.standard===standard).map(t=>t.id);
           if(ids.length)setCompletedIds(prev=>[...new Set([...prev,...ids])]);
           const pictures=completed.flatMap(t=>t.svgResults),rows=completed.flatMap(t=>t.results);
           const bad=done.find(t=>t.reason),en=language==='en';
+          const problem=pictures.find(r=>r.imageIssue||r.error);
           const skips=done.reduce((n,t)=>n+(t.skipped||0),0);
-          const summary=[(en?'Cache ':'缓存 ')+rows.filter(r=>!r.error&&r.hasResponse).length+'/'+rows.length,
+          const summary=[rows.length&&(en?'Cache ':'缓存 ')+rows.filter(r=>!r.error&&r.hasResponse).length+'/'+rows.length,
             pictures.length&&(en?'Pelican ':'鹈鹕 ')+pictures.filter(r=>r.status==='ready').length+'/'+pictures.length,
+            problem&&problem.model+' · '+(problem.imageIssue?imageMessage(problem.imageIssue):diagnostic(problem.error)),
             skips&&(en?'Skipped ':'跳过 ')+skips,bad&&bad.name+' · '+diagnostic(bad.reason),
             done.some(t=>t.state==='stopped')&&(en?'In-flight requests may still be billed.':'已发出的请求仍可能计费。')].filter(Boolean).join(' · ');
           if(bad||pictures.some(r=>r.status!=='ready')||rows.some(r=>r.error||!r.hasResponse))setNotice(summary);
           else success(summary+(en?' · Saved':' · 已保存'));
-          await post({operation:'ack',owner,ids:done.map(t=>t.id)});
+          await post({operation:'ack',owner,ids:done.map(t=>t.id),receipts:done.map(t=>({id:t.id,completedRequests:t.completedRequests,rows:t.results.length,state:t.state}))});
         }
       }
       React.useEffect(()=>{
         let disposed=false,timer;
+        if(readStored(cleanupKey)?.length)cleanPictures([],allRuns(load()),cleanupWarning);
         async function poll(){if(disposed)return;try{if(!running.current)await command('status');}catch(e){if(!disposed)setNotice(uiText('后台状态未同步：')+diagnostic(e.message));}finally{if(!disposed)timer=setTimeout(poll,1500);}}
         const reload=e=>{if(e.key===KEY&&e.newValue&&readStored(KEY)){idleChecked.current=false;const next=load();pruneSelection(next);setData(next);}};
         window.addEventListener?.('storage',reload);poll();return ()=>{disposed=true;generation.current++;clearTimeout(timer);window.removeEventListener?.('storage',reload);};
@@ -822,7 +1060,7 @@ window.__ModuleLoader__.load({
       async function stop(id){try{await command('stop',{id})}catch(e){setNotice(uiText('停止状态待核实：')+diagnostic(e.message))}}
       const pace=normalizePace(data.pace);
       const [preview,setPreview]=React.useState(null),[batchOpen,setBatchOpen]=React.useState(false),[batchSelection,setBatchSelection]=React.useState({});
-      const [batchSvg,setBatchSvg]=React.useState({});
+      const [testMode,setTestMode]=React.useState('cache');
       function selectedIds(key,group){return group.models.filter(m=>m.enabled&&batchSelection[key]?.includes(m.id)).map(m=>m.id)}
       function pruneSelection(next){
         setBatchSelection(prev=>{
@@ -838,7 +1076,7 @@ window.__ModuleLoader__.load({
       const update = fn => {
         if(localStorage.getItem(KEY)&&!readStored(KEY)){setNotice(language==='en'?'Unreadable local data. Saving paused.':'本地数据无法读取，已暂停写入。');return false;}
         const next=load();
-        if(JSON.stringify(next.links)!==JSON.stringify(data.links)||next.limit!==data.limit){
+        if(JSON.stringify(next.links)!==JSON.stringify(data.links)){
           setData(next);setNotice(language==='en'?'Settings changed in another tab. Review and retry.':'其他窗口修改了配置，已刷新，请核对后重试。');return false;
         }
         fn(next);
@@ -848,7 +1086,7 @@ window.__ModuleLoader__.load({
       const button=(title,onClick,cls='',disabled=false)=>h('button',{type:'button',onClick,className:cls,disabled},title);
       const quiz=React.useMemo(questions,[]);
       const bytes=quiz.flat().reduce((s,m)=>s+new TextEncoder().encode(m.content).length,0);
-      const svgBytes=new TextEncoder().encode(svgPrompt).length;
+
       const [waiting,setWaiting]=React.useState(false), [sort,setSort]=useDisplay('sort',['chat','ms','time','low']);
       const running=React.useRef(null);
       const [work,setWork]=React.useState(readWork),workRef=React.useRef(work);
@@ -862,7 +1100,23 @@ window.__ModuleLoader__.load({
       const [groupSvg,setGroupSvg]=React.useState({});
       const [completedIds,setCompletedIds]=React.useState([]);
       const root=React.useRef(null);
-      const [view,setView]=useDisplay('view',['group','model','flat']),[progress,setProgress]=React.useState(null),[svgRetest,setSvgRetest]=React.useState({});
+      const [view,setView]=useDisplay('view',['group','model','flat']),[progress,setProgress]=React.useState(null),[birdPanel,setBirdPanel]=React.useState('');
+      const english=language==='en',say=(zh,en)=>english?en:zh;
+      const scrollMemory=React.useRef({}),gallery=birdPanel==='gallery';
+      function switchPage(next){
+        if(next===birdPanel)return;
+        const el=root.current;
+        if(el)scrollMemory.current[birdPanel]=el.scrollTop;
+        setBirdPanel(next);setBatchOpen(false);
+        if(el)requestAnimationFrame(()=>{el.scrollTop=scrollMemory.current[next]||0});
+      }
+      function openTest(){setTestMode(gallery?'bird':'cache');setBatchOpen(true);if(root.current)root.current.scrollTop=0}
+      function usageHint(plans){
+        const count=plans.reduce((n,p)=>n+p.jobs.length,0);if(count<2)return null;
+        const tokens=fmt(plans.reduce((n,p)=>n+p.inputEstimate,0));
+        const drawings=plans.reduce((n,p)=>n+(p.svgTest?p.jobs.length:0),0);
+        return h('small',{className:'cp-usage-hint','aria-live':'polite'},say('本轮预计消耗约 '+tokens+' 输入 Token','Estimated input: ~'+tokens+' tokens'),drawings?say(' · 含 '+drawings+' 次绘图，输出另计',' · '+drawings+' drawings, output extra'):'');
+      }
       const [config,setConfig]=React.useState(!data.links.some(l=>l.groups.some(g=>g.models.length)));
       const [priceState,setPriceState]=React.useState('');
       const [priceDrafts,setPriceDrafts]=React.useState({});
@@ -875,12 +1129,12 @@ window.__ModuleLoader__.load({
         return found;
       }
       React.useEffect(()=>()=>running.current?.abort(),[]);
-      function plan(link,group,delay=false){
+      function plan(link,group){
         const jobs=group.models.filter(m=>m.enabled).map(m=>({c:{...m,key:group.key.trim(),baseUrl:link.baseUrl},title:`${link.name} / ${group.name} · ${m.model}`}));
-        const count=jobs.length,svgTest=!delay&&group.svgTest===true,requests=count*(delay?4:quiz.length+(svgTest?1:0));
-        const ceiling=(delay?4*quiz[0].reduce((n,m)=>n+new TextEncoder().encode(m.content).length+32,0):bytes+quiz.flat().length*32+(svgTest?svgBytes+32:0))*count;
+        const count=jobs.length,svgOnly=group.svgOnly===true,svgTest=svgOnly||(group.svgTest===true),requests=count*(svgOnly?1:quiz.length+(svgTest?1:0));
+
         let samples=0;
-        const expected=jobs.reduce((sum,{c})=>{
+        const expected=svgOnly?0:jobs.reduce((sum,{c})=>{
           for(const b of data.history){
             if(b.standard!==standard || b.groupKey!==link.id+':'+group.id) continue;
             const rows=b.results.filter(r=>r.model===c.model);
@@ -890,21 +1144,21 @@ window.__ModuleLoader__.load({
           }
           return sum+Math.round(bytes/2+quiz.flat().length*8);
         },0);
-        const estimate=fmt(expected+count*(svgTest?Math.round(svgPrompt.length/2+8):0));
-        const reason=!count?'请选择模型':jobs.some(({c})=>![c.baseUrl,c.key,c.model].every(v=>v?.trim()))?'请补全连接或模型信息':!(data.limit>=ceiling)?`本组安全预算 ${fmt(ceiling)} 超出单次上限 ${fmt(data.limit)}，请减少勾选或调整上限。`:'';
-        return {delay,jobs,requests,estimate,samples,reason,ceiling,effort:effortOf(group),svgTest,key:link.id+':'+group.id,name:link.name+' / '+group.name};
+        const inputEstimate=expected+count*(svgTest?Math.round(svgPrompt.length/2+8):0);
+        const reason=!count?'请选择模型':jobs.some(({c})=>![c.baseUrl,c.key,c.model].every(v=>v?.trim()))?'请补全连接或模型信息':'';
+        return {svgOnly,jobs,requests,inputEstimate,samples,reason,effort:effortOf(group),svgTest,key:link.id+':'+group.id,name:link.name+' / '+group.name};
       }
       async function run(task,clear){if(await submit([task]))clear?.()}
       function planError(plans){
         const invalid=plans.find(p=>p.reason);
         if(invalid)return invalid.name+' · '+uiText(invalid.reason);
-        if(plans.length>40||plans.reduce((n,p)=>n+p.requests,0)>200||plans.reduce((n,p)=>n+p.ceiling,0)>data.limit)
-          return language==='en'?'Over safety limit. Select fewer routes.':'超出安全上限，请减少勾选。';
+        if(plans.length>40||plans.reduce((n,p)=>n+p.requests,0)>200)
+          return say('每批最多 40 组、200 次请求，请分批提交。','Split the batch: max 40 groups or 200 calls per batch.');
         return '';
       }
       function currentPlans(plans){
         const latest=load();
-        return data.limit===latest.limit&&plans.every(p=>{
+        return plans.every(p=>{
           const {link,group}=byGroup.get(p.key),l=latest.links.find(x=>x.id===link.id),g=l?.groups.find(x=>x.id===group.id);
           return g&&l.baseUrl===link.baseUrl&&g.key===group.key&&g.rate===group.rate&&effortOf(g)===p.effort&&p.jobs.every(({c})=>g.models.some(m=>m.id===c.id&&m.enabled&&m.model===c.model&&(m.revision||0)===(c.revision||0)));
         });
@@ -916,22 +1170,26 @@ window.__ModuleLoader__.load({
         if(!currentPlans(plans))return setNotice(changed);
         running.current=new AbortController();setSending(true);setNotice('');generation.current++;
         try{
-          const prices=await refresh([...new Set(plans.flatMap(t=>t.jobs.map(j=>j.c.model)))]);
+          const prices=plans.every(t=>t.svgOnly)?{}:await refresh([...new Set(plans.flatMap(t=>t.jobs.map(j=>j.c.model)))]);
           if(running.current.signal.aborted)return;
           if(!currentPlans(plans))return setNotice(changed);
           const groups=plans.map(task=>({key:task.key,name:task.name,effort:task.effort,rate:byGroup.get(task.key).group.rate,svgTest:task.svgTest,
-            pace:task.delay?'pair':pace,standard:task.delay?delayMode:standard,
+            svgOnly:task.svgOnly,pace,standard:task.svgOnly?'pelican-v1':standard,
             verified:task.jobs.map(j=>j.c.model).filter(id=>Object.hasOwn(prices,id)),
             rates:Object.fromEntries(task.jobs.map(({c})=>[c.model,priceFor(c.model,prices[c.model]||catalog(c.model))])),
             jobs:task.jobs.map(({c,title})=>{
-              const last=task.delay&&data.history.find(b=>b.standard===delayMode&&b.groupKey===task.key&&b.results.length===4&&b.results[0].model===c.model);
-              const {messages,waits}=sequence(task.delay,last?.results?.[1]?.wait===11);
-              return {id:c.id,model:c.model,title,baseUrl:c.baseUrl,key:c.key,revision:c.revision||0,svgTest:task.svgTest,rounds:messages.map((messages,i)=>({messages,wait:task.delay?waits[i]:pace,caseName:title+' / '+(task.delay?(i%2?waits[i]+' 秒重复':'独立预热'):labels[i])}))};
+
+              const messages=task.svgOnly?[]:questions();
+              return {id:c.id,model:c.model,title,baseUrl:c.baseUrl,key:c.key,revision:c.revision||0,svgTest:task.svgTest,rounds:messages.map((messages,i)=>({messages,wait:pace,caseName:title+' / '+labels[i]}))};
             })}));
           await command('start',{groups,parallel:true,token:crypto.randomUUID()});
-          if(plans===treePlans){setBatchSvg({});setBatchSelection({});setBatchOpen(false);}
+          if(plans===treePlans){setTestMode('cache');setBatchSelection({});setBatchOpen(false);}
           return true;
-        }catch(e){setNotice(language==='en'?'Check the task status before submitting again. '+diagnostic(e.message):'后台提交或同步异常：'+e.message+'。请查看任务状态，勿重复提交。');}
+        }catch(e){
+          if(plans.every(t=>t.svgOnly)&&['分组参数不一致','测试模式不一致'].includes(e.message)){
+            setNotice(say('后台拒绝了鹈鹕单测（'+e.message+'），可能仍在运行旧版。请等其他任务保存后，完整退出并重新打开 DSH，再试一次。','Pelican-only request rejected. The backend may be outdated. Let other tasks finish saving, then fully quit and reopen DSH before retrying.'));
+          }else setNotice(language==='en'?'Check the task status before submitting again. '+diagnostic(e.message):'后台提交或同步异常：'+e.message+'。请查看任务状态，勿重复提交。');
+        }
         finally{running.current=null;setSending(false)}
       }
       async function models(c){
@@ -973,7 +1231,7 @@ window.__ModuleLoader__.load({
           const all=g.models.length>0 && g.models.every(m=>m.enabled);
           const task=plan(c,{...g,svgTest:groupSvg[key]===true}), active=tasks.find(t=>t.groupKey===task.key), selected=selectedIds(task.key,g).length>0;
           const [accent,bg]=routePalette(key),open=opened[key]??false;
-          const en=language==='en',usage=task.ceiling/data.limit;
+          const en=language==='en';
           const test=button(active?'▶ '+(active.completedRequests??active.results.length)+'/'+active.requests:'测试本组',()=>run(task,()=>setGroupSvg(prev=>({...prev,[key]:false}))),'cp-primary',sending||!!loading||!!task.reason||!!active);
           return h('div',{key:g.id,className:'cp-pack','data-open':open,style:{'--route':accent,'--tint':bg}},
             h('div',{className:'cp-row cp-pack-top'},h('button',{type:'button',className:'cp-pack-toggle','aria-expanded':open,onClick:()=>setOpened({...opened,[key]:!open})},
@@ -985,8 +1243,8 @@ window.__ModuleLoader__.load({
 
                 setBatchSelection(s=>({...s,[key]:e.target.checked?g.models.filter(m=>m.enabled).map(m=>m.id):[]}));
               }}),selected?'加入批量测试':'加入批量测试'),
-              task.jobs.length>0&&h('small',null,`已选 ${task.jobs.length}/${g.models.length} · ${task.requests} 次请求 · 预计输入约 ${task.estimate} token${task.svgTest?(language==='en'?' · Up to 8192 tokens per SVG':' · 每张 SVG 最多输出 8192 token'):''} · ${task.samples?`${task.samples} 个模型参考实测`:'按代码文本估算'}`),
-              task.jobs.length>0&&h('small',{style:{color:usage>1?'#ff8585':usage>=.8?'#ffcf72':'#94a8bf'}},en?'Safety budget ':'安全预算检查 ',fmt(task.ceiling),' / ',fmt(data.limit),usage>=.8?(en?' · Check limit':' · 注意限额'):'')),
+              task.jobs.length>0&&h('small',null,task.jobs.length+say(' 个模型 · ',' models · ')+task.requests+say(' 次请求',' calls')),usageHint([task])),
+
               h('div',{className:'cp-row cp-controls'},h('div',{className:'cp-effort',role:'group',title:en?'None leaves reasoning to the provider. Higher levels can take longer and cost more.':'不指定时由服务商决定。推理强度越高，耗时与费用可能越高。','aria-label':g.name+' 推理强度'},h('small',null,'推理强度'),['none','low','medium','high'].map(e=>h('button',{type:'button',key:e,'aria-pressed':task.effort===e,onClick:()=>change(x=>x.effort=e)},effortName(e)))),
               h('label',{className:'cp-svg-toggle'},h('input',{type:'checkbox',checked:groupSvg[key]===true,disabled:sending,onChange:e=>{const v=e.target.checked;setGroupSvg(prev=>({...prev,[key]:v}))}}),en?'Pelican · this run only':'鹈鹕测试 · 仅本次'),
               open&&test)),
@@ -1020,6 +1278,7 @@ window.__ModuleLoader__.load({
       const [expiry,setExpiry]=usePanelState('validHours',4,v=>durations.includes(v));
       const [filters,setFilters]=workField('filters');
       const [filterOpen,setFilterOpen]=workField('filtersOpen');
+      const [resultsClosed,setResultsClosed]=workField('resultsClosed');
       const [,tick]=React.useState(0);
       React.useEffect(()=>{
         const previous=load();
@@ -1100,7 +1359,7 @@ window.__ModuleLoader__.load({
           const title=`${owner.name} · ${model}`;
           const proof=owner.zero.models.get(r.id);
           const shared=b.standard===standard&&current===owner&&proof?.enabled&&proof.eligible.has(b.id||b.at);
-          const use=b.standard!==delayMode&&match?.owner===owner&&match.model===model&&(shared||(match.item.omitsZero&&!proof?.blocked))&&(r.revision||0)===(match.item.revision||0);
+          const use=b.pace!=='pair'&&match?.owner===owner&&match.model===model&&(shared||(match.item.omitsZero&&!proof?.blocked))&&(r.revision||0)===(match.item.revision||0);
           const projected=infer(r,use);
           return {...projected,...(projected.inferred&&shared?{groupInferred:true}:{}),title,caseName:`${title} / ${names(b)[r.round-1]||'第 '+r.round+' 轮'}`};
         })};
@@ -1115,7 +1374,7 @@ window.__ModuleLoader__.load({
         .map(b=>({...b,results:b.results.filter(r=>{const id=scopeOf(b,r);return groupOptions.has(id)&&(!groupId||id===groupId)&&(!modelId||modelOf(r)===modelId);}),svgResults:(b.svgResults||[]).filter(r=>!modelId||r.model===modelId)}))
         .filter(b=>b.results.length||b.svgResults.length);
       const visible=scoped.filter(inPeriod);
-      const delays=visible.filter(b=>b.standard===delayMode),old=visible.filter(b=>b.standard!==standard&&b.standard!==delayMode), recent=visible.filter(b=>b.standard===standard);
+      const old=visible.filter(b=>b.standard!==standard),recent=visible.filter(b=>b.standard===standard);
       const unique=new Map(),dayRuns=new Map(),latest=new Map();
       for(const b of scoped){
         if(b.standard!==standard)continue;
@@ -1155,7 +1414,7 @@ window.__ModuleLoader__.load({
       const targets=[];
       for(const o of byGroup.values())for(const m of o.group.models)if(modelId&&m.enabled&&m.model===modelId){
         const task=plan(o.link,{...o.group,svgTest:false,models:[{...m,enabled:true}]});
-        const p=catalog(m.model),rate=o.group.rate,tokens=Number(task.estimate.replaceAll(',',''));
+        const p=catalog(m.model),rate=o.group.rate,tokens=task.inputEstimate;
         const cost=p&&rate!=null&&rate!==''&&Number.isFinite(+rate)&&+rate>=0?p.currency+Number((tokens*(p.peak??p.a)*rate/1e6).toPrecision(5)):'待定价';
         targets.push({task,cost,id:m.id,selected:m.enabled&&(!linkId||o.link.id===linkId)&&(!groupId||groupId===o.key)});
       }
@@ -1165,12 +1424,12 @@ window.__ModuleLoader__.load({
         for(const link of data.links) for(const group of link.groups){
           const key=link.id+':'+group.id,ids=selectedIds(key,group);
           if(!ids.length)continue;
-          plans.push(plan(link,{...group,svgTest:batchSvg[key]===true,models:group.models.filter(m=>ids.includes(m.id))}));
+          plans.push(plan(link,{...group,svgOnly:testMode==='bird',svgTest:testMode==='both',models:group.models.filter(m=>ids.includes(m.id))}));
         }
         return plans;
       };
       const treePlans=batchPlans(),treeCount=treePlans.reduce((n,t)=>n+t.jobs.length,0),treeRequests=treePlans.reduce((n,t)=>n+t.requests,0);
-      const block=chosen.some(t=>t.task.reason)?'所选分组配置不完整':chosen.reduce((n,t)=>n+t.task.ceiling,0)>data.limit?'超出安全上限':'';
+      const block=planError(chosen.map(t=>t.task));
       async function compareAll(){
         if(block||sending||running.current||loading||!chosen.length)return;
         if(!uiConfirm(modelId+' · 确认发送 '+chosen.reduce((sum,item)=>sum+item.task.requests,0)+' 次付费请求？\n'+chosen.map(t=>t.task.name+' · '+effortName(t.task.effort)+' · '+t.cost).join('\n')))return;
@@ -1189,7 +1448,6 @@ window.__ModuleLoader__.load({
         return {ok,note,stable,excellent,low};
       }
       const picks=ranked.map(x=>({...x,...insights(x)})).filter(x=>x.excellent).sort((a,b)=>b.low-a.low||b.chat.value-a.chat.value||(a.ms??Infinity)-(b.ms??Infinity));
-      const english=language==='en',say=(zh,en)=>english?en:zh;
       const winners=new Map(),promising=new Map();
       for(const x of picks){const list=x.stable?winners:promising;if(byModel.get(x.b.results[0].id)?.item.enabled&&!list.has(x.model))list.set(x.model,x);}
       function notRecommended(x){
@@ -1203,15 +1461,48 @@ window.__ModuleLoader__.load({
         if(low<.9)return say('最低命中率 ','Lowest hit rate ')+pct(low)+' < 90%';
         return say(`还需 ${3-recent.length} 次达标测试`,`Needs ${3-recent.length} more qualifying run${recent.length===2?'':'s'}`);
       }
-      const recommendations=ranked.length>0&&h('details',{className:'cp-recommendations'},
-        h('summary',null,say('线路推荐','Recommended routes'),' · ',[winners.size?say('稳定推荐 ','Stable picks ')+winners.size:'',promising.size?say('本次优秀 ','Excellent now ')+promising.size:''].filter(Boolean).join(' · ')||say('暂无推荐，查看原因','No picks. See why')),
-        h('small',null,say(`最新成绩须在 ${expiry} 小时内，五轮成功且每轮追加均 ≥90%。稳定推荐要求近 24 小时最近 5 次中至少有 3 次且全部达标，不受时间筛选截断。每个模型每档优选一条。`,`Latest run within ${expiry}h, five successful calls and every follow-up ≥90%. Stable: last 5 runs in 24h, at least 3, all qualifying regardless of time filter. One pick per tier per model.`)),
-        [...new Set(ranked.map(x=>x.model))].map(model=>{
-          const choices=[winners.get(model),promising.get(model)].filter(Boolean);
-          return h('div',{key:model,className:'cp-row cp-between'},h('strong',null,model),h('div',null,choices.length?choices.map(x=>h('div',{key:x.id},
-            h('b',{style:{color:x.stable?'#55e5b8':'#89c7ff'}},x.stable?say('稳定推荐','Stable pick'):say('本次优秀','Excellent now')),' · ',x.b.name,' · ',pct(x.chat.value),x.ms==null?'':' · '+(x.ms/1000).toFixed(1)+'s',
-            h('div',null,h('small',null,say('最低 ','Min '),pct(x.low),' · ',say(`近 24 小时取 ${x.day.length} 次`,`24h: ${x.day.length} run(s)`),x.stable?'':x.day.every(qualifies)?say(' · 样本不足',' · Few samples'):say(' · 近期有波动',' · Inconsistent results'),' · ',relativeTime(x.b.at))))):ranked.filter(r=>r.model===model).map(r=>h('div',{key:r.id},r.b.name,' · ',notRecommended(r)))));
+      const recommendations=ranked.length>0&&h('details',{className:'cp-recommendations',open:!!(winners.size||promising.size)},
+        h('summary',null,say('线路推荐','Recommended routes'),h('small',null,[winners.size?say('稳定推荐 ','Stable picks ')+winners.size:'',promising.size?say('本次优秀 ','Excellent now ')+promising.size:''].filter(Boolean).join(' · ')||say('暂无推荐，查看原因','No picks. See why'))),
+        h('div',{className:'cp-pick-grid'},[...winners.values(),...promising.values()].map(x=>
+          h('article',{className:'cp-route-pick',key:x.id,'data-stable':x.stable},
+            h('div',{className:'cp-row cp-between'},h('span',{className:'cp-pick-tier'},x.stable?say('稳定推荐','Stable pick'):say('本次优秀','Excellent now')),h('small',null,relativeTime(x.b.at))),
+            h('div',{className:'cp-pick-id'},h('strong',{title:x.model},x.model),h('span',{title:x.b.name},x.b.name)),
+            h('div',{className:'cp-pick-score'},h('b',null,pct(x.chat.value)),h('small',null,say('命中率','Hit rate'))),
+            h('div',{className:'cp-pick-stats'},h('small',null,say('最低 ','Min '),pct(x.low),x.ms==null?'':' · '+(x.ms/1000).toFixed(1)+'s'),
+              h('small',null,say(`近 24 小时取 ${x.day.length} 次`,`24h: ${x.day.length} run(s)`),x.stable?'':x.day.every(qualifies)?say(' · 样本不足',' · Few samples'):say(' · 近期有波动',' · Inconsistent results')))))),
+        [...new Set(ranked.map(x=>x.model))].filter(model=>!winners.has(model)&&!promising.has(model)).map(model=>
+          h('details',{key:model,className:'cp-pick-reason'},h('summary',null,model,' · ',say('未推荐原因','Why not selected')),ranked.filter(r=>r.model===model).map(r=>h('div',{key:r.id},r.b.name,' · ',notRecommended(r))))),
+        h('details',{className:'cp-pick-reason'},h('summary',null,say('推荐标准','Selection criteria')),h('small',null,say(`最新成绩须在 ${expiry} 小时内，五轮成功且每轮追加均 ≥90%。稳定推荐要求近 24 小时最近 5 次中至少有 3 次且全部达标，不受时间筛选截断。每个模型每档优选一条。`,`Latest run within ${expiry}h, five successful calls and every follow-up ≥90%. Stable: last 5 runs in 24h, at least 3, all qualifying regardless of time filter. One pick per tier per model.`))));
+      const pictures=pictureIndex(allRuns(data));
+      const routes=[...byModel].map(([id,{owner,model,item}])=>{
+        const key=JSON.stringify([owner.key,id,model,item.revision||0,effortOf(owner.group)]);
+        return {id,name:owner.name,model,enabled:item.enabled,attempt:null,success:null,...pictures.get(key)};
+
+      });
+      async function launch(plans){
+        if(!plans.length||sending||loading||plans.some(p=>tasks.some(t=>t.groupKey===p.key)))return;
+        const problem=planError(plans);if(problem)return setNotice(problem);
+        const count=plans.reduce((n,p)=>n+p.requests,0),only=plans[0].svgOnly;
+        const label=only?say('鹈鹕单测','Pelican only'):plans[0].svgTest?say('联合测试','Cache + pelican'):say('缓存复测','Cache only');
+        const details=plans.map(p=>p.name+' · '+uiText(effortName(p.effort))+' · '+p.jobs.map(j=>j.c.model).join(', '));
+        const svg=plans.reduce((n,p)=>n+(p.svgTest?p.jobs.length:0),0);
+        const totals=say('缓存 ','Cache ')+(count-svg)+say(' · 鹈鹕 ',' · Pelican ')+svg;
+        if(!window.confirm([label,...details,totals,say('确认发送 '+count+' 次付费请求？','Send '+count+' paid requests?')].join('\n')))return;
+        if(await submit(plans))switchPage(only?'gallery':'');
+      }
+      function single(id,mode){
+        const match=byModel.get(id);if(!match?.item.enabled)return;
+        const {link,group}=match.owner;
+        return plan(link,{...group,models:[match.item],svgOnly:mode==='bird',svgTest:mode==='both'});
+      }
+      function quickActions(item){
+        return h('div',{className:'cp-row cp-quick'},[['cache',say('缓存复测','Cache only')],['bird',say('鹈鹕单测','Pelican only')],['both',say('联合测试','Cache + pelican')]].map(([mode,title])=>{
+          const p=single(item.id,mode);
+          return h('span',{key:mode,title:p?.reason?uiText(p.reason):p?.requests+say(' 次付费请求',' paid calls')},button(title,()=>launch([p]),'',!p||!!p.reason||sending||!!loading||tasks.some(t=>t.groupKey===p.key)));
         }));
+      }
+      const birdContent=birdPanel==='gallery'&&h(PelicanGallery,{routes,data,update,setNotice,busy:busy||!!loading,retry:r=>{const p=single(r.id,'bird');if(p)return launch([p])}});
+
       const [tool,setTool]=React.useState('');
       const [retryIds,setRetryIds]=React.useState([]);
       const [staleSvg,setStaleSvg]=React.useState(false);
@@ -1234,19 +1525,19 @@ window.__ModuleLoader__.load({
           return plan(link,{...group,svgTest,models:group.models.filter(m=>ids.has(m.id))});
         });
         const requests=plans.reduce((sum,t)=>sum+t.requests,0);
-        const reason=plans.find(t=>t.reason)?.reason||(plans.length>40||requests>200||plans.reduce((n,t)=>n+t.ceiling,0)>data.limit?say('超出安全上限，请减少勾选。','Over safety limit. Select fewer routes.'):'');
+        const reason=planError(plans);
         const info=`${plans.length}${say(' 组',' groups')} · ${selected.length}${say(' 条线路',' routes')} · ${requests}${svgTest?say(' 次付费请求，含鹈鹕',' paid calls incl. pelicans'):say(' 次付费请求，不生成鹈鹕',' paid calls, no pelican')}`;
         return h('section',{className:'cp-retry'},h('strong',null,tool==='issues'?say('异常复测','Retry issues'):say('过期复测','Retry stale')),
           !list.length&&h('p',null,say('当前筛选内没有符合条件的线路。','No matching routes in this filter.')),
           list.map(x=>h('label',{key:x.id,className:'cp-row'},h('input',{type:'checkbox',checked:available(x)&&retryIds.includes(x.id),disabled:!available(x),onChange:e=>setRetryIds(e.target.checked?[...retryIds,x.id]:retryIds.filter(id=>id!==x.id))}),x.b.name,' · ',x.model,h('small',null,tool==='issues'?issue(x):relativeTime(x.b.at),!available(x)?say(' · 未启用或运行中',' · Disabled or busy'):''))),
-          reason&&h('small',{className:'cp-error'},reason),h('div',{className:'cp-row cp-between'},h('small',{'aria-live':'polite'},info),h('div',{className:'cp-row'},
+          usageHint(plans),reason&&h('small',{className:'cp-error'},reason),h('div',{className:'cp-row cp-between'},h('small',{'aria-live':'polite'},info),h('div',{className:'cp-row'},
           tool==='stale'&&h('label',{className:'cp-svg-toggle'},h('input',{type:'checkbox',checked:svgTest,onChange:e=>setStaleSvg(e.target.checked)}),'鹈鹕测试'),button(say('确认复测','Confirm retry'),()=>{
             if(!requests||reason||!uiConfirm(info+'\n'+plans.map(p=>p.name+' · '+p.jobs.map(j=>j.c.model).join(', ')).join('\n')+'\n'+say('确认发送？','Send now?')))return;
             return submit(plans).then(ok=>{if(ok){setTool('');setRetryIds([]);setStaleSvg(false);}});
           },'cp-primary',!requests||!!reason||sending||!!loading))));
       }
       const [amounts,setAmounts]=usePanelState('simulation',['100000','2000'],v=>Array.isArray(v)&&v.length===2&&v.every(n=>typeof n==='string'));
-      function resetFilters(){saveWork({hours:'today',filters:['','',''],filtersOpen:false});setPreview(null);setTool('');setRetryIds([]);setStaleSvg(false)}
+      function resetFilters(){saveWork({hours:4,filters:['','',''],filtersOpen:false});setPreview(null);setTool('');setRetryIds([]);setStaleSvg(false)}
       function resetDisplay(){
         setView('group');setSort('chat');setAmounts(['100000','2000']);resetFilters();saveWork(workDefaults());
         root.current?.querySelectorAll('details[open]:not(.cp-settings):not(.cp-connection):not(.cp-batch-tree details)').forEach(el=>el.open=false);
@@ -1254,7 +1545,7 @@ window.__ModuleLoader__.load({
       function expireWork(){
         if(freshWork(workRef.current.at,Date.now()))return;
         saveWork(workDefaults());setPreview(null);setTool('');setRetryIds([]);setStaleSvg(false);
-        setBatchOpen(false);setBatchSelection({});setBatchSvg({});setGroupSvg({});setSvgRetest({});
+        setBatchOpen(false);setBatchSelection({});setTestMode('cache');setGroupSvg({});setBirdPanel('');scrollMemory.current={};
         setConfig(!load().links.some(l=>l.groups.some(g=>g.models.length)));
       }
       function touchWork(e){
@@ -1275,25 +1566,30 @@ window.__ModuleLoader__.load({
         button(say('恢复模拟默认值','Reset estimate'),()=>setAmounts(['100000','2000'])),
         !validAmounts?h('p',{className:'cp-error'},say('输入须为正整数，输出可为零。','Use whole tokens: input > 0, output ≥ 0.')):h('div',{className:'cp-estimates'},ranked.map(x=>{
           const p=priceFor(x.model,catalog(x.model)),rate=byGroup.get(x.b.groupKey).group.rate;
-          return h('div',{key:x.id,className:'cp-row cp-between'},h('span',null,x.b.name,' · ',x.model,h('small',null,' ×',rate??'—',p?.boundary&&+amounts[0]>p.boundary?say(' · 长档',' · Long tier'):'')),costs(p,rate,x.chat.value,false,{input:+amounts[0],output:+amounts[1]}));
+          return h('div',{key:x.id,className:'cp-row cp-between'},h('span',null,x.b.name,' · ',x.model,h('small',null,' ×',rate??'—',p?.boundary&&+amounts[0]>p.boundary?say(' · 长档',' · Long tier'):'')),costs(p,rate,trendPoint(x.trend[0]),false,{input:+amounts[0],output:+amounts[1]}));
         })));
       const rowName=x=>view==='model'?x.b.name:view==='flat'?x.b.name+' · '+x.model:x.model;
+      const hitInk=v=>v==null?'#a6b4c8':v>=.9?'#60e6ac':v>=.8?'#82bbff':v>=.6?'#ffbd70':'#ff858e';
+      function hitBar(x){
+        const v=x.chat.value;
+        return h('span',{className:'cp-hitbar','aria-hidden':true,'data-missing':v==null},h('span',{style:{width:v==null?'0%':pct(v),background:hitInk(v)}}));
+      }
       function peek(x){
         const en=language==='en',point=trendPoint(x.trend[0]),{ok,stable}=insights(x);
         const running=tasks.some(t=>t.id===x.b.id)&&x.b.results.length<5;
         const status=running?(en?'Testing':'测试中'):ok<5?`${ok}/5`+(en?' OK':' 成功'):point.n<3?`${point.n}/3`+(en?' usable':' 有效'):stable?(en?'Stable':'稳定'):freshness(x);
         return h('span',{key:x.id,className:'cp-peek',title:point.detail},
-          h('span',{className:'cp-peek-name'},rowName(x)),
-          h('b',{style:{color:point.n===3?point.ink:'#ffcf7a'}},point.score,point.n>0&&point.n<3?'†':''),
+          h('span',{className:'cp-peek-name',title:rowName(x)},rowName(x)),hitBar(x),
+          h('b',{style:{color:hitInk(x.chat.value)}},point.score,point.n>0&&point.n<3?'†':''),
           h('span',null,x.ms==null?'—':(x.ms/1000).toFixed(1)+'s'),
           h('span',{style:{color:ok<5||point.n<3?'#ffcf7a':stable?'#55e5b8':'#a9bdd6'}},status));
       }
       function line(x,index){
         const owner=byGroup.get(x.b.groupKey), group=owner?.group, item=group?.models.find(m=>m.model===x.model);
-        const task=item?.enabled?plan(owner.link,{...group,svgTest:svgRetest[x.id]===true,models:[{...item,enabled:true}]}):null;
-        const {ok,note}=insights(x),v=x.chat.value,p=catalog(x.model),rate=group?.rate;
+
+        const {ok,note,stable,excellent}=insights(x),v=x.chat.value,p=catalog(x.model),rate=group?.rate;
         const when=[uiText(relativeTime(x.b.at)),' · ',freshness(x)];
-        const speed=x.ms==null?null:x.ms<=5000?1:x.ms<=10000?.7:x.ms<=20000?.4:0;
+
         const en=language==='en',proof=owner.zero.models.get(item.id);
         const progress=proof.explicit?(en?'Paused: API reported zero':'暂停：接口明确报零'):proof.silent?(en?'Paused: two runs without cache counts':'暂停：连续两次完全未报告'):item.omitsZero?(en?'Billing inference':'账单推定'):proof.enabled?(en?'Group inference':'分组推定'):owner.zero.n<3?(en?'Observing · group ':'观察中 · 近 7 天本组 ')+owner.zero.n+'/3':(en?'Observing: need hits and missing counts in the same run':'观察中：需同次有正命中和符合条件的缺失值');
         const hints={'最新开发':language==='en'?'Weighted by valid input in rounds 2–4. Partial scores are for reference only. * includes inferred zeros.':'按第 2–4 轮有效输入量加权，不满三轮仅供参考。星号表示含零值推定。',
@@ -1325,7 +1621,7 @@ window.__ModuleLoader__.load({
         const spread=ratios.length>1?Math.max(...ratios)-low:null;
         const needed=3-x.trend.filter(t=>t.ok&&t.dev.length===3&&t.dev.every(valid)).length;
         const stabilityText=enough?pct(stability):x.trend.length<3?(en?`Need ${needed} more`:`还需 ${needed} 次`):(en?'Partial':'数据不足');
-        const roundText=(round,m)=>{const r=x.b.results.find(r=>r.round===round);return !r?'未执行':r.error||!r.hasResponse?'失败':r.inferred?'0%*':m.value==null?'未报告':metric(m);};
+
         const changed=(item.omitsZero||owner.zero.on)&&proof.blocked;
         const advice=ok<5?'先检查失败或中断':changed?'统计方式可能变化，请重新核对':known.length!==dev.length?'建议核对账单':dropped?'出现追加零命中次数，留意费用':note;
         const verify=count=>update(d=>{const m=d.links.find(l=>l.id===owner.link.id).groups.find(g=>g.id===group.id).models.find(m=>m.id===item.id);m.omitsZero=!!count;m.audit=count?{at:Date.now(),count,batch:x.b.at}:null;});
@@ -1333,40 +1629,57 @@ window.__ModuleLoader__.load({
         const inferred=x.b.results.filter(r=>r.inferred).length;
         const judged=x.b.results.filter(valid).length;
         const statusText=item.omitsZero||owner.zero.on?progress:raw.some(r=>r.cachedTokens===0)?'接口明确报零':raw.length&&raw.length<ok?'待核对零值':raw.length?'已报告缓存':'统计未知';
-        const priceLabel=!p?'待定价':p.manual?'本机录入':p.at&&x.b.verified?.includes(x.model)?'官网核对':'本地参考';
+        const priceLabel=!p?'待定价':p.manual?'本机录入':p.at&&x.b.verified?.includes(x.model)?'官网核对':say('本地参考价','Local reference price');
         const progressing=tasks.some(t=>t.id===x.b.id);
         const stop=x.b.stops?.find(t=>t.id===x.b.results[0].id);
-        const message=diagnostic(stop?.detail||x.b.reason)||(progressing?'后台测试中':x.b.results.length<5?'测试中断 · 已完成 '+x.b.results.length+'/5 轮':advice===note&&raw.length<5&&x.b.results.some(r=>r.round>1&&!valid(r))?'部分缓存统计未报告，建议核对账单':advice);
-        const suggest=ok===5&&dropped>0&&known.some(r=>r.cachedTokens>0);
+        const missing=x.b.results.length<5,reason=diagnostic(stop?.detail||x.b.reason);
+        const message=missing?(reason||(progressing?say('后台测试中','Running'):say('最终成绩未确认','Final result not confirmed')))+say(' · 已记录 ',' · Recorded ')+x.b.results.length+'/5':reason||(progressing?'后台测试中':advice===note&&raw.length<5&&x.b.results.some(r=>r.round>1&&!valid(r))?'部分缓存统计未报告，建议核对账单':advice);
+
         const id=x.id,expanded=folded[id]===false;
         const toggle=language==='en'?(expanded?'Collapse':'Expand'):(expanded?'收起':'展开');
-        return h('article',{key:id,className:'cp-result cp-model-card','data-model-key':id,'data-folded':!expanded,style:routeStyle(x)},
-          h('div',{className:'cp-row cp-titleline'},h('button',{type:'button',className:'cp-fold',title:toggle,'aria-expanded':expanded,onClick:()=>setFolded(prev=>({...prev,[id]:expanded}))},h('span',{'aria-hidden':true},expanded?'▾ ':'▸ '),expanded?rowName(x):peek(x)),h('span',{className:'cp-tag'},effortName(x.b.effort)+' · '+pace+'s'),h('small',{title:new Date(x.b.at).toLocaleString(language==='en'?'en-US':'zh-CN')},when),h('label',{className:'cp-svg-toggle'},h('input',{type:'checkbox',checked:svgRetest[x.id]===true,onChange:e=>setSvgRetest(prev=>({...prev,[x.id]:e.target.checked}))}),'鹈鹕测试'),h('span',{title:task?.reason||'只跑此模型五轮'},button('复测',()=>run(task?{...task,svgTest:svgRetest[x.id]===true}:task,()=>setSvgRetest(prev=>({...prev,[x.id]:false}))),'',sending||!!loading||!task||!!task.reason||tasks.some(t=>t.groupKey===task?.key)))),
-          h('div',{className:'cp-nine'},
-            cell('最新开发 · '+x.chat.n+'/3',latest.score,latest.value,desc),
-            cell((coverage<.8?'仅参考':coverage<1?'部分缺失':'近期加权命中率')+' · '+known.length+'/'+expected,pct(avg),coverage<1?null:avg,'近五次已知追加请求按输入量加权'),
-            cell((en?'Pass rate':'追加达标率')+' · ≥90%',stabilityText,stability),
-            cell('追加零命中次数',known.length?dropped+'/'+known.length:'—',!known.length?null:dropped?0:coverage===1?1:null,'近五次中已知的追加请求'),
-            cell('平均耗时',x.ms==null?'—':(x.ms/1000).toFixed(1)+'s',speed,'颜色参考平均耗时'),
-            cell('请求成功',ok+'/'+x.b.results.length,ok/x.b.results.length,'成功 / 已发请求')),
+        return h('article',{key:id,className:'cp-result cp-model-card','data-model-key':id,'data-folded':!expanded,'data-top':view==='flat'&&sort==='chat'&&v!=null&&index<3,style:routeStyle(x)},
+          h('div',{className:'cp-row cp-titleline'},h('button',{type:'button',className:'cp-fold',title:toggle,'aria-expanded':expanded,onClick:()=>setFolded(prev=>({...prev,[id]:expanded}))},h('span',{'aria-hidden':true},expanded?'▾ ':'▸ '),view==='flat'&&h('span',{className:'cp-rank'},v==null?'—':index+1),expanded?rowName(x):peek(x)),h('span',{className:'cp-tag'},effortName(x.b.effort)+' · '+pace+'s'),h('small',{title:new Date(x.b.at).toLocaleString(language==='en'?'en-US':'zh-CN')},when)),
+          h('div',{className:'cp-performance'},
+            h('small',null,x.b.name,' · ',x.model),
+            h('div',{className:'cp-row cp-between'},h('div',{className:'cp-primary-hit',...explain(latest.score,hints['最新开发']+' '+desc)},
+              h('strong',{style:{color:hitInk(v)}},latest.score,v==null&&latest.n?'†':''),h('small',null,say('对话命中率','Chat hit rate'),' · ',latest.n,'/3')),
+              h('span',{className:'cp-grade',style:{color:hitInk(v)}},stable?say('稳定推荐','Stable pick'):excellent?say('本次优秀','Excellent now'):v==null?say('数据不足','Insufficient data'):freshness(x))),
+            hitBar(x),
+            h('div',{className:'cp-kpis'},[[say('综合命中率','Overall'),metric(x.overall)],[say('重复命中率','Exact repeat'),metric(x.repeat)],[say('平均耗时','Avg. response'),x.ms==null?'—':(x.ms/1000).toFixed(2)+'s']].map(([title,value])=>h('div',{key:title},h('small',null,title),h('strong',null,value))))),
           (owner.zero.on||item.omitsZero)&&h('small',{style:{display:'block',color:proof.blocked?'#ffac8b':'#a9c9ec'}},(en?'Zero check · ':'零值验证 · ')+progress),
-          latest.n>0&&latest.n<3&&h('small',{style:{color:'#ffd665'}},latest.note+(language==='en'?' · Not used for ranking or cost estimates':' · 本次参考值不参与排名和费用估算')),
+          latest.n>0&&latest.n<3&&h('small',{style:{color:'#ffd665'}},en?'Only reported rounds inform estimates. Not ranked.':'费用按有效轮次估算，不参与排名和推荐。'),
 
-          h('div',{className:'cp-money'},h('small',explain(en?'Estimated cost':'预计单次费用',en?'Based on the latest chat hit rate. Extra cache write fees excluded.':'按本次对话命中率外推，不含另收的缓存写入费。'),en?'Estimated cost':'预计单次费用',' · ×',rate??'待填',' · ',p?.at&&((!p.out&&tariff?.out)||(tariff?.long&&!p.long))?'含本地参考价':priceLabel),costs(tariff,rate,v)),
           h('div',{className:'cp-track'},h('small',null,en?'Last ':'近期 ',x.trend.length,en?' runs · oldest → latest':' 次 · 旧 → 最新'),trendStrip(x.trend),
             h('small',null,en?'Lowest follow-up ':'追加最低 ',low==null?'—':pct(low),en?' · Coverage ':' · 有效覆盖 ',pct(coverage),en?' · Range ':' · 波动 ',spread==null?'—':(spread*100).toFixed(1)+(en?' pp':' 个百分点')),
             dropped>0&&h('small',null,language==='en'?`Zero hits: ${dropped-guesses} reported · ${sharedZeros} group* · ${guesses-sharedZeros} billing*`:`追加零命中次数：接口明确报零 ${dropped-guesses} 轮 · 分组推定 ${sharedZeros} 轮* · 账单推定 ${guesses-sharedZeros} 轮*`)),
-          h('div',{className:'cp-verdict'},dot(stop?'#ff717c':color(v),message),message,suggest?' · 建议延迟对照':''),
+          h('div',{className:'cp-money'},h('small',explain(en?'Estimated cost':'预计单次费用',en?'Based on the latest chat hit rate. Extra cache write fees excluded.':'按本次对话命中率外推，不含另收的缓存写入费。'),en?'Estimated cost':'预计单次费用',' · ×',rate??'待填',' · ',p?.at&&((!p.out&&tariff?.out)||(tariff?.long&&!p.long))?'含本地参考价':priceLabel),costs(tariff,rate,latest)),
+          quickActions(item),
+          h('div',{className:'cp-verdict'},dot(stop?'#ff717c':color(v),message),message),
 
-          h('div',{className:'cp-row cp-actions'},button('五轮详情',e=>{const el=e.currentTarget.closest('.cp-model-card')?.querySelector('details.cp-rounds');if(!el)return;el.open=!el.open;if(el.open)el.scrollIntoView({block:'nearest'});}),task&&button('等待时间对照 · 4 次',()=>run(plan(owner.link,{...group,models:[{...item,enabled:true}]},true)),'',sending||!!loading||!!task.reason||tasks.some(t=>t.groupKey===task?.key)),item&&button('账单核对',e=>{const el=e.currentTarget.closest('.cp-model-card')?.querySelector('details.cp-rounds');if(!el)return;el.open=true;const panel=el.querySelector('details.cp-bill-panel');if(panel){panel.open=true;panel.scrollIntoView({block:'nearest'});}})),
-          h('details',{className:'cp-rounds'},h('summary',null,'缓存完整度 '+completeness+'/5 · '+statusText),
-            h('small',null,en?'File read ':'模拟读文件 ',roundText(3,x.tail),en?' · Exact repeat ':' · 完全重复 ',roundText(5,x.repeat),en?' · Overall ':' · 综合 ',metric(x.overall)),
-            h('small',null,en?'Usable ':'可判断 ',judged+'/5',en?' · Raw ':' · 原始 ',completeness+'/5',en?' · Inferred ':' · 推定 ',inferred),
-            item?.omitsZero&&button('撤销零值推定',()=>verify(0),'',busy),
-            costs(tariff,rate,v,true),
-            item?.omitsZero&&item.audit&&h('small',null,`核对于 ${new Date(item.audit.at).toLocaleString(language==='en'?'en-US':'zh-CN')} · ${item.audit.count} 条零值证据`),
+          h('details',{className:'cp-rounds'},h('summary',null,say('测试详情','Test details'),h('small',null,say('缓存报告 ','Reported '),completeness,'/5 · ',statusText)),
+            h('div',{className:'cp-round-list'},
+              h('div',{className:'cp-row cp-between'},h('strong',null,say('本次请求','This run')),usageLine(x.b)),
+              labels.map((label,i)=>{
+                const r=x.b.results.find(r=>r.round===i+1),ratio=r&&valid(r)?r.cachedTokens/input(r):null;
+                const result=!r?say('未执行','Not run'):r.error||!r.hasResponse?say('失败','Failed'):ratio==null?say('未报告','Not reported'):pct(ratio)+(r.inferred?'*':'');
+                return h('div',{className:'cp-round-row',key:i},
+                  h('strong',null,i+1,' · ',uiText(label)),h('b',{style:{color:r?.error?'#ff858e':i?hitInk(ratio):'#a6b4c8'}},result),
+                  h('small',null,r?.error?diagnostic(r.error):r&&say('命中 / 输入 ','Hit / input ')+(ratio==null?'—':fmt(r.cachedTokens))+' / '+(Number.isFinite(input(r))?fmt(input(r)):'—')),
+                  h('small',null,r?.gap!=null?say('间隔 ','Gap ')+r.gap+'s · ':'',Number.isFinite(r?.elapsedMs)?fmt(r.elapsedMs)+' ms':'—'));
+              }),
+              h('small',null,say('预热不评分 · 可判断 ','Warm-up excluded · Usable '),judged,'/5',say(' · 推定 ',' · Inferred '),inferred)),
             item&&h(BillPanel,{key:x.b.at,batch:x.b,model:x.model,disabled:busy||x.b.results.some(r=>r.id!==item.id||(r.revision||0)!==(item.revision||0)),save:verify}),
-            h('small',null,'延迟对照用两份独立资料，分别等 11 秒、30 秒再重复。结果见专项历史。'),
+            item?.omitsZero&&item.audit&&h('small',null,`核对于 ${new Date(item.audit.at).toLocaleString(language==='en'?'en-US':'zh-CN')} · ${item.audit.count} 条零值证据`),
+            item?.omitsZero&&button('撤销零值推定',()=>verify(0),'',busy),
+            h('details',{className:'cp-breakdown'},h('summary',null,say('稳定性与请求统计','Stability & requests')),
+            h('div',{className:'cp-nine'},
+            cell((coverage<.8?'仅参考':coverage<1?'部分缺失':'近期加权命中率')+' · '+known.length+'/'+expected,pct(avg),coverage<1?null:avg,'近五次已知追加请求按输入量加权'),
+            cell((en?'Pass rate':'追加达标率')+' · ≥90%',stabilityText,stability),
+            cell('追加零命中次数',known.length?dropped+'/'+known.length:'—',!known.length?null:dropped?0:coverage===1?1:null,'近五次中已知的追加请求'),
+            cell('请求成功',ok+'/'+x.b.results.length,ok/x.b.results.length,'成功 / 已发请求'))),
+            h('details',{className:'cp-breakdown'},h('summary',null,say('计价明细与单价设置','Pricing & rates')),
+            costs(tariff,rate,latest,true),
+
             h('small',null,source,' ',h('a',{href:p?.url||priceSearch(x.model),target:'_blank',rel:'noreferrer',style:{color:'#96c6ff'}},p?'官方价目表':'搜索官方价格')),
             (!p||p.manual)&&h('details',{className:'cp-edit'},h('summary',null,'录入查到的官方价格 · 每百万 token'),
               h('div',{className:'cp-row'},
@@ -1374,13 +1687,15 @@ window.__ModuleLoader__.load({
                 ...[['a','普通输入单价'],['b','缓存输入单价'],['out','输出单价']].map(([k,label])=>h('label',{key:k},label,h('input',{type:'number',min:0,step:'any',placeholder:label,value:priceDrafts[x.model]?.[k]??'',onChange:e=>setPriceDrafts({...priceDrafts,[x.model]:{...priceDrafts[x.model],[k]:e.target.value}})}))),
                 h('input',{type:'url',placeholder:'复制官方价目表链接',value:priceDrafts[x.model]?.source||'',onChange:e=>setPriceDrafts({...priceDrafts,[x.model]:{...priceDrafts[x.model],source:e.target.value}})}),
                 button('保存本机价格',()=>{const d=priceDrafts[x.model]||{};if(!d.out||!Number.isFinite(+d.out)||+d.out<0||!Number.isFinite(+d.a)||!Number.isFinite(+d.b)||+d.a<=0||+d.b<0||+d.b>+d.a||!/^https:\/\//.test(d.source||''))return setNotice('请填写普通/缓存输入价和官方 HTTPS 价格来源。');update(s=>{s.userPrices={...s.userPrices,[x.model]:{a:+d.a,b:+d.b,out:+d.out,currency:d.currency||'$',url:d.source,at:Date.now(),manual:true}};});setNotice('价格和来源已保存在本机。','success');},'',!priceDrafts[x.model]?.a||priceDrafts[x.model]?.b==null||!priceDrafts[x.model]?.source))),
-            h('div',{className:'cp-row cp-between'},usageLine(x.b),button('删除本次模型记录',()=>removeHistory(x.b,x.model),'cp-error',busy)),report(x.b)),
-          h(SvgPreview,{batch:x.b,id:x.b.results[0]?.id,model:x.model,data,update,setNotice}));
+            ),
+            h('details',{className:'cp-breakdown'},h('summary',null,say('原始用量 · usage','Raw usage')),h('pre',null,x.b.results.map(r=>r.round+' · '+uiText(labels[r.round-1])+'\n'+(diagnostic(r.error)||JSON.stringify(r.usage,null,2)||uiText('未报告'))).join('\n\n'))),
+            h('div',{className:'cp-remove-record'},button('删除本次模型记录',()=>removeHistory(x.b,x.model),'cp-error',busy))),
+          h(SvgPreview,{...routes.find(r=>r.id===item.id&&r.attempt),batch:x.b,id:item.id,model:x.model,data,update,setNotice}));
       }
       function removeHistory(batch,model){
         if(busy || running.current) return;
         const target=batch?`${new Date(batch.at).toLocaleString(language==='en'?'en-US':'zh-CN')} · ${batch.name||'历史测试'}`:'';
-        const prompt=!batch?`清空全部 ${data.history.length} 批测试历史？包括筛选外和旧版记录。连接、分组、模型和密钥会保留。`:model!=null?`删除「${target}」中 ${model} 的本次记录？`:`删除「${target}」整批记录？包含本批所有模型。`;
+        const prompt=!batch?`清空全部 ${allRuns(data).length} 批测试历史？包括筛选外和旧版记录。连接、分组、模型和密钥会保留。`:model!=null?`删除「${target}」中 ${model} 的本次记录？`:`删除「${target}」整批记录？包含本批所有模型。`;
         if(!uiConfirm(prompt)) return;
         const history=batch?data.history.flatMap(b=>{
           if(batch.id?b.id!==batch.id:b.at!==batch.at) return [b];
@@ -1389,67 +1704,81 @@ window.__ModuleLoader__.load({
           return results.length?[{...b,results,svgResults}]:[];
         }):[];
         const latest=load();
-        if(JSON.stringify(latest.history)!==JSON.stringify(data.history)){
+        if(JSON.stringify(allRuns(latest))!==JSON.stringify(allRuns(data))){
           setData(latest);setNotice(say('历史已更新，请核对后再删除。','History changed. Review before deleting.'));return;
         }
-        const next={...latest,history};
+        const next={...latest,history,pelicans:batch?latest.pelicans:[]};
         try {localStorage.setItem(KEY,JSON.stringify(next));}
         catch {setNotice('删除未保存，请检查浏览器存储。');return;}
-        cleanPictures(latest.history,history,cleanupWarning);
+        cleanPictures(allRuns(latest),allRuns(next),cleanupWarning);
         setData(next);setNotice(batch?'已删除所选记录。':'已清空全部测试历史。','success');
       }
       const periods=[[2,say('近 2 小时','2 hours')],[4,say('近 4 小时','4 hours')],[8,say('近 8 小时','8 hours')],[24,'24 小时'],['today','今天'],['yesterday',say('昨天','Yesterday')],[168,'7 天'],[0,'全部']];
       const zeroAlerts=view==='group'?[]:[...new Set(ranked.map(x=>x.b.groupKey))].map(key=>zeroBanner(key,ranked)).filter(Boolean);
-      const filterText=[uiText(periods.find(([v])=>v===hours)[1]),links.get(linkId),groupOptions.get(groupId),modelId].filter(Boolean).join(' · ');
-      const board=h('div',{className:'cp-card cp-dashboard'},
-        h('div',{className:'cp-row cp-between'},h('div',{className:'cp-row'},...['flat','model','group'].map(k=>h('button',{key:k,'aria-pressed':view===k,onClick:()=>setView(k)},k==='flat'?(language==='en'?'Compact':'紧凑对比'):k==='model'?'同模型对比':'按分组')),h('small',null,priceState)),button(batchOpen?'收起批量测试':'批量测试',()=>setBatchOpen(v=>!v),'',sending||!!loading)),
-        recommendations,
-        h('section',{className:'cp-filter-panel'},
-        h('div',{className:'cp-row cp-between cp-filter-heading'},h('button',{type:'button',className:'cp-filter-toggle','aria-expanded':filterOpen,onClick:()=>setFilterOpen(!filterOpen)},filterOpen?'▾ ':'▸ ',language==='en'?'Filters · ':'筛选 · ',filterText,!(linkId||groupId||modelId)?(language==='en'?' · All':' · 全部'):''),h('label',null,'排序',h('select',{className:'cp-models','aria-label':'排序',value:sort,onChange:e=>setSort(e.target.value)},h('option',{value:'chat'},'对话命中率 ↓'),h('option',{value:'low'},language==='en'?'Hit rate ↑':'对话命中率 ↑'),h('option',{value:'ms'},'平均耗时 ↑'),h('option',{value:'time'},language==='en'?'Newest first':'最近测试优先')))),
-        (hours!=='today'||linkId||groupId||modelId)&&button(say('重置筛选','Reset filters'),resetFilters),
-        filterOpen&&h('div',{className:'cp-filterbar'},
-          h('div',{className:'cp-periods'},periods.map(([v,label])=>h('button',{key:v,type:'button','aria-pressed':hours===v,onClick:()=>setHours(v)},label))),
-          h('label',{className:'cp-time'},'时间',h('select',{className:'cp-models','aria-label':'时间',value:hours,onChange:e=>setHours(periods.find(([v])=>String(v)===e.target.value)[0])},periods.map(([v,label])=>h('option',{key:v,value:v},label)))),
-          picker('连接',links,linkId,v=>setFilters([v,'',''])),
-          picker('分组',groupOptions,groupId,v=>setFilters([linkId,v,''])),
-          picker('模型',modelOptions,modelId,v=>setFilters([linkId,groupId,v])))),
-        ranked.length>0&&h('div',{className:'cp-row cp-tools'},button(say('费用模拟','Estimate cost'),()=>setTool(tool==='cost'?'':'cost'),tool==='cost'?'cp-primary':''),retryButton('issues',say('异常复测','Retry issues'),issues),retryButton('stale',say('过期复测','Retry stale'),stale)),simulation,
-        tool==='issues'?retryPanel(issues):tool==='stale'&&retryPanel(stale),
-        treePlans.length>0&&h('div',{className:'cp-row cp-pace'},
-
-          treePlans.length>0&&button(`测试已选 ${treePlans.length} 组 / ${treeCount} 个模型 · ${treeRequests} 次请求`,()=>{
-          const plans=treePlans;
-          const reason=planError(plans);if(reason)return setNotice(reason);
-          const svg=plans.reduce((n,p)=>n+(p.svgTest?p.jobs.length:0),0);
-          const detail=plans.map(p=>p.name+'\n'+p.jobs.map(({c})=>'  '+c.model+' · '+quiz.length+(p.svgTest?' + 1 SVG':'')).join('\n')).join('\n\n');
-          const totals=say('缓存 ','Cache ')+(treeRequests-svg)+say(' · 鹈鹕 ',' · Pelican ')+svg;
-          if(!window.confirm(detail+'\n\n'+totals+'\n'+say('确认发送 '+treeRequests+' 次付费请求？','Send '+treeRequests+' paid requests?')))return;
-          return submit(plans);
-        },'cp-primary',sending||!!loading||treePlans.some(t=>tasks.some(x=>x.groupKey===t.key)))),
-        batchOpen&&h('div',{className:'cp-preview cp-batch-tree'},
-          h('strong',null,'选择要一起测试的连接 → 分组 → 模型'),
+      const filterText=[links.get(linkId),groupOptions.get(groupId),modelId].filter(Boolean).join(' · ');
+      const modes=[['cache',say('缓存测试','Cache test')],['bird',say('鹈鹕测试','Pelican test')],['both',say('联合测试','Cache + pelican')]];
+      const batchProblem=planError(treePlans),occupied=treePlans.some(p=>tasks.some(t=>t.groupKey===p.key));
+      const composer=batchOpen&&h('section',{className:'cp-card cp-batch-tree'},
+        h('div',{className:'cp-row cp-between'},h('div',{className:'cp-test-modes'},modes.map(([id,label])=>h('button',{key:id,type:'button','aria-pressed':testMode===id,onClick:()=>setTestMode(id)},label))),button(say('关闭','Close'),()=>setBatchOpen(false))),
+        h('div',{className:'cp-row'},button(say('全选线路','Select all routes'),()=>setBatchSelection(Object.fromEntries([...byGroup.values()].map(({key,group})=>[key,group.models.filter(m=>m.enabled).map(m=>m.id)])))),button(say('清空选择','Clear selection'),()=>setBatchSelection({}))),
+        h('div',{className:'cp-tree-scroll'},
           data.links.map(link=>h('details',{key:link.id,open:true},h('summary',null,link.name||'未命名连接'),link.groups.map(group=>{
             const key=link.id+':'+group.id,ids=selectedIds(key,group),enabled=group.models.filter(m=>m.enabled);
-            return h('details',{key:group.id,open:true,className:'cp-batch-group'},h('summary',null,h('label',{className:'cp-batch-select',onClick:e=>e.stopPropagation()},h('input',{type:'checkbox',checked:ids.length===enabled.length&&enabled.length>0,onClick:e=>e.stopPropagation(),onChange:e=>{
+            return h('details',{key:group.id,open:true,className:'cp-batch-group'},h('summary',null,h('label',{className:'cp-batch-select',onClick:e=>e.stopPropagation()},h('input',{type:'checkbox',disabled:!enabled.length,checked:ids.length===enabled.length&&enabled.length>0,onClick:e=>e.stopPropagation(),onChange:e=>{
               const next=e.target.checked?enabled.map(m=>m.id):[];setBatchSelection(s=>({...s,[key]:next}));
-            }}),h('span',null,group.name||'未命名分组'),h('small',{className:'cp-batch-count'},`${ids.length}/${enabled.length}`)),h('label',{className:'cp-batch-svg',title:'本组每个模型额外发送一次鹈鹕测试',onClick:e=>e.stopPropagation()},h('input',{type:'checkbox',checked:batchSvg[key]===true,onClick:e=>e.stopPropagation(),onChange:e=>{const checked=e.target.checked;setBatchSvg(s=>({...s,[key]:checked}))}}),say('鹈鹕测试 · 仅本次','Pelican · this batch only'))),
+            }}),h('span',null,group.name||'未命名分组'),h('small',{className:'cp-batch-count'},`${ids.length}/${enabled.length}`))),
               h('div',{className:'cp-batch-models'},enabled.map(m=>h('label',{key:m.id,className:'cp-batch-model'},h('input',{type:'checkbox',checked:ids.includes(m.id),onChange:e=>{
               const next=e.target.checked?[...new Set([...ids,m.id])]:ids.filter(id=>id!==m.id);setBatchSelection(s=>({...s,[key]:next}));
             }}),h('span',null,m.model||'未设置模型')))));
           })))
         ),
-        h('details',null,h('summary',null,'怎么看这些数字？'),h('small',null,language==='en'?'Warm-up → task → read → fix → repeat. Each model waits at least 11s after its reply. Pelicans run last.':'预热 → 需求 → 模拟读文件 → 修复 → 重复。同一模型响应后至少等 11 秒，期间可测其他模型。最后生成鹈鹕。'),h('br'),h('small',null,'批量测试可勾选多个连接、分组和模型；后台最多同时运行 3 组，其余排队。'),h('br'),h('small',null,language==='en'?'Chat: rounds 2–4. Overall: rounds 2–5. Each circle is one run, newest on the right. Color shows hit rate; fill shows usable rounds. Partial rates use valid input only, for reference. Dashed: no test. × failed, ? unknown, ! incomplete run. * Inferred zeros count toward scores and estimates, not raw coverage.':'开发看第 2–4 轮，综合看第 2–5 轮。每个圆代表一次测试，右侧最新。颜色表示命中率，填充比例表示有效轮数。不足三轮仅按有效输入量加权，供参考。虚线未测，× 有失败，? 统计未知，! 请求未全部成功。未报告默认不算零。* 推定零值参与评分和估价，不计入原始完整度。')),
+        h('div',{className:'cp-batch-footer'},h('div',null,
+          h('strong',null,say('已选 ','Selected '),treePlans.length,say(' 组 · ',' groups · '),treeCount,say(' 个模型 · ',' models · '),treeRequests,say(' 次请求',' calls')),
+          usageHint(treePlans), (batchProblem||occupied)&&h('small',{className:'cp-error'},batchProblem||say('所选分组正在运行','Selected group is busy'))),
+          button(say('开始测试','Start test'),()=>launch(treePlans),'cp-primary',!treeCount||!!batchProblem||occupied||sending||!!loading)));
+      function expandResults(open){
+        if(view!=='flat')setFamilies(prev=>({...prev,...Object.fromEntries(ranked.map(x=>[view+category(x),open]))}));
+        setFolded(prev=>({...prev,...Object.fromEntries(ranked.map(x=>[x.id,!open]))}));
+      }
+      const pageNav=h('div',{className:'cp-pagenav'},
+        h('button',{type:'button','aria-pressed':!gallery,onClick:()=>switchPage('')},say('缓存分析','Cache analysis')),
+        h('button',{type:'button','aria-pressed':gallery,onClick:()=>switchPage('gallery')},say('鹈鹕对比','Compare pelicans')),
+        button(say('发起测试','New test'),()=>batchOpen?setBatchOpen(false):openTest(),'cp-primary',sending||!!loading));
+      const board=h('div',{className:'cp-card cp-dashboard',hidden:gallery,'data-closed':resultsClosed},
+        h('div',{className:'cp-row cp-between cp-result-heading'},h('h3',null,h('button',{className:'cp-result-toggle',type:'button','aria-expanded':!resultsClosed,onClick:()=>setResultsClosed(!resultsClosed)},resultsClosed?'▸ ':'▾ ',say('线路表现','Route performance'),' · ',ranked.length)),
+          !resultsClosed&&ranked.length>0&&h('div',{className:'cp-row'},button(say('费用模拟','Estimate cost'),()=>setTool(tool==='cost'?'':'cost'),tool==='cost'?'cp-primary':''),
+            h('details',{className:'cp-options'},h('summary',null,say('更多','More'),' ···'),h('div',{onClick:e=>{if(e.target.closest('button'))e.currentTarget.parentElement.open=false}},
+              retryButton('issues',say('异常复测','Retry issues'),issues),retryButton('stale',say('过期复测','Retry stale'),stale),
+              button(say('展开所有结果','Expand results'),()=>expandResults(true)),button(say('收起所有结果','Collapse results'),()=>expandResults(false)))))),
+        simulation,tool==='issues'?retryPanel(issues):tool==='stale'&&retryPanel(stale),
+
+        h('section',{className:'cp-filter-panel'},
+        h('div',{className:'cp-row cp-filter-heading'},
+          h('label',{className:'cp-time'},h('select',{className:'cp-models','aria-label':'时间',value:hours,onChange:e=>setHours(periods.find(([v])=>String(v)===e.target.value)[0])},periods.map(([v,label])=>h('option',{key:v,value:v},label)))),
+          h('button',{type:'button',className:'cp-filter-toggle','aria-expanded':filterOpen,onClick:()=>setFilterOpen(!filterOpen)},say('筛选','Filters'),filterText?' · '+[linkId,groupId,modelId].filter(Boolean).length:'',filterOpen?' ▴':' ▾'),
+          h('select',{className:'cp-models','aria-label':'排序',value:sort,onChange:e=>setSort(e.target.value)},h('option',{value:'chat'},say('命中率 ↓','Hit rate ↓')),h('option',{value:'low'},say('命中率 ↑','Hit rate ↑')),h('option',{value:'ms'},'平均耗时 ↑'),h('option',{value:'time'},say('最新优先','Newest first'))),
+          h('span',{className:'cp-guide',...explain(say('指标说明','Metrics'),say('对话命中率按第 2–4 轮输入加权。* 含推定零值，† 数据不全，仅供参考，不参与排名。耗时为成功请求的平均值。','Chat hit rate is input-weighted over rounds 2–4. * inferred zeros; † partial, unranked. Time averages successful calls.'))},'ⓘ')),
+        (hours!==4||filterText)&&h('div',{className:'cp-row cp-filter-reset'},filterText&&h('small',null,filterText),button(say('重置筛选','Reset filters'),resetFilters)),
+        filterOpen&&h('div',{className:'cp-filterbar'},
+          picker('连接',links,linkId,v=>setFilters([v,'',''])),
+          picker('分组',groupOptions,groupId,v=>setFilters([linkId,v,''])),
+          picker('模型',modelOptions,modelId,v=>setFilters([linkId,groupId,v])))),
+
         modelId&&h('div',{className:'cp-edit'},button('测此模型全部分组 · 预览',()=>setPreview(targets.filter(t=>t.selected).map(t=>t.id)),'cp-primary',busy||!!loading||!targets.length),
           preview&&h('div',{className:'cp-preview'},h('strong',null,modelId+' · '+pace+' 秒 · 无缓存输入估价，不含输出'),
             targets.map(t=>h('label',{key:t.id},h('input',{type:'checkbox',checked:preview.includes(t.id),onChange:e=>setPreview(e.target.checked?[...preview,t.id]:preview.filter(k=>k!==t.id))}),t.task.name+' · '+effortName(t.task.effort)+' · ×'+(byGroup.get(t.task.key).group.rate||'待填')+' · '+t.cost)),
-            h('p',null,block||('预计 '+chosen.reduce((n,t)=>n+t.task.requests,0)+' 次请求 · 约 '+fmt(chosen.reduce((n,t)=>n+Number(t.task.estimate.replaceAll(',','')),0))+' 输入 Token')),
+            h('p',null,block||say('预计 '+chosen.reduce((n,t)=>n+t.task.requests,0)+' 次请求','Calls: '+chosen.reduce((n,t)=>n+t.task.requests,0))),usageHint(chosen.map(t=>t.task)),
             button('取消',()=>setPreview(null)),button('确认测试',compareAll,'cp-primary',busy||!!block||!chosen.length))),
-        !ranked.length&&!busy&&hours==='today'&&!linkId&&!groupId&&!modelId&&data.links.some(l=>l.groups.some(g=>g.models.length))?
-          h('div',{className:'cp-row'},h('small',null,say('今天暂无匹配成绩','No matching results today')),!batchOpen&&button(say('开始批量测试','Open batch test'),()=>setBatchOpen(true),'cp-primary'),button(say('查看最近 24 小时','View last 24 hours'),()=>setHours(24))):
+        !ranked.length&&!busy&&hours===4&&!linkId&&!groupId&&!modelId&&data.links.some(l=>l.groups.some(g=>g.models.length))?
+          h('div',{className:'cp-row'},h('small',null,say('近 4 小时暂无匹配成绩','No matching results in the last 4 hours')),!batchOpen&&button(say('开始批量测试','Open batch test'),openTest,'cp-primary'),button(say('查看最近 24 小时','View last 24 hours'),()=>setHours(24))):
         !ranked.length&&data.links.length>0&&h('p',null,busy?say('正在测试，收到首轮结果后显示。','Testing. Results appear after the first response.'):!data.history.length?say('尚未测试。在下方选择模型，点击「测试本组」。','No tests yet. Select models below and choose Run group.'):linkId||groupId||modelId||hours!==0?say('当前筛选没有匹配成绩。请试试全部时间和全部线路。','No matches. Try all dates and routes.'):say('当前配置没有可比成绩。更换密钥或推理强度后请重新测试，旧记录仍在历史中。','No comparable runs. Retest after key or reasoning changes. Earlier results are still in history.')),
         zeroAlerts.length>0&&h('details',{className:'cp-alerts'},h('summary',null,language==='en'?'Zero checks · ':'零值识别 · ',zeroAlerts.length,language==='en'?' groups':' 个分组'),zeroAlerts),
-        ranked.length>0&&h('small',{className:'cp-legend'},language==='en'?'Latest chat hit rate · Avg. response · Status   |   * inferred zero   † partial, not ranked':'最新对话命中率 · 平均耗时 · 状态　｜　* 含推定零值　† 数据不全，不参与命中率排名'),
-        view==='flat'?h('div',{className:'cp-flat'},ranked.map(line)):[...new Set(ranked.map(category))].map(key=>{
+        h('div',{className:'cp-viewbar'},h('div',{className:'cp-segments'},...['flat','model','group'].map(k=>h('button',{key:k,'aria-pressed':view===k,onClick:()=>setView(k)},k==='flat'?say('全部线路','All routes'):k==='model'?say('按模型','By model'):'按分组'))),h('small',null,priceState)),
+        view==='flat'?h('div',{className:'cp-flat'},
+          ranked.length>0&&h('div',{className:'cp-rank-head'},say('#　线路 / 模型','#　Route / model'),h('span',null,say('命中率　　耗时　　状态','Hit rate　 Time　 Status'))),
+          ranked.filter(x=>x.chat.value!=null).map(line),
+          ranked.some(x=>x.chat.value==null)&&h('div',{className:'cp-unranked'},say('数据不足 · 不参与排名','Insufficient data · Unranked')),
+          ranked.filter(x=>x.chat.value==null).map(line)):[...new Set(ranked.map(category))].map(key=>{
           const members=ranked.filter(x=>category(x)===key);
           const latest=members.reduce((best,x)=>Math.max(best,timeValue(x.b.at)||0),0);
           const banner=view==='group'&&zeroBanner(key,members),z=banner&&byGroup.get(key).zero;
@@ -1457,9 +1786,11 @@ window.__ModuleLoader__.load({
           return h('details',{className:'cp-family',key:view+key,open:families[view+key]===true,onToggle:e=>{if(e.target!==e.currentTarget)return;const open=e.currentTarget.open;if(open!==(workRef.current.families[view+key]===true))setFamilies(prev=>({...prev,[view+key]:open}))},style:routeStyle(members[0])},
             h('summary',null,h('span',null,view==='group'?members[0].b.name:key,badge&&h('span',{className:'cp-zero-badge'},badge)),h('small',{title:latest?new Date(latest).toLocaleString(language==='en'?'en-US':'zh-CN'):'尚无测试记录'},latest?relativeTime(latest):'尚无测试',' · ',members.length+(view==='group'?' 个模型':' 个分组')),
               h('span',{className:'cp-family-preview'},members.slice(0,2).map(peek),members.length>2&&h('span',{className:'cp-more'},'＋ ',members.length-2,language==='en'?' more':' 条'))),banner,members.map(line));
-        }),h('small',null,'本地模拟 · 输入与输出同倍率。旧节奏与其他配置记录请在历史中查看。'));
+        }),
+        h('details',null,h('summary',null,'怎么看这些数字？'),h('small',null,language==='en'?'Warm-up → task → read → fix → repeat. Each model waits at least 11s after its reply. Pelicans run last.':'预热 → 需求 → 模拟读文件 → 修复 → 重复。同一模型响应后至少等 11 秒，期间可测其他模型。最后生成鹈鹕。'),h('br'),h('small',null,'批量测试可勾选多个连接、分组和模型；后台最多同时运行 3 组，其余排队。'),h('br'),h('small',null,language==='en'?'Chat: rounds 2–4. Overall: rounds 2–5. Each circle is one run, newest on the right. Color shows hit rate; fill shows usable rounds. Partial rates use valid input only, for reference. Dashed: no test. × failed, ? unknown, ! incomplete run. * Inferred zeros count toward scores and estimates, not raw coverage.':'开发看第 2–4 轮，综合看第 2–5 轮。每个圆代表一次测试，右侧最新。颜色表示命中率，填充比例表示有效轮数。不足三轮仅按有效输入量加权，供参考。虚线未测，× 有失败，? 统计未知，! 请求未全部成功。未报告默认不算零。* 推定零值参与评分和估价，不计入原始完整度。')),
+        h('small',null,'本地模拟 · 输入与输出同倍率。旧节奏与其他配置记录请在历史中查看。'));
       function archive(title,batches){return batches.length>0 && h('details',{className:'cp-card'},h('summary',null,`${title} · ${batches.length} 批`),batches.map(b=>h('div',{className:'cp-group',key:b.at},
-        h('div',{className:'cp-row cp-between'},h('strong',null,`${new Date(b.at).toLocaleString(language==='en'?'en-US':'zh-CN')} · ${b.name||'历史测试'} · 推理 ${effortName(b.effort)} · ${b.pace==='pair'?'延迟对照':b.pace?b.pace+' 秒':'旧节奏'}`,b.schedule==='interleaved-v1'&&b.five?(language==='en'?' · Interleaved':' · 交错'):''),button('删除整批',()=>removeHistory(b),'cp-error',busy)),
+        h('div',{className:'cp-row cp-between'},h('strong',null,`${new Date(b.at).toLocaleString(language==='en'?'en-US':'zh-CN')} · ${b.name||'历史测试'} · 推理 ${effortName(b.effort)} · ${typeof b.pace==='number'?b.pace+' 秒':'旧节奏'}`,b.schedule==='interleaved-v1'&&b.five?(language==='en'?' · Interleaved':' · 交错'):''),button('删除整批',()=>removeHistory(b),'cp-error',busy)),
         h('details',null,h('summary',null,`查看详情 · ${b.results.length} 次请求`),usageLine(b),report(b)))));}
       function usageLine(b){
         const values=b.results.map(input).filter(Number.isFinite);
@@ -1488,6 +1819,11 @@ window.__ModuleLoader__.load({
           .cp-page .cp-slot i{display:grid;place-items:center;width:17px;height:17px;border:1px solid;border-radius:50%;font:700 15px/1 system-ui}
           .cp-page .cp-slot>span{color:#b5c9df;font-size:12px}.cp-page .cp-slot:last-child{box-shadow:inset 0 -2px var(--ink)}
           .cp-page .cp-empty{color:#708198;background:transparent;opacity:.45}.cp-page .cp-empty i{border-style:dashed}
+          .cp-page .cp-art-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px;margin:12px 0}
+          .cp-page .cp-art{background:#101d30;border:1px solid #ffffff24;border-radius:12px;min-width:0;overflow-wrap:anywhere;padding:12px}
+          .cp-page .cp-art:first-child{border-color:#51d6bc99}.cp-page .cp-art .cp-pictures{grid-template-columns:minmax(0,1fr)}
+          .cp-page .cp-art button,.cp-page .cp-art input{max-width:100%}.cp-page .cp-art summary{margin:9px 0}.cp-page .cp-art small{margin-bottom:8px}
+          .cp-page .cp-quick{gap:5px;flex-wrap:wrap}.cp-page .cp-quick button{font-size:13px;padding:6px 9px}
           .cp-page .cp-svg-preview{container-type:inline-size}.cp-page .cp-pictures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:10px}
           @container(max-width:500px){.cp-page .cp-pictures{grid-template-columns:minmax(0,1fr)}}
           .cp-page .cp-frame{position:relative;isolation:isolate}.cp-page .cp-frame :is(iframe,img,.cp-svg-empty){box-sizing:border-box;width:100%!important;height:clamp(180px,40cqi,310px)!important}
@@ -1520,7 +1856,7 @@ window.__ModuleLoader__.load({
         `),
         sending&&h('p',{role:'status'},'正在核价并提交后台任务，显示进度后即可关闭页面。'),
         progressPanel(tasks,progress,stop,button),
-        board,
+        pageNav,composer,birdContent,recommendations&&h('section',{className:'cp-card cp-picks-panel',hidden:gallery},recommendations),board,
         h('style',null,`
           .cp-page.cp-page{--cp-panel:#121923;--cp-raised:#1b2635;--cp-stroke:#2c3746;--cp-title:#edf2fa;--muted:#acbacd;background:#0b1018!important;color:var(--cp-title)}
           .cp-page .cp-wrap .cp-card{background:var(--cp-panel)!important;border:1px solid var(--cp-stroke);box-shadow:none;border-radius:14px}
@@ -1529,6 +1865,7 @@ window.__ModuleLoader__.load({
           .cp-page .cp-wrap .cp-family{margin:16px 0;padding:12px;background:color-mix(in srgb,var(--tint) 60%,#101722);border:1px solid #ffffff1a;border-left:4px solid var(--route);border-radius:16px}
           .cp-page .cp-family>summary{font-size:21px;color:var(--route);padding:3px 4px}
           .cp-page .cp-family .cp-model-card{margin:10px 0 0;background:color-mix(in srgb,var(--tint) 44%,#263446);border:1px solid #ffffff1f;container-type:inline-size}
+          .cp-page .cp-family .cp-model-card[data-folded=true]{container-type:normal}
           .cp-page .cp-model-card[data-folded="true"] > :not(.cp-titleline){display:none!important}
           .cp-page .cp-wrap .cp-titleline button.cp-fold{flex:1 1 auto;min-width:0;max-width:100%;text-align:left;overflow-wrap:anywhere;background:transparent;border:0;color:inherit;font-size:inherit;font-weight:700;padding:6px 0}
           .cp-page .cp-wrap .cp-titleline button.cp-fold:hover{color:#9bcaff}.cp-page .cp-titleline small{margin-left:auto}.cp-page .cp-nine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px;background:#0913219c;border-radius:12px;margin:10px 0;padding:14px;font-size:19px;font-weight:650;line-height:1.3;font-variant-numeric:tabular-nums;align-items:end}
@@ -1592,6 +1929,10 @@ window.__ModuleLoader__.load({
           .cp-page .cp-legend{display:block;margin:12px 0 8px;color:#b8cae3;font-size:13px;line-height:1.55}
           .cp-page .cp-wrap .cp-dashboard>.cp-family>summary{flex-wrap:wrap;gap:6px 10px;font-size:19px;min-height:44px}
           .cp-page .cp-wrap .cp-dashboard>.cp-family>summary>small{font-size:13px;white-space:normal}
+          .cp-page .cp-picture-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0}.cp-page .cp-picture-head .cp-svg-heading{margin:0}.cp-page .cp-wrap .cp-picture-head button{font-size:12px;padding:3px 8px;color:#afd4ff;border-radius:7px}
+          .cp-page .cp-rounds{margin-top:12px;border-top:1px solid #ffffff1c;padding:10px 0}.cp-page .cp-rounds>summary small{font-weight:400;margin-left:8px;color:#a5b7cd;font-size:12px}
+          .cp-page .cp-round-list{background:#0e1825;border-radius:12px;padding:12px;margin-top:10px}.cp-page .cp-round-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 8px;padding:9px 0;border-top:1px solid #ffffff12;font-variant-numeric:tabular-nums}.cp-page .cp-round-row>:nth-child(even){text-align:right}.cp-page .cp-round-list small{font-size:12px;color:#acbdd1}.cp-page .cp-round-list>.cp-row{margin-bottom:9px}
+          .cp-page .cp-rounds>.cp-breakdown,.cp-page .cp-rounds>.cp-bill-panel{padding:10px 0;margin:0;border:0;border-bottom:1px solid #ffffff17}.cp-page .cp-rounds details summary{font-size:14px}.cp-page .cp-bill-panel>summary{color:#9aceff}.cp-page .cp-remove-record{display:flex;justify-content:flex-end;padding-top:12px}.cp-page .cp-remove-record button{font-size:12px}
           .cp-page .cp-family-preview{flex:1 0 100%;min-width:0;border-top:1px solid #ffffff19;padding-top:4px}
           .cp-page .cp-family[open] .cp-family-preview{display:none}
           .cp-page .cp-more{display:block;text-align:right;font-size:12px;color:#9eb7d4}
@@ -1599,6 +1940,7 @@ window.__ModuleLoader__.load({
           .cp-page .cp-peek b{font-size:17px}.cp-page .cp-peek-name{text-align:left;color:#eff5ff;overflow-wrap:anywhere;font-weight:600}
           .cp-page .cp-flat .cp-model-card{container-type:inline-size;background:color-mix(in srgb,var(--tint) 52%,#101722);border-left:3px solid var(--route);margin:6px 0;border-radius:10px}
           .cp-page .cp-wrap .cp-model-card[data-folded=true]{padding:1px 10px;margin:5px 0}
+          .cp-page .cp-model-card>.cp-titleline{width:100%;box-sizing:border-box;flex-wrap:wrap}
           .cp-page .cp-model-card[data-folded=true] .cp-titleline>:not(.cp-fold){display:none}
           .cp-page .cp-wrap .cp-model-card[data-folded=true] .cp-fold{display:flex;align-items:center;gap:8px;color:var(--route);width:100%;min-height:42px}
           .cp-page .cp-fold:focus-visible,.cp-page .cp-family summary:focus-visible{outline:2px solid #8cc5ff;outline-offset:2px}
@@ -1607,20 +1949,68 @@ window.__ModuleLoader__.load({
           .cp-page .cp-tools [data-count]:disabled{opacity:.58}.cp-page :is(.cp-row,.cp-main-heading,.cp-batch-models)>*{min-width:0;overflow-wrap:anywhere}
           .cp-page .cp-wrap :is(fieldset,details,section,select,input){min-width:0;max-width:100%;box-sizing:border-box}
           @container(max-width:440px){.cp-page .cp-peek{grid-template-columns:1fr auto auto;gap:2px 14px;text-align:left;font-size:13px;padding:4px 0}.cp-page .cp-peek-name{grid-column:1/-1;font-size:14px}.cp-page .cp-peek b{font-size:16px}}
+          .cp-page .cp-wrap .cp-filter-heading{display:grid;grid-template-columns:auto minmax(60px,1fr) auto 20px;gap:6px;align-items:center}
+          .cp-page .cp-wrap .cp-filter-heading select{min-width:0;width:auto;max-width:100%;flex:auto;min-height:34px;height:34px;padding:4px 6px;font-size:13px}
+          .cp-page .cp-wrap .cp-filter-heading .cp-time{display:flex;min-width:0}.cp-page .cp-wrap .cp-filter-toggle{white-space:nowrap;padding:4px 0;justify-content:flex-start;font-size:13px}
+          .cp-page .cp-guide{color:#a2b7d2;cursor:help;font-size:17px}.cp-page .cp-filter-reset{justify-content:space-between;margin-top:6px}.cp-page .cp-filter-reset button{font-size:12px;padding:3px 7px}
+          .cp-page .cp-filterbar{grid-template-columns:repeat(3,minmax(0,1fr))}
+          .cp-page .cp-wrap .cp-peek{grid-template-columns:minmax(90px,1.6fr) minmax(48px,1fr) 80px 58px 78px;gap:8px}
+          .cp-page .cp-hitbar{display:block;height:5px;border-radius:6px;overflow:hidden;background:#ffffff16;width:100%}
+          .cp-page .cp-hitbar>span{display:block;height:100%;border-radius:inherit}.cp-page .cp-hitbar[data-missing=true]{background:repeating-linear-gradient(125deg,#8693a455 0 3px,transparent 3px 6px)}
+          .cp-page .cp-wrap .cp-rank{font-size:13px;color:#a4b6cd;min-width:20px;text-align:center;font-variant-numeric:tabular-nums}
+          .cp-page .cp-flat .cp-model-card[data-top=true]{background:linear-gradient(100deg,#1d3744,#162332);border-left-color:#67c9c3}
+          .cp-page .cp-rank-head,.cp-page .cp-unranked{display:flex;justify-content:space-between;padding:10px 8px;color:#a7b9d0;font-size:13px}.cp-page .cp-unranked{border-top:1px dashed #435266;margin-top:14px}
+          .cp-page .cp-performance{padding:14px;margin:8px 0;background:#0d1724;border-radius:12px}.cp-page .cp-performance>.cp-row{margin:6px 0 10px}
+          .cp-page .cp-primary-hit strong{font:700 clamp(26px,6cqi,36px)/1.18 system-ui;letter-spacing:-1px;display:block}.cp-page .cp-grade{font-size:13px;font-weight:650}
+          .cp-page .cp-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px;gap:6px}.cp-page .cp-kpis strong,.cp-page .cp-kpis small{display:block;font-variant-numeric:tabular-nums}.cp-page .cp-kpis strong{font-size:17px;color:#eef5ff}.cp-page .cp-kpis small{font-size:12px;color:#afc1d8}
+          .cp-page .cp-wrap .cp-nine{grid-template-columns:repeat(2,minmax(0,1fr))}.cp-page .cp-wrap .cp-nine>span:nth-child(n){grid-column:auto;font-size:16px}
+          @container(max-width:590px){.cp-page .cp-wrap .cp-peek{grid-template-columns:minmax(0,1fr) minmax(50px,.8fr) 69px 48px 64px;gap:6px}.cp-page .cp-filterbar{grid-template-columns:1fr}.cp-page .cp-rank-head span{display:none}}
+          @container(max-width:480px){.cp-page .cp-wrap .cp-peek{grid-template-columns:minmax(0,1fr) auto auto;gap:4px 10px;text-align:left}.cp-page .cp-peek-name{grid-column:1/-1}.cp-page .cp-peek .cp-hitbar{grid-column:1/-1;grid-row:3;margin-bottom:5px}}
+          @container(max-width:370px){.cp-page .cp-wrap .cp-filter-heading{grid-template-columns:1fr 1fr}.cp-page .cp-wrap .cp-filter-heading select{width:100%}.cp-page .cp-guide{justify-self:end}.cp-page .cp-kpis strong{font-size:15px}}
+          .cp-page [hidden],.cp-page .cp-dashboard[data-closed=true]>.cp-result-heading~*{display:none!important}
+          .cp-page .cp-wrap button.cp-result-toggle{font:inherit;color:var(--cp-title);padding:6px 0;background:none;border:0;cursor:pointer}
+          .cp-page .cp-wrap button.cp-result-toggle:hover{color:#add3ff}
+          .cp-page .cp-picks-panel .cp-recommendations{margin:0;color:var(--cp-title)}
+          .cp-page .cp-recommendations>summary{font-size:19px;font-weight:700;padding:5px 0;cursor:pointer}
+          .cp-page .cp-recommendations>summary small{margin-left:12px;font-weight:500;color:var(--muted);font-size:13px}
+          .cp-page .cp-pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,204px),1fr));gap:12px;margin:10px 0;justify-items:center}
+          .cp-page .cp-route-pick{--pick:#76efad;--base:#123b30;display:flex;flex-direction:column;justify-content:space-between;gap:5px;width:100%;max-width:256px;min-width:0;aspect-ratio:1;padding:14px;border:1px solid color-mix(in srgb,var(--pick) 30%,transparent);border-radius:15px;background:linear-gradient(140deg,var(--base),#101d24);color:#effaf9;font-variant-numeric:tabular-nums}
+          .cp-page .cp-route-pick[data-stable=true]{--pick:#6ddaff;--base:#153754}
+          .cp-page .cp-route-pick .cp-pick-tier{color:var(--pick);background:color-mix(in srgb,var(--pick) 12%,transparent);border-radius:20px;font-size:12px;font-weight:650;padding:3px 9px}
+          .cp-page .cp-pick-id>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cp-page .cp-pick-id strong{font-size:16px}.cp-page .cp-pick-id span{font-size:14px;color:#cee2df}
+          .cp-page .cp-route-pick b{color:var(--pick);font:700 32px/1.12 system-ui;font-variant-numeric:tabular-nums;letter-spacing:-1px;margin-right:7px}
+          .cp-page .cp-route-pick small,.cp-page .cp-pick-reason{color:#aec3cd;font-size:12px}.cp-page .cp-pick-stats{border-top:1px solid #ffffff20;padding-top:6px}.cp-page .cp-pick-stats small{display:block}
+          .cp-page .cp-pick-reason{margin:6px 0}.cp-page .cp-pick-reason summary{font-size:13px}
+          .cp-page .cp-pagenav,.cp-page .cp-viewbar,.cp-page .cp-batch-footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+          .cp-page .cp-pagenav{position:sticky;top:0;z-index:7;padding:6px 0;background:var(--cp-panel,#121923);justify-content:flex-start;border-bottom:1px solid var(--cp-stroke)}
+          .cp-page .cp-pagenav button:not(.cp-primary){border:0;background:none;border-radius:0;color:var(--muted);padding:8px}
+          .cp-page .cp-pagenav button[aria-pressed=true]{color:#acd1ff;box-shadow:inset 0 -2px #83b9ff}
+          .cp-page .cp-pagenav .cp-primary{margin-left:auto}
+          .cp-page .cp-viewbar{position:sticky;top:56px;z-index:3;background:var(--cp-panel);padding:7px 0;border-bottom:1px solid var(--cp-stroke)}
+          .cp-page .cp-segments,.cp-page .cp-test-modes{display:flex;background:#090f19;max-width:100%;padding:3px;border-radius:10px;gap:2px}
+          .cp-page .cp-wrap :is(.cp-segments,.cp-test-modes) button{flex:auto;min-width:0;padding:6px 11px;border:0;background:transparent;color:#acbcd1;border-radius:7px}
+          .cp-page .cp-wrap :is(.cp-segments,.cp-test-modes) button[aria-pressed=true]{background:#283d57;color:#edf6ff;box-shadow:0 1px 4px #0003}
+          .cp-page .cp-result-heading{margin:0}.cp-page .cp-options{position:relative}.cp-page .cp-options summary{font-size:14px;cursor:pointer;list-style:none;padding:7px}
+          .cp-page .cp-options>div{display:grid;gap:4px;position:absolute;right:0;top:100%;z-index:6;background:#182333;padding:6px;min-width:160px;border:1px solid #344762;border-radius:12px;box-shadow:0 10px 28px #0006}
+          .cp-page .cp-options button{text-align:left}.cp-page .cp-options button[data-count='0']:disabled{display:none}.cp-page .cp-options button[data-count]:after{content:attr(data-count);float:right;color:#99caff}
+          .cp-page .cp-tree-scroll{max-height:42vh;overflow:auto}.cp-page .cp-batch-footer{padding-top:12px;border-top:1px solid #394a60;margin-top:10px}.cp-page .cp-usage-hint{display:block;color:#a5c8fa}
+          .cp-page .cp-batch-tree>.cp-row{margin-bottom:8px}.cp-page .cp-batch-tree .cp-batch-group>summary{display:flex}
+          @container(max-width:520px){.cp-page .cp-wrap :is(.cp-pagenav,.cp-segments,.cp-test-modes) button{font-size:13px;padding:7px 6px}.cp-page .cp-pagenav{gap:3px}.cp-page .cp-segments{width:100%}.cp-page .cp-viewbar small{display:none}}
+          @container(max-width:330px){.cp-page .cp-pagenav{position:static}.cp-page .cp-viewbar{top:0}}
         `),
-        h('details',{className:'cp-card cp-settings',open:config,onToggle:e=>setConfig(e.currentTarget.open)},h('summary',null,'分组测试 · 推理强度与连接设置'),
+        h('details',{className:'cp-card cp-settings',open:config,onToggle:e=>setConfig(e.currentTarget.open)},h('summary',null,say('线路配置','Route settings')),
         h('div',{className:'cp-row cp-between',style:{margin:'10px 0 12px'}},
           button(language==='en'?'Expand all':'全部展开',()=>allPanels(true)),button(language==='en'?'Collapse all':'全部收起',()=>allPanels(false)),
           button('＋ 添加连接',()=>update(d=>d.links.unshift({id:crypto.randomUUID(),name:'新连接',baseUrl:'',groups:[newGroup()]})),'cp-primary'),
-          h('details',null,h('summary',null,`单次安全预算 · ${fmt(data.limit)}`),h('label',null,'按字节保守拦截，非计费用量 ',h('input',{type:'number',min:1000,value:data.limit || '',onChange:e=>update(d=>d.limit=Number(e.target.value))})))),
+          ),
         h('div',{className:'cp-row'},h('label',null,say('成绩有效期','Result validity'),' ',h('select',{'aria-label':say('成绩有效期','Result validity'),value:expiry,onChange:e=>{setExpiry(Number(e.target.value));if(tool==='stale'){setTool('');setStaleSvg(false);}}},durations.map(v=>h('option',{key:v,value:v},say(`${v} 小时`,`${v} hours`))))),h('small',null,say('影响推荐和过期复测，不自动发送请求。','Affects picks and stale retries. No automatic calls.'))),
         h('div',{className:'cp-row'},button(say('恢复显示默认值','Reset display'),resetDisplay),h('small',null,say('重置视图、排序、筛选、展开和模拟参数。保留有效期、配置和历史。','Resets view, sorting, filters, panels and estimates. Keeps validity, settings and history.'))),
         h('fieldset',{disabled:!!loading},groups,
         h('small',null,'倍率按小数填写，如 0.04 表示官方价的 4%。'))),
-        h('div',{className:'cp-row cp-between'},h('small',null,say('历史 ','History '),data.history.length,' / 100 · ',say('配置与记录约 ','Settings & records ≈ '),fmt(storageSize.index),' KiB · ',say('生成图 ','Generated SVGs '),fmt(storageSize.svg),' KiB'),button('清空全部历史',()=>removeHistory(),'cp-error',busy||!data.history.length)),
-        h('small',null,say('保留 100 批，优先保留正在同步的成绩。清空历史不删除参考图。','Keeps 100 runs, prioritizing pending saves. Clearing history keeps reference images.')),
-        !busy&&delays.length>0&&h('div',{className:'cp-card'},h('h3',null,'最近延迟对照'),report(delays[0])),live && h('div',{className:'cp-card'},h('h3',null,'实时结果 · ',live.name),usageLine(live),report(live)),
-        archive('延迟对照 · 11 秒与 30 秒',delays),archive('开发对话历史',recent),archive('旧版记录 · 不参与对比',old)));
+        h('div',{className:'cp-row cp-between'},h('small',null,say('历史 ','History '),data.history.length,' / 100 · ',say('配置与记录约 ','Settings & records ≈ '),fmt(storageSize.index),' KiB · ',say('生成图 ','Generated SVGs '),storageSize.count,' · ',fmt(storageSize.svg),' KiB'),button('清空全部历史',()=>removeHistory(),'cp-error',busy||!allRuns(data).length)),
+        h('small',null,say('保留 100 批测试记录，另保留各配置最近尝试和成功图。清空历史不删除参考图。','Keeps 100 test runs, plus the latest attempt and successful image per configuration. Clearing history keeps references.')),
+        live && !live.svgOnly && h('div',{className:'cp-card'},h('h3',null,'实时结果 · ',live.name),usageLine(live),report(live)),
+        archive('开发对话历史',recent),archive('旧版记录 · 不参与对比',old)));
     }
     return {inject:['slots'],apply(ctx){
       ctx.slots.inject('sidebar.panellist',()=>ctx.slots.register({name:'sidebar.panellist',id:'dsh-cache-check',order:25,label:uiText('缓存测试')},({size=24})=>h('svg',{width:size,height:size,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2},h('path',{d:'M3 20h18M6 16v-5m6 5V4m6 12V8'}))));

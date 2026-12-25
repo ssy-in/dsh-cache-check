@@ -6,7 +6,7 @@ A cache-route testing panel in the DeepSeek Harness sidebar. Quickly compare cac
 
 ![线路推荐与模型对比 · Route recommendations and model comparison · Demo data](docs/v120-dashboard.png)
 
-[测试结果 · Results](docs/v120-results.png)　/　[线路设置 · Settings](docs/v120-settings.png)　/　[使用指南 · Guide](docs/DETAIL.md)　/　[v1.2.0 · Release notes](CHANGELOG.md)
+[测试结果 · Results](docs/v120-results.png)　/　[线路设置 · Settings](docs/v120-settings.png)　/　[使用指南 · Guide](docs/DETAIL.md)　/　[v1.3.0 · Release notes](CHANGELOG.md)
 
 ## 开工前看这三项 · What to compare
 

@@ -1,5 +1,11 @@
 # 版本说明 / Release Notes
 
+## v1.3.0
+
+优化 UI 展示与用户体验。
+
+Improved the UI and user experience.
+
 ## v1.2.0 · 多模型交错测试与线路推荐 / Interleaved tests and route recommendations
 
 - **使用偏好**：近 1 小时筛选改为近 2 小时。筛选和主要展开状态跨天或闲置 4 小时重置，显示与模拟参数可单独恢复。鹈鹕选择仅本次有效，批量不继承分组勾选。

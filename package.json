@@ -1,6 +1,6 @@
 {
   "name": "dsh-cache-check",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Compare cache hit rates across models with five-round probes and an optional pelican SVG test.",
   "repository": { "type": "git", "url": "git+https://github.com/ssy-in/dsh-cache-check.git" },
   "keywords": ["deepseek-harness", "cache", "chat-completions", "telemetry"],
