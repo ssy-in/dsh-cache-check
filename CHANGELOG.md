@@ -1,5 +1,11 @@
 # 版本说明 / Release Notes
 
+## v1.3.1
+
+更新界面截图。
+
+Updated screenshots.
+
 ## v1.3.0
 
 优化 UI 展示与用户体验。

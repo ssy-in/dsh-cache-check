@@ -28,11 +28,13 @@
 
 ## 界面预览
 
-![缓存面板（演示数据）](v120-dashboard.png)
+![线路推荐与排行 · Route overview · Demo data](01-overview.png)
 
-![测试结果（演示数据）](v120-results.png)
+![五轮测试分析 · Cache analysis · Demo data](02-analysis.png)
 
-![连接与分组设置（演示数据）](v120-settings.png)
+![鹈鹕对比 · Pelican gallery · Demo data](03-gallery.png)
+
+![发起测试 · Test setup · Demo data](04-launch.png)
 
 ## 本地数据
 

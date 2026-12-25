@@ -4,9 +4,11 @@
 
 A cache-route testing panel in the DeepSeek Harness sidebar. Quickly compare cache hit rates and pelican intelligence test results across models to choose a route suited to your long-context work before getting started.
 
-![线路推荐与模型对比 · Route recommendations and model comparison · Demo data](docs/v120-dashboard.png)
+![线路推荐与排行 · Route overview · Demo data](https://cdn.jsdelivr.net/gh/ssy-in/dsh-cache-check@v1.3.1/docs/01-overview.png)
 
-[测试结果 · Results](docs/v120-results.png)　/　[线路设置 · Settings](docs/v120-settings.png)　/　[使用指南 · Guide](docs/DETAIL.md)　/　[v1.3.0 · Release notes](CHANGELOG.md)
+[五轮测试分析 · Cache analysis](https://cdn.jsdelivr.net/gh/ssy-in/dsh-cache-check@v1.3.1/docs/02-analysis.png)　/　[鹈鹕对比 · Pelican gallery](https://cdn.jsdelivr.net/gh/ssy-in/dsh-cache-check@v1.3.1/docs/03-gallery.png)　/　[发起测试 · Test setup](https://cdn.jsdelivr.net/gh/ssy-in/dsh-cache-check@v1.3.1/docs/04-launch.png)
+
+[使用指南 · Guide](https://github.com/ssy-in/dsh-cache-check/blob/main/docs/DETAIL.md)　/　[v1.3.1 · Release notes](https://github.com/ssy-in/dsh-cache-check/blob/main/CHANGELOG.md)
 
 ## 开工前看这三项 · What to compare
 
