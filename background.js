@@ -117,7 +117,7 @@ export function scheduler(signal,request,validate,pause=sleep){
     const bad=t.view.results.find(r=>r.error||!r.hasResponse);
     end(t,'done',bad?(bad.error||'部分请求失败'):'');
   }
-  const drawing=job=>({...job,svgMode:true,messages:[{role:'user',content:'Generate an SVG of a pelican riding a bicycle'}],caseName:job.title+' / 鹈鹕测试'});
+  const drawing=job=>({...job,svgMode:true,messages:[{role:'user',content:'Generate an SVG of a pelican riding a bicycle. You do not need to run any tests.'}],caseName:job.title+' / 鹈鹕测试'});
   async function svg(t){
     const {view:v,controller}=t;
     controller.signal.throwIfAborted();

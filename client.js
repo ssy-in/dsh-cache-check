@@ -231,7 +231,7 @@ window.__ModuleLoader__.load({
     };
     const legacy = ['预热','重复 1','重复 2','换题 1','换题 2'];
     const prior='game-chat-5s-v1', standard='game-dev-v2';
-    const svgPrompt='Generate an SVG of a pelican riding a bicycle';
+    const svgPrompt='Generate an SVG of a pelican riding a bicycle. You do not need to run any tests.';
     const labels=['项目预热','追加需求','模拟读文件','追加修复','原样重复'];
     const oldLabels=['预热','原样重复','末尾换题','追加对话 1','追加对话 2'];
     const names=b=>b.standard===prior?oldLabels:b.standard===standard?labels:legacy;
@@ -1043,6 +1043,7 @@ window.__ModuleLoader__.load({
           const summary=[rows.length&&(en?'Cache ':'缓存 ')+rows.filter(r=>!r.error&&r.hasResponse).length+'/'+rows.length,
             pictures.length&&(en?'Pelican ':'鹈鹕 ')+pictures.filter(r=>r.status==='ready').length+'/'+pictures.length,
             problem&&problem.model+' · '+(problem.imageIssue?imageMessage(problem.imageIssue):diagnostic(problem.error)),
+            problem&&(Number.isSafeInteger(problem.outputTokens)?problem.outputTokens+(en?' output tokens':' 输出 Token'):(en?'Output tokens not reported':'输出 Token 未报告')),
             skips&&(en?'Skipped ':'跳过 ')+skips,bad&&bad.name+' · '+diagnostic(bad.reason),
             done.some(t=>t.state==='stopped')&&(en?'In-flight requests may still be billed.':'已发出的请求仍可能计费。')].filter(Boolean).join(' · ');
           if(bad||pictures.some(r=>r.status!=='ready')||rows.some(r=>r.error||!r.hasResponse))setNotice(summary);

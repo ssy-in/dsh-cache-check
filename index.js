@@ -84,7 +84,7 @@ export function apply(ctx) {
       method: 'POST', redirect: 'error',
       signal: AbortSignal.any([lifetime.signal, cancelSignal, deadline]),
       headers: { authorization: `Bearer ${job.key}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ model: job.model, messages: job.messages, reasoning_effort:job.reasoning_effort==='none'?undefined:(job.reasoning_effort??'medium'), max_tokens: job.svgMode?8192:1, stream: false })
+      body: JSON.stringify({ model: job.model, messages: job.messages, reasoning_effort:job.reasoning_effort==='none'?undefined:(job.reasoning_effort??'medium'), max_tokens: job.svgMode?16384:1, stream: false })
     });
     let data;
     try { data = await response.json(); }
