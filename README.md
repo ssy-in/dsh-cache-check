@@ -8,7 +8,7 @@ A cache-route testing panel in the DeepSeek Harness sidebar. Quickly compare cac
 
 [五轮测试分析 · Cache analysis](https://cdn.jsdelivr.net/gh/ssy-in/dsh-cache-check@v1.3.1/docs/02-analysis.png)　/　[鹈鹕对比 · Pelican gallery](https://cdn.jsdelivr.net/gh/ssy-in/dsh-cache-check@v1.3.1/docs/03-gallery.png)　/　[发起测试 · Test setup](https://cdn.jsdelivr.net/gh/ssy-in/dsh-cache-check@v1.3.1/docs/04-launch.png)
 
-[使用指南 · Guide](https://github.com/ssy-in/dsh-cache-check/blob/main/docs/DETAIL.md)　/　[v1.3.1 · Release notes](https://github.com/ssy-in/dsh-cache-check/blob/main/CHANGELOG.md)
+[使用指南 · Guide](https://github.com/ssy-in/dsh-cache-check/blob/main/docs/DETAIL.md)　/　[v1.3.2 · 去注入命中率估算 / Adjusted cache hit rates](https://github.com/ssy-in/dsh-cache-check/blob/main/CHANGELOG.md)
 
 ## 开工前看这三项 · What to compare
 
@@ -20,9 +20,9 @@ A cache-route testing panel in the DeepSeek Harness sidebar. Quickly compare cac
 
 ## 安装 · Install
 
-在 DeepSeek Harness 插件管理器中输入以下地址。安装后打开侧栏，添加兼容 OpenAI Chat Completions 的接口，填入分组 API Key，选择模型并开始测试。
+在 DeepSeek Harness 插件管理器中输入以下地址。安装后打开侧栏，添加兼容 OpenAI Chat Completions 或 Responses 的接口，填入分组 API Key，选择模型并开始测试。
 
-Enter this address in the DeepSeek Harness plugin manager. Open the sidebar, add an OpenAI-compatible Chat Completions endpoint, enter the group’s API key and select models to test.
+Enter this address in the DeepSeek Harness plugin manager. Open the sidebar, add an OpenAI-compatible Chat Completions or Responses endpoint, enter the group’s API key and select models to test.
 
 ```text
 github:ssy-in/dsh-cache-check

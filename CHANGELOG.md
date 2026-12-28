@@ -1,5 +1,11 @@
 # 版本说明 / Release Notes
 
+## v1.3.2 · 去注入命中率估算 / Adjusted cache hit rates
+
+新增去注入命中率估算。假设上游额外输入均未命中，面板会并排显示扣除后的估算值和原始值。达标线路可进入推荐，卡片标注每轮约多出的 Token 数。普通排名和费用估算仍用原始值。
+
+See the estimated cache hit rate alongside the raw rate, assuming any extra input added upstream was uncached. Routes can qualify for recommendations on the adjusted rate. Cards show the estimated extra tokens per request. Rankings and cost estimates still use the raw rate.
+
 ## v1.3.1
 
 更新界面截图。

@@ -3,15 +3,15 @@ const MAX_BODY = 1024 * 1024;
 const MAX_REQUESTS = 200;
 export const inject = ['webServer'];
 
-function endpointFor(baseUrl) {
+function endpointFor(baseUrl,protocol='chat') {
   const url = new URL(baseUrl);
   if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) {
     throw new Error('Base URL 必须是无内嵌凭据的 HTTP(S) 地址');
   }
   url.search = ''; url.hash = '';
   const path = url.pathname.replace(/\/+$/, '');
-  url.pathname = path.endsWith('/chat/completions') ? path
-    : `${path || '/v1'}/chat/completions`;
+  const root=(path||'/v1').replace(/\/(?:chat\/completions|responses)$/,'');
+  url.pathname = root+(protocol==='responses'?'/responses':'/chat/completions');
   return url;
 }
 function validate(input) {
@@ -25,7 +25,8 @@ function validate(input) {
       throw new Error('连接参数不完整');
     }
     if(job.reasoning_effort!==undefined&&!['none','low','medium','high'].includes(job.reasoning_effort))throw new Error('无效推理强度');
-    endpointFor(job.baseUrl);
+    if(job.protocol!==undefined&&!['chat','responses'].includes(job.protocol))throw Error('无效接口协议');
+    endpointFor(job.baseUrl,job.protocol);
   }
   return input.jobs;
 }
@@ -69,6 +70,26 @@ export async function pricesFor(ids,signal){
   }
   return prices;
 }
+// Text-only baseline, not a claim about the relay's tokenizer or hidden prompt.
+async function inputBaseline(model,messages){
+  const id=model.split('/').at(-1).trim().toLowerCase();
+  const recent=/^(?:gpt-(?:4o|4\.[15]|[56](?:\.\d+)?)|o[134])(?:-|$)/.test(id);
+  if(!recent&&!/^gpt-(?:3\.5-turbo|4)(?:-|$)/.test(id))return {inputEncoding:'unknown'};
+  try{
+    const {countTokens}=recent?await import('gpt-tokenizer/encoding/o200k_base'):await import('gpt-tokenizer/encoding/cl100k_base');
+    // Both protocols send role + plain text. Approximate the message delimiters and reply primer.
+    const localInput=messages.reduce((n,m)=>n+3+countTokens(m.role)+countTokens(m.content),3);
+    return {localInput,inputEncoding:recent?'o200k_base':'cl100k_base'};
+  }catch{return {inputEncoding:'unavailable'}}
+}
+function responseChoice(data){
+  const parts=Array.isArray(data.output)?data.output.flatMap(item=>item?.type==='message'&&Array.isArray(item.content)?item.content:[]):[];
+  const text=parts.filter(p=>p?.type==='output_text'&&typeof p.text==='string').map(p=>p.text).join('')||
+    (typeof data.output_text==='string'?data.output_text:'');
+  const reason=data.incomplete_details?.reason;
+  const filtered=reason==='content_filter'||parts.some(p=>p?.type==='refusal');
+  return {message:{content:filtered?'':text},finish_reason:filtered?'content_filter':reason==='max_output_tokens'?'length':'stop'};
+}
 export function apply(ctx) {
   let busy = false;
   const lifetime = new AbortController();
@@ -80,26 +101,46 @@ export function apply(ctx) {
   const deadline=AbortSignal.timeout(timeoutSeconds*1000);
   const row = { id: job.id, caseName: job.caseName };
   try {
-    const response = await fetch(endpointFor(job.baseUrl), {
+    const resMode=job.protocol==='responses';
+    const effort=job.reasoning_effort==='none'?undefined:(job.reasoning_effort??'medium');
+    const outputLimit=job.svgMode?16384:128;
+    const params=resMode?{input:job.messages,store:false,reasoning:effort?{effort}:undefined,max_output_tokens:outputLimit}
+      :{messages:job.messages,reasoning_effort:effort,max_tokens:outputLimit};
+    const response = await fetch(endpointFor(job.baseUrl,job.protocol), {
       method: 'POST', redirect: 'error',
       signal: AbortSignal.any([lifetime.signal, cancelSignal, deadline]),
       headers: { authorization: `Bearer ${job.key}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ model: job.model, messages: job.messages, reasoning_effort:job.reasoning_effort==='none'?undefined:(job.reasoning_effort??'medium'), max_tokens: job.svgMode?16384:1, stream: false })
+      body: JSON.stringify({model:job.model,...params,stream:false})
     });
     let data;
     try { data = await response.json(); }
     catch (error) { if(deadline.aborted||error.name==='TimeoutError')throw error; data=null; }
     const code=String(data?.error?.code||data?.error?.type||'').toLowerCase();
-    const info=String(data?.error?.message||'');
+    const info=String(data?.error?.message||(typeof data?.error==='string'?data.error:''));
+    const rateLimited=response.status===429||['rate_limit_exceeded','rate_limit_error','too_many_requests','global_rate_limit_exceeded'].includes(code);
+    if(rateLimited){
+      row.rateLimited=true;
+      const scope=data?.error?.scope||data?.error?.rate_limit_scope||response.headers?.get?.('x-ratelimit-scope');
+      row.siteLimited=/^(global|site|server|service|system|provider)$/i.test(scope)||code==='global_rate_limit_exceeded'||/全站限流|全站请求过多|(?:site[- ]wide|server[- ]wide|global) rate limit/i.test(info);
+    }
     const auth=response.status===401||['invalid_api_key','authentication_error'].includes(code);
     const funds=response.status===402||['insufficient_balance','insufficient_quota','balance_not_enough'].includes(code)||/余额不足|insufficient balance|insufficient funds/i.test(info);
     const missing=['model_not_found','unsupported_model','model_not_supported','invalid_model'].includes(code)||/模型不存在|不支持该模型|model .{0,90}(not found|does not exist|not supported)/i.test(info);
-    const param=(String(data?.error?.param||'')+' '+info).match(/reasoning_effort|max_completion_tokens|max_tokens/i)?.[0];
-    const incompatible=[400,422].includes(response.status)&&(param||/unsupported_parameter|invalid_parameter/.test(code));
+    const param=(String(data?.error?.param||'')+' '+info).match(/reasoning_effort|reasoning\.effort|max_output_tokens|max_completion_tokens|max_tokens/i)?.[0];
+    const incompatible=[400,422].includes(response.status)&&(
+      /^(unsupported_parameter|invalid_parameter|unsupported_value|invalid_parameter_value)$/.test(code)||
+      (param&&/unsupported|not supported|does not support|unrecognized|unknown parameter|not allowed|invalid value|不支持|不允许|参数无效/i.test(info)));
     row.status=response.status;
     row.stop=auth||funds?'group':missing||incompatible?'model':null;
     const usage = data?.usage;
-    const choice=data?.choices?.[0];
+    // Relays may return just usage or a Chat-shaped body even on the Responses endpoint.
+    const nativeOutput=resMode&&(Array.isArray(data?.output)||typeof data?.output_text==='string');
+    const choices=nativeOutput?[responseChoice(data)]:Array.isArray(data?.choices)?data.choices:[];
+    const choice=choices[0];
+    const blocked=data?.incomplete_details?.reason==='content_filter'||!!data?.refusal||choices.some(c=>c?.finish_reason==='content_filter'||c?.message?.refusal||
+      (Array.isArray(c?.message?.content)&&c.message.content.some(part=>part?.type==='refusal')));
+    const unfinished=['failed','cancelled','canceled','queued','in_progress','error'].includes(data?.status)||
+      (data?.status==='incomplete'&&!['max_output_tokens','length','content_filter'].includes(data?.incomplete_details?.reason));
     const content=choice?.message?.content;
     const svgText=job.svgMode?((typeof content==='string'?content:Array.isArray(content)?content.map(part=>typeof part==='string'?part:typeof part?.text==='string'?part.text:'').join(''):'').trim() || (typeof choice?.text==='string'?choice.text.trim():'')):'';
     // Whitelist numeric usage fields: never retain credentials, prompts or response text.
@@ -109,18 +150,35 @@ export function apply(ctx) {
       if (usage[key] && typeof usage[key] === 'object') safeUsage[key] = numeric(usage[key]);
     }
     const cached = usage?.prompt_tokens_details?.cached_tokens ?? usage?.input_tokens_details?.cached_tokens ?? usage?.prompt_cache_hit_tokens;
+    const count=safeUsage?.prompt_tokens??safeUsage?.input_tokens;
+    const usableCounts=Number.isSafeInteger(count)&&count>0&&Number.isSafeInteger(cached)&&cached>=0&&cached<=count;
+    const answered=choices.some(c=>c?.finish_reason==='length'||
+      [c?.message?.content,c?.message?.reasoning_content,c?.text].some(v=>typeof v==='string'?!!v.trim():Array.isArray(v)&&v.some(p=>typeof p?.text==='string'&&p.text.trim())));
+    const success=response.ok&&!!data&&!data.error&&!unfinished&&!blocked&&!rateLimited;
+    let error=null;
+    if(auth)error='认证失败，请检查本组 Key';
+    else if(funds)error='余额或额度不足';
+    else if(rateLimited)error=row.siteLimited?'同一站点限流，已停止':'本组请求限流，请稍后再试';
+    else if(missing)error=`模型「${job.model}」不存在或不支持`;
+    else if(incompatible)error=`模型「${job.model}」参数不兼容：${param||'请求参数'}${param?.startsWith('reasoning')?'，可选不指定':''}`;
+    else if(!response.ok||data?.error)error=response.ok?'上游未完成本次请求':`HTTP ${response.status}（请检查接口或额度）`;
+    else if(!data)error='上游未返回有效 JSON';
+    else if(unfinished)error='上游未完成本次请求';
+    else if(blocked&&!job.svgMode)error='上游拒绝了本次请求';
     results.push({ ...row, status: response.status, elapsedMs: Date.now() - started,
       usage: safeUsage, cachedTokens: typeof cached === 'number' ? cached : null,
-      // A one-token reasoning probe may end at its length limit without visible text.
-      hasResponse: Array.isArray(data?.choices) && data.choices.some(c=>c?.finish_reason==='length'||
-        [c?.message?.content,c?.message?.reasoning_content,c?.text].some(v=>typeof v==='string'?!!v.trim():Array.isArray(v)&&v.some(p=>typeof p?.text==='string'&&p.text.trim()))),
-      ...(job.svgMode?{svgContent:svgText.length<=200000?svgText:'',svgIssue:svgText.length>200000?'oversize':choice?.finish_reason==='content_filter'?'filtered':choice?.finish_reason==='length'?'length':null}:{}),
-      error: auth?'认证失败，请检查本组 Key':funds?'余额或额度不足':missing?`模型「${job.model}」不存在或不支持`:incompatible?`模型「${job.model}」参数不兼容：${param||'请求参数'}${param==='reasoning_effort'?'，可选不指定':''}`:response.status===429?'请求限流，已停止，请稍后再试':!response.ok||data?.error?`HTTP ${response.status}（请检查接口或额度）`:!data?'上游未返回有效 JSON':null });
+      hasResponse:success&&(answered||(!job.svgMode&&usableCounts)),
+      ...(job.svgMode?{svgContent:!blocked&&svgText.length<=200000?svgText:'',svgIssue:blocked?'filtered':svgText.length>200000?'oversize':choice?.finish_reason==='length'?'length':null}:{}),
+      error });
   } catch (error) {
     results.push({ ...row, elapsedMs: Date.now() - started,
       error: deadline.aborted || error.name === 'TimeoutError' ? `上游请求超时（${timeoutSeconds} 秒）` : '请求失败：连接、上游格式或请求取消，请检查地址和网络' });
   }
-    return results[0];
+    const result=results[0];
+    if(!job.svgMode&&!result.error&&result.hasResponse){
+      Object.assign(result,await inputBaseline(job.model,job.messages));
+    }
+    return result;
   }
   const schedule=scheduler(lifetime.signal,request,validate);
   ctx.effect(() => () => lifetime.abort(), 'cache-probe:cancel-on-unload');
@@ -149,6 +207,7 @@ export function apply(ctx) {
           chunks.push(buffer);
         }
         const input = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+        if(input?.operation==='startWithProtocol')input.operation='start';
         if(['start','status','stop','ack'].includes(input?.operation))return send(res,200,schedule(input));
         if(input?.operation==='prices'){
           if(!Array.isArray(input.ids)||input.ids.length>12||input.ids.some(v=>typeof v!=='string'||v.length>100))return send(res,400,{error:'无效型号'});

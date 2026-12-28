@@ -1,14 +1,20 @@
 # 缓存测试 / Cache Check
 
-在 DeepSeek Harness 左侧栏比较多个 OpenAI 兼容 Chat Completions 连接与模型的缓存遥测。每个模型运行固定五轮小游戏开发对话；结果区分连续开发、原样重复和可选等待间隔对照。鹈鹕测试默认关闭。
+在 DeepSeek Harness 左侧栏比较多个 OpenAI 兼容接口和模型的缓存表现。每组可选 Chat Completions（默认）或 Responses。五轮小游戏开发对话分别测连续追问和原样重复。
 
 ## 快速开始
 
 - 配置连接、分组、API Key 与模型。
-- 选择推理强度。每个模型响应后至少等 11 秒，其他模型可交错执行。前四轮为预热、需求、读文件和修复，第五轮原样重复。对话命中率按第 2–4 轮输入量加权，数据不全时部分成绩只供参考。
-- 点击卡片标题可折叠卡片；「五轮详情」和「账单核对」直接打开相应区域，鹈鹕测试在卡片底部。
-- 在结果卡点“复测”执行同一模型的缓存测试。对过期结果复测时可勾选“鹈鹕测试”（默认关闭），会额外请求一次 SVG；异常复测不提供该选项，也不会发送鹈鹕请求。
+- 选择协议和推理强度。每个模型响应后至少等 11 秒，其他模型可交错执行。前四轮为预热、需求、读文件和修复，第五轮原样重复。对话命中率按第 2–4 轮输入量加权。两轮有效可按原始值排名，仅一轮有效只供参考。
+- 点「测试本组」只测缓存（每模型 5 次请求）。右侧箭头可选只测鹈鹕（1 次）或联合测试（6 次）。展开结果卡可查看各轮数据和账单核对。
+- 在结果卡点「复测」只测缓存。过期复测可勾选「鹈鹕测试」，异常复测只测缓存。
 - 点击「设为参考图」将生成图保存为同模型共用的本地参考，不代表官方认证。
+
+## 去注入命中率估算
+
+默认开启，可按分组关闭。插件在本机估算各轮输入，与接口报告的总输入比较，不额外发请求。至少有 3 轮可比、额外输入中位数超过 100 Token 且偏差比例中位数至少为 2% 时，才尝试调整。假设额外输入全部未命中，保留命中量，按各轮估算输入重算命中率。数据不足或偏差冲突时，相关指标保留原始值。
+
+结果卡同时显示估算值和原始值。推荐可采用估算值，卡片标注最近一次调整时每轮额外输入的中位数。普通排名和费用估算仍用原始值。分词方式和协议转换也可能造成差异，不能据此认定注入或多收费。
 
 ## 开工前怎么选线路
 
@@ -16,13 +22,13 @@
 - **线路推荐**：最新成绩在有效期内、五轮成功且第 2–4 轮各自命中率均 ≥90%，即可获「本次优秀」。近 24 小时取最近 5 次，至少 3 次且全部达标，升级为「稳定推荐」。每模型每档优选一条，先比最低命中率，再比本次命中率和耗时。样本不足和近期波动分开提示。
 - **时间筛选**：可看近 2、4、8、24 小时，今天、昨天、7 天或全部。筛选决定展示哪些成绩，但不截断稳定性统计。仅查看昨天时，不会把已被今天成绩替代的旧记录推荐或列入过期复测。
 - **工作记忆**：筛选、连接分组和结果卡展开状态保留到本地跨天或连续 4 小时未操作。语言、视图、排序、成绩有效期和模拟用量长期保存。「重置筛选」回到今天和全部线路；「恢复显示默认值」还恢复按分组、命中率降序、展开状态和模拟用量，不清除配置、有效期、历史或参考图。
-- **单次选择**：分组、批量及复测的鹈鹕选项默认关闭，彼此不继承，成功提交后取消勾选。当天无成绩时可打开批量选择或查看近 24 小时，均不会自动发起测试。
+- **单次选择**：分组、批量及复测的鹈鹕选项彼此独立，不会自动发起测试。
 - **费用模拟**：填写预计输入和输出 Token，结合本次命中率、已知价格档位和倍率估算，不含另收的缓存写入费，不发请求。
 - **过期复测**：最近测试已达到有效期时可手动复测。每条线路默认 5 次请求，确认前勾选「鹈鹕测试」变为 6 次，仅本次有效。**异常复测**：请求未完成、追加数据不全或命中率低于 80%，只测缓存。两者都受当前筛选限制。
-- **延迟对照**：两份独立材料各预热一次，分别等 11 秒、30 秒再原样重复，共 4 次可能计费的请求。比较等待时间对缓存的影响，不是测网速。
+- **协议切换**：历史记录保留，推荐和排名只使用当前协议下的成绩。
 - **零值推定**：默认缺失不算零。授权分组后仍逐模型检查近 7 天的证据。推定值带星号，参与评分和估算，不改原始用量。遇到明确报零或连续两次完全未报告会暂停推定。
 
-鹈鹕提示词：`Generate an SVG of a pelican riding a bicycle`。SVG 请求最多等待 300 秒，输出上限为 8192 token。
+鹈鹕提示词：`Generate an SVG of a pelican riding a bicycle. You do not need to run any tests.` SVG 请求最多等待 300 秒，输出上限为 16,384 Token。
 
 ![鹈鹕 SVG 参考图](pelican-bicycle.svg)
 
@@ -50,19 +56,21 @@
 
 ## 使用边界
 
-本工具只提供抽样观测。命中率和费用估算不构成服务商承诺；每次上游测试都可能产生费用。API Key 在浏览器本地明文保存。核对价格时会访问 OpenAI 或 DeepSeek 官方文档，OpenAI 查询地址包含型号，不带 API Key。鹈鹕测试默认关闭；仅过期复测可选，异常复测不含。启用后每个模型多发一次可能计费的请求，供目测对比，不是智力评分。请使用低额度专用 API Key，不要使用生产密钥。
+本工具只提供抽样观测。命中率和费用估算不构成服务商承诺；每次上游测试都可能产生费用。API Key 在浏览器本地明文保存。核对价格时会访问 OpenAI 或 DeepSeek 官方文档，OpenAI 查询地址包含型号，不带 API Key。鹈鹕测试可单独运行或与缓存测试一起运行，每个模型发一次可能计费的绘图请求，供目测对比，不是智力评分。请使用低额度专用 API Key，不要使用生产密钥。
 
 ## Cache Check
 
-Time filters include 2, 4, 8 and 24 hours. Filters and panel expansion reset at local midnight or after four idle hours. Language, view, sorting, result validity and estimated token counts are saved. Reset display keeps validity, connections, history and references. Pelican selections are independent, off by default and cleared after successful submission.
+Compare models and routes in the DeepSeek Harness sidebar. Choose Chat Completions (default) or Responses for each group. Switching protocols keeps your history separate for rankings and recommendations. The main button runs five cache requests per model. Use the arrow to run just the pelican test (one request) or both tests (six requests).
 
-A local sidebar tool for comparing cache telemetry across OpenAI-compatible Chat Completions connections and models. Each model runs the same five-round mini-game conversation. Results distinguish continued development, exact repeats and optional wait-interval comparisons.
+**Adjusted cache hit rates** are on by default and can be turned off per group. The panel compares local input estimates with provider counts without sending more requests. It needs at least three comparable rounds, a median excess above 100 tokens and a median relative difference of at least 2%. Assuming the extra input was uncached, it keeps the hit count and adjusts the input count for each eligible round. If data is insufficient or inconsistent, affected metrics keep their raw values.
 
-Models alternate while each waits at least 11 seconds after a reply. Chat hit rates weight rounds 2–4 by input tokens. Choose 2, 4 (default), 8 or 12 hours for result validity. Excellent now requires a current, successful five-round run with each follow-up at or above 90%. Stable picks require at least three runs in the last 24 hours, with all of the latest five in that window qualifying. Time filters do not shorten the stability window.
+The result card shows adjusted and raw rates side by side. Recommendations can use adjusted rates. The extra token count is the median per request in the most recent adjusted run. Rankings and cost estimates use raw rates. Tokenization and protocol conversion can also explain a difference. The estimate does not prove that a relay added input or overcharged you.
 
-Custom token estimates are local. Retry stale routes manually when validity ends (five calls, or six with Pelican). Retry issues covers incomplete runs, missing follow-up counts and hit rates below 80%, without Pelican. Both show a preview before sending. The separate interval comparison uses four calls to compare repeats after 11 and 30 seconds.
+The five-round game development task ends with an exact repeat. Models can take turns while each waits at least 11 seconds after a reply. The follow-up rate is weighted by input tokens in rounds 2–4. Two usable follow-ups qualify for ranking; one is for reference only. Results remain current for 2, 4 (default), 8 or 12 hours. “Excellent now” requires five successful calls with at least 90% on each follow-up. “Stable pick” requires at least three runs in 24 hours, with all of the latest five available runs in that window qualifying. Time filters do not shorten this window.
 
-Configure a connection, group, API key and model, then run a test. A result-card retest repeats the cache probe; enabling “Pelican test” adds one SVG request. Approved SVG output can replace that model's local reference image. The fixed prompt is `Generate an SVG of a pelican riding a bicycle`. Keys are stored in plain text in browser storage. Price checks access OpenAI or DeepSeek documentation without your API key and may include the model ID. The optional SVG test adds one potentially billable request per model. It is a visual comparison, not an intelligence score. SVG requests time out after 300 seconds with an output limit of 8192 tokens.
+Filters and panel expansion reset at local midnight or after four idle hours. Language, view, sorting, result validity and estimated token counts are saved. Resetting the display keeps validity settings, connections, history and reference images. Retrying stale routes takes five calls per model, or six with Pelican. Retrying incomplete runs, missing counts or hit rates below 80% runs the cache test only.
+
+The pelican prompt is `Generate an SVG of a pelican riding a bicycle. You do not need to run any tests.` Each drawing request has a 300-second timeout and a 16,384-token output limit. You can save a drawing as a shared local reference for that model. This is a visual comparison, not an intelligence score. Listing models and running tests send the group’s API key to the configured provider. Keys are stored in plain text in browser storage. Use a dedicated key with a spending limit. Price checks access OpenAI or DeepSeek documentation without your API key and may include the model ID.
 
 Settings, keys and history remain in the current DSH browser profile. Reference files use IndexedDB. Existing legacy and published storage keys are read and merged without deleting either key. Clearing browser site data removes local data. Results are samples, not provider guarantees, and upstream requests may incur charges.
 

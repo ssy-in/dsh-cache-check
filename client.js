@@ -65,6 +65,7 @@ window.__ModuleLoader__.load({
     function diagnostic(value){
       if(!value||language!=='en')return value;
       const errors=[
+        [/上游未完成本次请求/,'The provider did not finish this request.'],[/上游拒绝了本次请求/,'The provider declined this request.'],
         [/认证失败/,'Authentication failed. Check the group API key.'],[/余额或额度不足/,'Insufficient balance or quota.'],
         [/同一站点限流/,'Rate limit: other tests on this site were stopped.'],[/请求限流/,'Rate limited. Wait before trying again.'],
         [/不存在或不支持/,'Unknown or unsupported model.'],[/参数不兼容/,'Unsupported request parameter. Check reasoning settings.'],
@@ -129,7 +130,7 @@ window.__ModuleLoader__.load({
 
       ['账单核对','粘贴服务商消费明细，核对未报告的缓存量是否实际为零。确认前不会改变成绩。','Match provider billing rows to missing counts. Scores only change after confirmation.'],
       ['复测','只重测这条线路的当前模型，发送 5 次付费请求。勾选鹈鹕会再发 1 次。','Retest this model on this route: 5 paid calls, plus 1 if Pelican is selected.'],
-      ['测试本组','立即测试本组勾选的模型。每个模型 5 次付费请求，开启鹈鹕再加 1 次。','Start selected models in this group now. Five paid calls each, plus one per pelican.'],
+      ['测试本组','仅测缓存，每个模型 5 次付费请求。点右侧箭头可选鹈鹕或联合测试。','Cache only: five paid calls per model. Use the arrow for pelican or combined tests.'],
       ['批量测试','跨连接选择分组和模型，确认后才开始。最多同时运行 3 组。','Select groups and models across connections. Confirm to start up to 3 groups at a time.'],
       ['测此模型全部分组 · 预览','列出配置了此模型的分组，核对范围与费用后再发送。','Review groups and costs for this model before sending.'],
       ['同模型对比','把相同模型放在一起，比较各条线路的命中率和耗时。','Compare routes for the same model.'],
@@ -244,7 +245,86 @@ window.__ModuleLoader__.load({
     const fmt = n => n == null ? '—' : n.toLocaleString('zh-CN');
     const pct = n => n == null ? uiText('未报告') : (100*n).toFixed(1)+'%';
     const input = r => r.usage?.prompt_tokens ?? r.usage?.input_tokens;
-    const valid = r => !r.error && r.hasResponse && Number.isSafeInteger(input(r)) && input(r)>0 && Number.isSafeInteger(r.cachedTokens) && r.cachedTokens>=0 && r.cachedTokens<=input(r);
+    const validInput=r=>Number.isSafeInteger(input(r))&&input(r)>0;
+    function usageIssue(r){
+      if(!r?.usage||r.error||input(r)==null||validInput(r))return '';
+      const u=r.usage,en=language==='en';
+      if(input(r)===0&&(u.output_tokens??u.completion_tokens)===0&&u.total_tokens===0&&!(r.cachedTokens>0))
+        return en?'API returned all-zero usage':'接口返回全零用量';
+      return en?'Invalid input count':'输入用量异常';
+    }
+    function tokenCheck(rows){
+      const samples=[];
+      for(let round=1;round<=5;round++){
+        const matches=rows.filter(r=>r.round===round);
+        if(matches.length!==1)continue;
+        const r=matches[0],local=r.localInput,reported=input(r);
+        if(r.error||!r.hasResponse||![local,reported].every(v=>Number.isSafeInteger(v)&&v>0))continue;
+        samples.push({round,local,reported,delta:reported-local,encoding:r.inputEncoding});
+      }
+      if(samples.length<3)return {samples,level:'unknown'};
+      const median=values=>{
+        values.sort((a,b)=>a-b);
+        const i=Math.floor(values.length/2);
+        return values.length%2?values[i]:(values[i-1]+values[i])/2;
+      };
+      const delta=median(samples.map(s=>s.delta)),ratio=median(samples.map(s=>s.delta/s.local));
+      const level=Math.abs(delta)<=100?'ok':Math.abs(ratio)<.02?'small':delta<0?'lower':delta>2000?'severe':delta>500?'high':'notice';
+      return {samples,delta,ratio,level};
+    }
+    const signed=n=>(n>0?'+':'')+fmt(n);
+    // Display and recommendations only. Billing, ordinary rankings and storage keep raw usage.
+    function displayRun(run,enabled){
+      if(!enabled)return run;
+      const check=tokenCheck(run.rows);
+      if(!['notice','high','severe'].includes(check.level))return run;
+      const conflicts=[],approxRounds=[],changed=new Set();
+      const rows=run.rows.map(r=>{
+        if(!valid(r)||r.round===1)return r;
+        const local=r.localInput;
+        if(!Number.isSafeInteger(local)||local<=0||r.cachedTokens-local>Math.min(64,local*.02)){
+          conflicts.push(r.round);return r;
+        }
+        if(input(r)-local<=100||input(r)<local*1.02)return r;
+        // A small framing error cannot make the original input smaller than its hit count.
+        if(r.cachedTokens>local)approxRounds.push(r.round);
+        changed.add(r.round);
+        return {...r,usage:{prompt_tokens:Math.max(local,r.cachedTokens)}};
+      });
+      const dev=rows.filter(r=>r.round>=2&&r.round<=4);
+      const adjusted=summary(rows),good=dev.filter(valid);
+      const chatAdjusted=!conflicts.some(n=>n<=4)&&good.length>=2&&new Set(dev.map(r=>r.round)).size===dev.length&&good.some(r=>changed.has(r.round));
+      const overallAdjusted=!conflicts.length&&changed.size>0&&adjusted.overall.value!=null;
+      const repeatAdjusted=changed.has(5)&&adjusted.repeat.value!=null;
+      return {...run,check,conflict:conflicts.length>0,conflicts,approx:approxRounds.length>0,approxRounds,
+        dev:chatAdjusted?dev:run.dev,adjusted:chatAdjusted?adjusted:null,
+        overallAdjusted,repeatAdjusted,overall:overallAdjusted?adjusted.overall:null,repeat:repeatAdjusted?adjusted.repeat:null};
+    }
+    function tokenPanel(rows,check=tokenCheck(rows)){
+      const en=language==='en',{samples,level,delta,ratio}=check;
+      const [name,ink]=({
+        ok:[en?'Input near estimate':'输入接近估算','#62dfbd'],small:[en?'Small relative gap':'相对偏差较小','#a8c8ef'],
+        notice:[en?'Extra input':'输入偏高','#ffda83'],high:[en?'High input':'输入明显偏高','#ffad70'],
+        severe:[en?'Large input gap':'输入严重偏高','#ff8992'],lower:[en?'Below estimate':'输入低于估算','#aecbf5'],
+        unknown:[en?'Insufficient data':'暂无法判断','#a4b7cf']
+      })[level];
+      const warn=['notice','high','severe'].includes(level);
+      const tip=warn?(en?'Possible extra context, protocol conversion or accounting differences. Check your bill.':'可能有额外上下文注入、协议转换或统计差异，建议核对账单。'):
+        level==='unknown'?(rows.some(r=>r.inputEncoding==='unknown')?(en?'No reference tokenizer for this model.':'该模型暂无匹配的参考分词器。'):
+          rows.some(r=>r.inputEncoding==='unavailable')?(en?'Local tokenizer unavailable.':'本地分词器不可用。'):
+          rows.every(r=>!r.localInput&&r.hasResponse)?(en?'No local count for this record.':'该记录未保存本地估算。'):(en?'At least three usable rounds required.':'至少需要 3 轮有效的本地估算和接口总输入。')):
+        (en?'Compares total input, not the cache miss count.':'比较的是总输入，不是缓存未命中数量。');
+      return h('details',{className:'cp-token-check','data-level':level},
+        h('summary',{style:{color:ink},title:tip},'Token · ',name,delta!=null?'  '+signed(delta):''),
+        h('small',null,tip),
+        samples.length>0&&h('div',null,
+          h('small',null,en?'Usable rounds ':'有效轮次 ',samples.length,'/5',delta!=null?(en?' · Median gap ':' · 偏差中位数 ')+signed(delta)+' · '+ratio.toLocaleString(en?'en-US':'zh-CN',{style:'percent',minimumFractionDigits:1,maximumFractionDigits:1,signDisplay:'exceptZero'}):''),
+          h('table',null,h('thead',null,h('tr',null,(en?['Round','Local','API','Gap']:['轮次','本地估算','接口输入','差值']).map(t=>h('th',{key:t},t)))),
+            h('tbody',null,samples.map(s=>h('tr',{key:s.round},h('td',null,s.round),h('td',null,fmt(s.local)),h('td',null,fmt(s.reported)),h('td',null,signed(s.delta)))))),
+          h('small',null,samples[0].encoding,en?' · Reference tokenization with estimated message framing. Not proof of overbilling.':' · 按参考分词器估算文本和消息封装，不代表上游实际分词，不能据此认定多收费。'),
+          h('small',null,en?'Alerts above 100 / 500 / 2,000 tokens when the median excess is at least 2%.':'额外输入超过 100 / 500 / 2,000 Token 分级提示；偏差比例不足 2% 时仅展示差异。')));
+    }
+    const valid = r => !r.error && r.hasResponse && validInput(r) && Number.isSafeInteger(r.cachedTokens) && r.cachedTokens>=0 && r.cachedTokens<=input(r);
     function resetZero(group){
       delete group.zeroMode;delete group.zeroDismiss;
       for(const m of group.models){m.omitsZero=false;delete m.audit;m.revision=(m.revision||0)+1;}
@@ -256,7 +336,7 @@ window.__ModuleLoader__.load({
       const batches=[],seen=new Set();
       for(const b of history){
         const time=Date.parse(b.at),id=b.id||b.at;
-        if(b.standard!==standard||b.groupKey!==owner.key||!id||seen.has(id)||!Number.isFinite(time)||time>now||time<now-7*86400000)continue;
+        if(protocolOf(b)!==protocolOf(group)||b.standard!==standard||b.groupKey!==owner.key||!id||seen.has(id)||!Number.isFinite(time)||time>now||time<now-7*86400000)continue;
         seen.add(id);
         const parts=new Map();
         for(const r of b.results){
@@ -297,7 +377,7 @@ window.__ModuleLoader__.load({
         for(const r of usable){hits+=r.hits;missing+=r.missing;}
       }
       for(const b of history){
-        if(b.groupKey!==owner.key||b.standard!==standard)continue;
+        if(protocolOf(b)!==protocolOf(group)||b.groupKey!==owner.key||b.standard!==standard)continue;
         for(const r of b.results){const p=models.get(r.id);if(p?.enabled&&p.eligible.has(b.id||b.at)&&infer(r,true).inferred)total++;}
       }
       return {models,active,blocked,n:batches.length,latest:batches[0]?.id,hits,missing,total,paused,on,
@@ -468,7 +548,7 @@ window.__ModuleLoader__.load({
         for(const p of b.svgResults||[]){
           if(['pending','not-run'].includes(p.status))continue;
           const revision=p.revision??b.results?.find(r=>r.id===p.id)?.revision??0;
-          const key=JSON.stringify([b.groupKey,p.id,p.model,revision,b.effort||'medium']);
+          const key=JSON.stringify([b.groupKey,p.id,p.model,revision,b.effort||'medium',protocolOf(b)]);
           if(!index.has(key))index.set(key,{attempt:b,success:null});
           if(p.status==='ready'&&(p.imageKey||p.svg))index.get(key).success??=b;
         }
@@ -633,18 +713,24 @@ window.__ModuleLoader__.load({
       const [zoom,setZoom]=React.useState(null),dialog=React.useRef(null);
       const picture=(title,svg,image,empty,generated=false)=>{
         const props={title:model+' · '+title,svg,image,placeholder:empty};
-        return h('div',{className:'cp-picture'},h('div',{className:'cp-picture-head'},h('strong',{className:'cp-svg-heading',title:en?'Local references are shared across groups by model name.':'同名模型跨分组共用本地参考图。'},title),generated&&result?.svg&&h('button',{type:'button',className:'cp-reference-accept',onClick:()=>{if(!official||uiConfirm(en?'Replace this model’s local reference?':'替换该模型已有的本地参考图？'))save(result.svg)}},en?'Use as reference':'设为参考图')),
+        return h('div',{className:'cp-picture'},h('div',{className:'cp-picture-head'},h('strong',{className:'cp-svg-heading',title:en?'Local references are shared across groups by model name.':'同名模型跨分组共用本地参考图。'},title),
+          generated&&headerTime&&h('time',{className:'cp-picture-time'},headerTime)),
           h('div',{className:'cp-frame'},h(SvgCanvas,props),
             (svg||image)&&h('button',{type:'button',className:'cp-zoom','aria-label':(en?'Enlarge ':'放大')+title,onClick:()=>{setZoom(props);dialog.current.showModal();}},h('span',null,'⤢'))));
       };
-      const stamp=(b,p)=>{
+      const dateText=(b,p)=>{
         const date=new Date(p?.startedAt||b?.at);
-        return [Number.isFinite(+date)&&date.toLocaleString(en?'en-US':'zh-CN'),Number.isFinite(p?.elapsedMs)&&(p.elapsedMs/1000).toFixed(1)+'s',Number.isFinite(p?.outputTokens)&&p.outputTokens+(en?' output tokens':' 输出 Token')].filter(Boolean).join(' · ');
+        return Number.isFinite(+date)?date.toLocaleString(en?'en-US':'zh-CN'):'';
       };
+      const stamp=(b,p,withDate=true)=>[withDate&&dateText(b,p),Number.isFinite(p?.elapsedMs)&&(p.elapsedMs/1000).toFixed(1)+'s',Number.isFinite(p?.outputTokens)&&p.outputTokens+(en?' output tokens':' 输出 Token')].filter(Boolean).join(' · ');
+      const headerTime=!mode&&entry&&dateText(batch,entry);
+      const metadata=mode!=='reference'&&entry&&stamp(batch,entry,!headerTime);
       const failed=last&&last.status!=='ready'&&last.status!=='pending';
       return h('details',{className:'cp-svg-preview',open:expanded,onToggle:e=>setExpanded(e.currentTarget.open)},h('summary',null,mode==='reference'?(en?'Shared by model':'同模型共享'):(en?'Pelican · ':'鹈鹕测试 · ')+uiText(label)),
         h('div',{className:'cp-pictures'},mode!=='reference'&&picture(en?'Latest success':'最近成功',result?.svg,null,placeholder,true),mode!=='output'&&picture(en?'Local reference':'本地参考图',official?.svg,official?.image,referenceError||(en?'No reference yet':'尚未设置参考图'))),
-        mode!=='reference'&&entry&&h('small',{style:{display:'block'}},stamp(batch,entry)),
+        (metadata||(mode!=='reference'&&result?.svg))&&h('div',{className:'cp-picture-footer'},
+          metadata&&h('small',null,metadata),
+          mode!=='reference'&&result?.svg&&h('button',{type:'button',className:'cp-reference-accept',onClick:()=>{if(!official||uiConfirm(en?'Replace this model’s local reference?':'替换该模型已有的本地参考图？'))save(result.svg)}},en?'Use as reference':'设为参考图')),
         failed&&success&&h('p',{className:'cp-error'},(en?'Latest attempt failed · ':'最新尝试失败 · ')+stamp(attempt,last)+' · '+(last.imageIssue?imageMessage(last.imageIssue):diagnostic(last.error||'生成失败'))),
         ((imageKey&&!loading&&!result.svg)||referenceError)&&h('button',{type:'button',onClick:()=>setReload(n=>n+1)},en?'Reload locally · free':'重新读取 · 免费'),
         h('dialog',{className:'cp-zoom-dialog',ref:dialog,'aria-label':zoom?.title||model,onClose:()=>setZoom(null),onClick:e=>{if(e.target===e.currentTarget)dialog.current.close()}},
@@ -730,17 +816,22 @@ window.__ModuleLoader__.load({
     reference['gpt-4.1'].out=8;
     const color=v=>v==null?'#8898af':v>=.9?'#42dba3':v>=.8?'#a7db75':v>=.6?'#ffd665':v>=.3?'#ff985c':'#ff717c';
     const dot=(bg,title,key)=>h('i',{key,title,'aria-label':title,role:'img',style:{display:'inline-block',width:9,height:9,borderRadius:'50%',background:bg,marginRight:5,verticalAlign:'middle'}});
-    // Partial scores may inform estimates, never ranking or stability.
+    // Rank by raw usage on at least two distinct follow-ups. Recommendations still require all three.
+    function ordinaryScore(dev){
+      if(new Set(dev.map(r=>r.round)).size!==dev.length)return null;
+      const good=dev.filter(valid);
+      return good.length<2?null:good.reduce((n,r)=>n+r.cachedTokens,0)/good.reduce((n,r)=>n+input(r),0);
+    }
     function trendPoint(t){
       const en=language==='en', rows=[2,3,4].map(n=>t.dev.find(r=>r.round===n));
       const good=rows.filter(r=>r&&valid(r)), n=good.length;
       const failed=rows.filter(r=>r&&(r.error||!r.hasResponse)).length;
       const inferred=good.some(r=>r.inferred);
       const value=n?good.reduce((sum,r)=>sum+r.cachedTokens,0)/good.reduce((sum,r)=>sum+input(r),0):null;
-      const status=r=>!r?(en?'Not run':'未执行'):r.error||!r.hasResponse?(en?'Failed':'失败'):valid(r)?pct(r.cachedTokens/input(r))+(r.inferred?(en?'* inferred':'* 推定'):r.cachedTokens===0?(en?' reported':' 明确报零'):''):r.cachedTokens!=null?(en?'Invalid':'异常'):(en?'Not reported':'未报告');
+      const status=r=>!r?(en?'Not run':'未执行'):usageIssue(r)||(r.error||!r.hasResponse?(en?'Failed':'失败'):valid(r)?pct(r.cachedTokens/input(r))+(r.inferred?(en?'* inferred':'* 推定'):r.cachedTokens===0?(en?' reported':' 明确报零'):''):r.cachedTokens!=null?(en?'Invalid':'异常'):(en?'Not reported':'未报告'));
       const missing=failed===3?(en?'Failed':'失败'):failed?(en?'Error':'有失败'):rows.some(r=>!r)?(en?'Stopped':'未完成'):rows.some(r=>r.cachedTokens!=null)?(en?'Invalid':'异常'):(en?'No stats':'未报告');
       const score=n?(value>0&&value<.0005?'<0.1%':pct(value))+(inferred?'*':''):missing;
-      const note=n===1?(en?'Small sample':'样本不足'):n===2?(en?'Partial':'仅参考'):!t.ok?(en?'Run incomplete':'请求未全部成功'):'';
+      const note=n===1?(en?'Reference only':'仅参考'):n===2?(en?'One missing':'缺一轮'):!t.ok?(en?'Run incomplete':'请求未全部成功'):'';
       const detail=[new Date(t.at).toLocaleString(language==='en'?'en-US':'zh-CN'),`${score} · ${n}/3 ${note}`,...rows.map((r,i)=>`${uiText(labels[i+1])} · ${status(r)}`)].join('\n');
       return {score,value,n,detail,note,ink:n?color(value):failed?'#ff858e':'#81c6ff',symbol:n?'':failed?'×':rows.some(r=>!r)?'–':'?'};
     }
@@ -749,6 +840,7 @@ window.__ModuleLoader__.load({
         const t=trend[4-i];
         if(!t)return h('span',{key:i,className:'cp-slot cp-empty',title:language==='en'?'No test':'未测'},h('i'), '—');
         const p=trendPoint(t);
+        if(t.adjusted){if(!p.score.endsWith('*'))p.score+='*';p.detail=(language==='en'?'Adjusted estimate · Raw ':'去注入估算 · 原始 ')+trendPoint({dev:t.rows,ok:t.ok}).score+'\n'+p.detail;}
         return h('span',{key:i,...explain(p.score,p.detail),onClick:e=>{e.currentTarget.focus({preventScroll:true});e.currentTarget.dataset.closed='no';},className:'cp-slot',style:{'--ink':p.ink}},
           h('i',{'aria-hidden':true,style:{background:p.n?`conic-gradient(var(--ink) ${p.n*120}deg,transparent 0)`:'transparent'}},p.symbol),
           h('b',null,p.score),h('span',null,`${p.n}/3`+(!t.ok?' !':'')));
@@ -829,10 +921,11 @@ window.__ModuleLoader__.load({
           modern?h('div',null,h('strong',null,`连续对话 ${metric(s.chat)} · ${s.grade}`),h('div',null,s.note),
             s.overall.low!=null && h('small',null,`综合保守估值 ${pct(s.overall.low)}（缺失按零，仅供参考）`)):
             h('div',{className:'cp-row'},'旧版',phase('原样重复',2),phase('末尾换题',4)),
+          modern&&tokenPanel(rows),
           h('div',{className:'cp-grid'},rows.map((r,i)=>{
             const ratio = valid(r) ? r.cachedTokens/input(r) : null;
             return h('div',{className:'cp-cell',key:i},h('small',null,`${i+1} · ${r.round ? labels[r.round-1] : '旧版'}`),
-              h('b',{className:r.error?'cp-error':''},dot(r.error?'#ff717c':i?color(ratio):'#819fc2',i?pct(ratio):'预热不评分'),r.error?'失败':!r.hasResponse?'无响应':r.inferred?(r.groupInferred?(language==='en'?'0%* group':'0%* 分组推定'):(language==='en'?'0%* billing':'0%* 账单推定')):pct(ratio)),r.gap!=null&&h('small',null,'实际间隔 '+r.gap+'s · '),
+              h('b',{className:r.error?'cp-error':''},dot(r.error?'#ff717c':i?color(ratio):'#819fc2',i?pct(ratio):'预热不评分'),usageIssue(r)||(r.error?'失败':!r.hasResponse?'无响应':r.inferred?(r.groupInferred?(language==='en'?'0%* group':'0%* 分组推定'):(language==='en'?'0%* billing':'0%* 账单推定')):pct(ratio))),r.gap!=null&&h('small',null,'实际间隔 '+r.gap+'s · '),
               ratio!=null && h('progress',{value:ratio,max:1,'aria-label':'缓存占比'}),
               h('small',null,diagnostic(r.error) || `${fmt(r.cachedTokens)} / ${fmt(input(r))} · ${fmt(r.elapsedMs)} ms`));
           })),
@@ -883,6 +976,8 @@ window.__ModuleLoader__.load({
         text&&h('button',{disabled:disabled||ambiguous||conflict||!count,onClick:()=>{if(uiConfirm(batch.name+' / '+model+'：已确认对应本组账单，启用缺失推定零值？')){save(count);setText('');}}},`确认校准 · ${count} 条零值证据`));
     }
     const effortOf=g=>['none','low','medium','high'].includes(g.effort)?g.effort:'medium';
+    const protocolOf=g=>g.protocol==='responses'?'responses':'chat';
+    const protocolName=g=>protocolOf(g)==='responses'?'Responses':'Chat';
     const normalizePace=()=>11; // Historical batches keep their original pace.
     function progressPanel(tasks,p,stop,button){
       if(!tasks.length)return null;
@@ -931,6 +1026,39 @@ window.__ModuleLoader__.load({
         // Keep every historical batch. The selected pace only filters the dashboard; it must never delete old results.
         const {groups,...rest}=old;
         return {...rest,links:links.map(({key,...link})=>({...link,groups:link.groups.map(g=>({...g,key:key||''}))})),pace:normalizePace(old.pace),history:old.history||[]};
+    }
+    function GroupRun({task,active,disabled,launch,say}){
+      const panel=React.useRef(null),trigger=React.useRef(null);
+      const [expanded,setExpanded]=React.useState(false);
+      React.useEffect(()=>{
+        const el=panel.current,changed=()=>{const visible=el.matches(':popover-open');setExpanded(visible);if(visible)position()};
+        trigger.current.popoverTargetElement=el;
+        el.addEventListener('toggle',changed);
+        return ()=>el.removeEventListener('toggle',changed);
+      },[]);
+      React.useEffect(()=>{
+        if(!expanded)return;
+        const el=panel.current,close=()=>el.hidePopover();
+        if(disabled){close();return}
+        const move=e=>{if(!el.contains(e.target)&&trigger.current)position()};
+        window.addEventListener('resize',close);document.addEventListener('scroll',move,true);
+        return ()=>{window.removeEventListener('resize',close);document.removeEventListener('scroll',move,true)};
+      },[expanded,disabled]);
+      function position(){
+        const el=panel.current;
+        const r=trigger.current.getBoundingClientRect();
+        if(r.bottom<0||r.top>innerHeight)return el.hidePopover();
+        el.style.left=Math.max(6,Math.min(innerWidth-6,r.right)-el.offsetWidth)+'px';
+        el.style.top=Math.max(6,r.bottom+el.offsetHeight+12<=innerHeight?r.bottom+5:r.top-el.offsetHeight-5)+'px';
+      }
+      const mode=active&&(active.svgOnly?say('鹈鹕','Pelican'):active.svgTest?say('联合','Both'):say('缓存','Cache'));
+      const count=task.jobs.length,label=say('选择测试模式','Choose test mode');
+      return h('div',{className:'cp-split',title:task.reason||undefined},
+        h('button',{type:'button',className:'cp-primary',disabled,onClick:()=>launch('cache')},active?mode+' '+(active.completedRequests??active.results.length)+'/'+active.requests:'测试本组'),
+        h('button',{type:'button',className:'cp-primary',ref:trigger,disabled,'aria-label':label,'aria-expanded':expanded},'▾'),
+        h('div',{ref:panel,popover:'auto',className:'cp-run-options',role:'group','aria-label':label},
+          [['cache',say('缓存测试','Cache only'),task.requests],['bird',say('鹈鹕测试','Pelican only'),count],['both',say('联合测试','Cache + pelican'),task.requests+count]].map(([id,name,n])=>
+            h('button',{type:'button',key:id,disabled,onClick:()=>{panel.current.hidePopover();launch(id)}},h('span',null,name),h('span',null,n+say(' 次',' calls'))))));
     }
     function Page() {
       const [uiLanguage,setUiLanguage]=React.useState(()=>{try{return localStorage.getItem(LANGUAGE_KEY)==='en'?'en':'zh'}catch{return 'zh'}});
@@ -1010,7 +1138,7 @@ window.__ModuleLoader__.load({
           const pinned=new Set([...pictureIndex(combined).values()].flatMap(x=>[x.attempt,x.success]));
           const retained=new Set(history);
           const pelicans=combined.filter(b=>!retained.has(b)&&(pinned.has(b)||protectedIds.has(b.id))).map(b=>b.svgOnly?b:{
-            id:b.id,at:b.at,groupKey:b.groupKey,effort:b.effort,svgOnly:true,svgTest:true,results:[],
+            id:b.id,at:b.at,groupKey:b.groupKey,protocol:protocolOf(b),effort:b.effort,svgOnly:true,svgTest:true,results:[],
             svgResults:b.svgResults.map(p=>({...p,revision:p.revision??b.results.find(r=>r.id===p.id)?.revision??0}))});
           const prices={...saved.prices};for(const t of fresh)for(const id of t.verified||[])if(t.rates[id]?.at>=(prices[id]?.at||0))prices[id]=t.rates[id];
 
@@ -1098,7 +1226,6 @@ window.__ModuleLoader__.load({
       function workField(name){return [work[name],v=>saveWork({[name]:typeof v==='function'?v(workRef.current[name]):v})]}
       const [folded,setFolded]=workField('folded');
       const [families,setFamilies]=workField('families');
-      const [groupSvg,setGroupSvg]=React.useState({});
       const [completedIds,setCompletedIds]=React.useState([]);
       const root=React.useRef(null);
       const [view,setView]=useDisplay('view',['group','model','flat']),[progress,setProgress]=React.useState(null),[birdPanel,setBirdPanel]=React.useState('');
@@ -1137,7 +1264,7 @@ window.__ModuleLoader__.load({
         let samples=0;
         const expected=svgOnly?0:jobs.reduce((sum,{c})=>{
           for(const b of data.history){
-            if(b.standard!==standard || b.groupKey!==link.id+':'+group.id) continue;
+            if(protocolOf(b)!==protocolOf(group)||b.standard!==standard || b.groupKey!==link.id+':'+group.id) continue;
             const rows=b.results.filter(r=>r.model===c.model);
             if(rows.length===5 && rows.every(r=>!r.error && r.hasResponse && Number.isFinite(input(r)) && input(r)>0)){
               samples++;return sum+rows.reduce((n,r)=>n+input(r),0);
@@ -1146,10 +1273,17 @@ window.__ModuleLoader__.load({
           return sum+Math.round(bytes/2+quiz.flat().length*8);
         },0);
         const inputEstimate=expected+count*(svgTest?Math.round(svgPrompt.length/2+8):0);
-        const reason=!count?'请选择模型':jobs.some(({c})=>![c.baseUrl,c.key,c.model].every(v=>v?.trim()))?'请补全连接或模型信息':'';
-        return {svgOnly,jobs,requests,inputEstimate,samples,reason,effort:effortOf(group),svgTest,key:link.id+':'+group.id,name:link.name+' / '+group.name};
+        let reason=!count?say('请选择模型','Select a model'):!group.key.trim()?say('未填写密钥','Missing API key'):
+          jobs.some(({c})=>!c.model?.trim())?say('未填写模型','Missing model'):
+          new Set(jobs.map(({c})=>c.model.trim())).size!==count?say('模型重复','Duplicate model'):'';
+        if(!reason){
+          try{
+            const url=new URL(link.baseUrl);
+            if(!['http:','https:'].includes(url.protocol)||url.username||url.password)reason=say('请检查接口地址','Check the API address');
+          }catch{reason=say('请检查接口地址','Check the API address')}
+        }
+        return {svgOnly,jobs,requests,inputEstimate,samples,reason,protocol:protocolOf(group),effort:effortOf(group),svgTest,key:link.id+':'+group.id,name:link.name+' / '+group.name};
       }
-      async function run(task,clear){if(await submit([task]))clear?.()}
       function planError(plans){
         const invalid=plans.find(p=>p.reason);
         if(invalid)return invalid.name+' · '+uiText(invalid.reason);
@@ -1157,11 +1291,21 @@ window.__ModuleLoader__.load({
           return say('每批最多 40 组、200 次请求，请分批提交。','Split the batch: max 40 groups or 200 calls per batch.');
         return '';
       }
+      // Count and confirm exactly the same groups that will be submitted.
+      function readyBatch(selected){
+        const plans=[],skipped=[];
+        for(const p of selected){
+          const reason=p.reason||(tasks.some(t=>t.groupKey===p.key)&&say('正在测试','Already running'));
+          if(reason)skipped.push(p.name+' ('+uiText(reason)+')');else plans.push(p);
+        }
+        const note=skipped.length?say('本次跳过：','Skipping: ')+skipped.join(say('、',', ')):'';
+        return {plans,note,requests:plans.reduce((n,p)=>n+p.requests,0),count:plans.reduce((n,p)=>n+p.jobs.length,0)};
+      }
       function currentPlans(plans){
         const latest=load();
         return plans.every(p=>{
           const {link,group}=byGroup.get(p.key),l=latest.links.find(x=>x.id===link.id),g=l?.groups.find(x=>x.id===group.id);
-          return g&&l.baseUrl===link.baseUrl&&g.key===group.key&&g.rate===group.rate&&effortOf(g)===p.effort&&p.jobs.every(({c})=>g.models.some(m=>m.id===c.id&&m.enabled&&m.model===c.model&&(m.revision||0)===(c.revision||0)));
+          return g&&protocolOf(g)===p.protocol&&l.baseUrl===link.baseUrl&&g.key===group.key&&g.rate===group.rate&&effortOf(g)===p.effort&&p.jobs.every(({c})=>g.models.some(m=>m.id===c.id&&m.enabled&&m.model===c.model&&(m.revision||0)===(c.revision||0)));
         });
       }
       async function submit(plans){
@@ -1174,7 +1318,7 @@ window.__ModuleLoader__.load({
           const prices=plans.every(t=>t.svgOnly)?{}:await refresh([...new Set(plans.flatMap(t=>t.jobs.map(j=>j.c.model)))]);
           if(running.current.signal.aborted)return;
           if(!currentPlans(plans))return setNotice(changed);
-          const groups=plans.map(task=>({key:task.key,name:task.name,effort:task.effort,rate:byGroup.get(task.key).group.rate,svgTest:task.svgTest,
+          const groups=plans.map(task=>({key:task.key,name:task.name,protocol:task.protocol,effort:task.effort,rate:byGroup.get(task.key).group.rate,svgTest:task.svgTest,
             svgOnly:task.svgOnly,pace,standard:task.svgOnly?'pelican-v1':standard,
             verified:task.jobs.map(j=>j.c.model).filter(id=>Object.hasOwn(prices,id)),
             rates:Object.fromEntries(task.jobs.map(({c})=>[c.model,priceFor(c.model,prices[c.model]||catalog(c.model))])),
@@ -1183,11 +1327,14 @@ window.__ModuleLoader__.load({
               const messages=task.svgOnly?[]:questions();
               return {id:c.id,model:c.model,title,baseUrl:c.baseUrl,key:c.key,revision:c.revision||0,svgTest:task.svgTest,rounds:messages.map((messages,i)=>({messages,wait:pace,caseName:title+' / '+labels[i]}))};
             })}));
-          await command('start',{groups,parallel:true,token:crypto.randomUUID()});
+          // Older backends ignore protocol on start; use a distinct operation so they reject the entire batch.
+          await command(groups.some(g=>g.protocol==='responses')?'startWithProtocol':'start',{groups,parallel:true,token:crypto.randomUUID()});
           if(plans===treePlans){setTestMode('cache');setBatchSelection({});setBatchOpen(false);}
           return true;
         }catch(e){
-          if(plans.every(t=>t.svgOnly)&&['分组参数不一致','测试模式不一致'].includes(e.message)){
+          if(plans.some(t=>t.protocol==='responses')&&e.message.startsWith('jobs 必须包含')){
+            setNotice(say('后台尚不支持 Responses，请完整退出并重新打开 DSH。','Restart DSH to load the Responses backend.'));
+          }else if(plans.every(t=>t.svgOnly)&&['分组参数不一致','测试模式不一致'].includes(e.message)){
             setNotice(say('后台拒绝了鹈鹕单测（'+e.message+'），可能仍在运行旧版。请等其他任务保存后，完整退出并重新打开 DSH，再试一次。','Pelican-only request rejected. The backend may be outdated. Let other tasks finish saving, then fully quit and reopen DSH before retrying.'));
           }else setNotice(language==='en'?'Check the task status before submitting again. '+diagnostic(e.message):'后台提交或同步异常：'+e.message+'。请查看任务状态，勿重复提交。');
         }
@@ -1230,25 +1377,34 @@ window.__ModuleLoader__.load({
             }});
           };
           const all=g.models.length>0 && g.models.every(m=>m.enabled);
-          const task=plan(c,{...g,svgTest:groupSvg[key]===true}), active=tasks.find(t=>t.groupKey===task.key), selected=selectedIds(task.key,g).length>0;
+          const task=plan(c,{...g,svgOnly:false,svgTest:false}), active=tasks.find(t=>t.groupKey===task.key), selected=selectedIds(task.key,g).length>0;
           const [accent,bg]=routePalette(key),open=opened[key]??false;
           const en=language==='en';
-          const test=button(active?'▶ '+(active.completedRequests??active.results.length)+'/'+active.requests:'测试本组',()=>run(task,()=>setGroupSvg(prev=>({...prev,[key]:false}))),'cp-primary',sending||!!loading||!!task.reason||!!active);
+          const test=h(GroupRun,{task,active,say,disabled:sending||!!loading||!!task.reason||!!active,
+            launch:mode=>submit([mode==='cache'?task:plan(c,{...g,svgOnly:mode==='bird',svgTest:true})])});
           return h('div',{key:g.id,className:'cp-pack','data-open':open,style:{'--route':accent,'--tint':bg}},
             h('div',{className:'cp-row cp-pack-top'},h('button',{type:'button',className:'cp-pack-toggle','aria-expanded':open,onClick:()=>setOpened({...opened,[key]:!open})},
               h('strong',null,open?'▾ ':'▸ ',g.name||'未命名分组'),
-              h('span',null,'×'+(g.rate||'—'),' · ',effortName(task.effort),' · ',g.models.length?task.jobs.length+'/'+g.models.length+(en?' models':' 模型'):(en?'No models':'未配置模型'),task.svgTest&&task.jobs.length?' · SVG':'',selected?(en?' · Selected':' · 已选'):'',!open&&task.jobs.length?' · '+task.requests+(en?' requests':' 次请求'):'')),
-              !open&&h('span',{title:task.reason||undefined},test)),
+              h('span',null,'×'+(g.rate||'—'),' · ',protocolName(active||task),' · ',effortName(task.effort),' · ',g.models.length?task.jobs.length+'/'+g.models.length+(en?' models':' 模型'):(en?'No models':'未配置模型'),selected?(en?' · Selected':' · 已选'):'',!active&&!open&&task.jobs.length?' · '+task.requests+(en?' requests':' 次请求'):'')),
+              !open&&test),
             h('div',{className:'cp-row cp-between'},h('div',{className:'cp-group-heading'},
               h('label',{className:'cp-select cp-batch-inline'},h('input',{type:'checkbox',checked:selected,onChange:e=>{
 
                 setBatchSelection(s=>({...s,[key]:e.target.checked?g.models.filter(m=>m.enabled).map(m=>m.id):[]}));
               }}),selected?'加入批量测试':'加入批量测试'),
-              task.jobs.length>0&&h('small',null,task.jobs.length+say(' 个模型 · ',' models · ')+task.requests+say(' 次请求',' calls')),usageHint([task])),
+              !active&&task.jobs.length>0&&h('small',null,task.jobs.length+say(' 个模型 · ',' models · ')+task.requests+say(' 次请求',' calls')),!active&&usageHint([task])),
 
               h('div',{className:'cp-row cp-controls'},h('div',{className:'cp-effort',role:'group',title:en?'None leaves reasoning to the provider. Higher levels can take longer and cost more.':'不指定时由服务商决定。推理强度越高，耗时与费用可能越高。','aria-label':g.name+' 推理强度'},h('small',null,'推理强度'),['none','low','medium','high'].map(e=>h('button',{type:'button',key:e,'aria-pressed':task.effort===e,onClick:()=>change(x=>x.effort=e)},effortName(e)))),
-              h('label',{className:'cp-svg-toggle'},h('input',{type:'checkbox',checked:groupSvg[key]===true,disabled:sending,onChange:e=>{const v=e.target.checked;setGroupSvg(prev=>({...prev,[key]:v}))}}),en?'Pelican · this run only':'鹈鹕测试 · 仅本次'),
+              h('div',{className:'cp-effort cp-protocol',role:'group','aria-label':say('接口协议','API protocol')},h('small',null,say('接口协议','API protocol')),
+                ['chat','responses'].map(protocol=>h('button',{type:'button',key:protocol,'aria-pressed':task.protocol===protocol,disabled:sending||!!active,onClick:()=>{
+                  if(task.protocol===protocol)return;
+                  change(x=>{x.protocol=protocol;delete x.zeroMode;delete x.zeroDismiss;
+                    for(const m of x.models){m.omitsZero=false;delete m.audit;}});
+                }},protocol==='chat'?'Chat Completions':'Responses'))),
               open&&test)),
+            h('div',{className:'cp-deduct'},
+              h('label',null,h('input',{type:'checkbox',checked:g.deductInjection!==false,onChange:e=>{const checked=e.target.checked;change(x=>x.deductInjection=checked)}}),say('去注入估算','Adjust for extra input')),
+              h('small',null,say('会显示上游中转给你注入了多少token，并且去掉注入后计算命中率。','Estimates how many input tokens the relay may have added and recalculates the hit rate without them.'))),
             h('div',{className:'cp-row',style:{marginTop:12}},
               h('label',{title:en?'Estimated cost = provider price × multiplier.':'预估费用 = 官方价格 × 分组倍率。'},'倍率 × ',h('input',{type:'number',min:0,step:'any',placeholder:'如 0.07',style:{width:100},value:g.rate??'',onChange:e=>change(x=>x.rate=e.target.value)})),
               h('label',{htmlFor:'key-'+key},'本组 API Key'),
@@ -1360,7 +1516,7 @@ window.__ModuleLoader__.load({
           const title=`${owner.name} · ${model}`;
           const proof=owner.zero.models.get(r.id);
           const shared=b.standard===standard&&current===owner&&proof?.enabled&&proof.eligible.has(b.id||b.at);
-          const use=b.pace!=='pair'&&match?.owner===owner&&match.model===model&&(shared||(match.item.omitsZero&&!proof?.blocked))&&(r.revision||0)===(match.item.revision||0);
+          const use=protocolOf(b)===protocolOf(owner.group)&&b.pace!=='pair'&&match?.owner===owner&&match.model===model&&(shared||(match.item.omitsZero&&!proof?.blocked))&&(r.revision||0)===(match.item.revision||0);
           const projected=infer(r,use);
           return {...projected,...(projected.inferred&&shared?{groupInferred:true}:{}),title,caseName:`${title} / ${names(b)[r.round-1]||'第 '+r.round+' 轮'}`};
         })};
@@ -1384,15 +1540,15 @@ window.__ModuleLoader__.load({
         for(const r of b.results){if(!sets.has(r.model))sets.set(r.model,[]);sets.get(r.model).push(r);}
         for(const [model,rows] of sets){
           const current=byModel.get(rows[0].id);
-          if(!current||current.owner.key!==b.groupKey||current.model!==model||b.effort!==effortOf(current.owner.group)||b.pace!==pace||rows.some(r=>r.id!==current.item.id||(r.revision||0)!==(current.item.revision||0)))continue;
-          const id=JSON.stringify([b.groupKey,model,current.item.id,current.item.revision||0,b.effort,b.pace,b.standard]);
-          const run={at:b.at,dev:rows.filter(r=>r.round>=2&&r.round<=4),v:rows.length===5?summary(rows).chat.value:null,ok:rows.length===5&&[1,2,3,4,5].every(n=>rows.some(r=>r.round===n))&&!b.stops?.some(t=>t.id===rows[0].id)&&rows.every(r=>r.hasResponse&&!r.error)};
+          if(!current||protocolOf(b)!==protocolOf(current.owner.group)||current.owner.key!==b.groupKey||current.model!==model||b.effort!==effortOf(current.owner.group)||b.pace!==pace||rows.some(r=>r.id!==current.item.id||(r.revision||0)!==(current.item.revision||0)))continue;
+          const id=JSON.stringify([b.groupKey,model,current.item.id,current.item.revision||0,b.effort,b.pace,b.standard,protocolOf(b)]);
+          const run={at:b.at,rows,dev:rows.filter(r=>r.round>=2&&r.round<=4),v:rows.length===5?summary(rows).chat.value:null,ok:rows.length===5&&[1,2,3,4,5].every(n=>rows.some(r=>r.round===n))&&!b.stops?.some(t=>t.id===rows[0].id)&&rows.every(r=>r.hasResponse&&!r.error)};
           if(!latest.has(id)&&Date.parse(b.at)<=now)latest.set(id,run);
           if(!dayRuns.has(id))dayRuns.set(id,[]);
           const day=dayRuns.get(id);
           if(lastDay(b)&&day.length<5)day.push(run);
           if(!inPeriod(b))continue;
-          if(!unique.has(id))unique.set(id,{id,b:{...b,results:rows},model,day,trend:[],...summary(rows)});
+          if(!unique.has(id))unique.set(id,{id,b:{...b,results:rows},model,day,trend:[],rankScore:ordinaryScore(run.dev),...summary(rows)});
           const x=unique.get(id);
           if(x.trend.length<5)x.trend.push(run);
         }
@@ -1401,7 +1557,7 @@ window.__ModuleLoader__.load({
       const routeStyle=x=>{const [accent,tint]=routePalette(x.b.groupKey);return {'--route':accent,'--tint':tint};};
       const timeValue=value=>typeof value==='number'?value:Date.parse(value);
       const age=x=>{const stamp=timeValue(x.b.at);return Number.isFinite(stamp)?Math.max(0,Math.floor((now-stamp)/60000)):Infinity;};
-      const rankValue=x=>sort==='time'?-timeValue(x.b.at):sort==='ms'?x.ms??Infinity:x.chat.value==null?Infinity:sort==='low'?x.chat.value:-x.chat.value;
+      const rankValue=x=>sort==='time'?-timeValue(x.b.at):sort==='ms'?x.ms??Infinity:x.rankScore==null?Infinity:sort==='low'?x.rankScore:-x.rankScore;
       const ranked=[...unique.values()].sort((a,b)=>rankValue(a)-rankValue(b)||timeValue(b.b.at)-timeValue(a.b.at)||a.id.localeCompare(b.id));
       React.useEffect(()=>{
         if(!completedIds.length)return;
@@ -1419,7 +1575,8 @@ window.__ModuleLoader__.load({
         const cost=p&&rate!=null&&rate!==''&&Number.isFinite(+rate)&&+rate>=0?p.currency+Number((tokens*(p.peak??p.a)*rate/1e6).toPrecision(5)):'待定价';
         targets.push({task,cost,id:m.id,selected:m.enabled&&(!linkId||o.link.id===linkId)&&(!groupId||groupId===o.key)});
       }
-      const chosen=targets.filter(t=>preview?.includes(t.id));
+      const comparison=readyBatch(targets.filter(t=>preview?.includes(t.id)).map(t=>t.task));
+      const chosen=targets.filter(t=>comparison.plans.includes(t.task));
       const batchPlans=()=>{
         const plans=[];
         for(const link of data.links) for(const group of link.groups){
@@ -1429,31 +1586,38 @@ window.__ModuleLoader__.load({
         }
         return plans;
       };
-      const treePlans=batchPlans(),treeCount=treePlans.reduce((n,t)=>n+t.jobs.length,0),treeRequests=treePlans.reduce((n,t)=>n+t.requests,0);
+      const {plans:treePlans,count:treeCount,requests:treeRequests,note:treeSkip}=readyBatch(batchPlans());
       const block=planError(chosen.map(t=>t.task));
       async function compareAll(){
         if(block||sending||running.current||loading||!chosen.length)return;
-        if(!uiConfirm(modelId+' · 确认发送 '+chosen.reduce((sum,item)=>sum+item.task.requests,0)+' 次付费请求？\n'+chosen.map(t=>t.task.name+' · '+effortName(t.task.effort)+' · '+t.cost).join('\n')))return;
+        if(!uiConfirm([modelId+' · '+say(`确认发送 ${comparison.requests} 次付费请求？`,`Send ${comparison.requests} paid requests?`),comparison.note,...chosen.map(t=>t.task.name+' · '+effortName(t.task.effort)+' · '+t.cost)].filter(Boolean).join('\n')))return;
         if(await submit(chosen.map(t=>t.task)))setPreview(null);
       }
       const current=x=>x.day[0]===x.trend[0]&&age(x)<expiry*60;
+      for(const x of ranked){
+        const enabled=byGroup.get(x.b.groupKey).group.deductInjection!==false;
+        x.pickRuns=x.day.map(t=>displayRun(t,enabled));
+      }
       const qualifies=t=>t.ok&&t.dev.length===3&&t.dev.every(r=>valid(r)&&r.cachedTokens/input(r)>=.9);
       function insights(x){
         const ok=x.b.results.filter(r=>!r.error&&r.hasResponse).length;
-        const recent=x.day,excellent=current(x)&&qualifies(x.trend[0]);
+        const recent=x.pickRuns,first=recent[0],excellent=current(x)&&qualifies(first);
         const stable=excellent&&recent.length>=3&&recent.every(qualifies);
         const values=x.trend.flatMap(t=>t.dev).filter(valid).map(r=>r.cachedTokens/input(r));
         const wave=values.length>=2&&Math.max(...values)-Math.min(...values)>=.3;
         const note=ok<5?'请求未全部成功':x.chat.value==null?x.note:stable?'适合连续开发':wave?'缓存波动明显':x.note+(x.trend.length<3?' · 样本不足':'');
-        const low=excellent?Math.min(...(stable?recent:[x.trend[0]]).flatMap(t=>t.dev.map(r=>r.cachedTokens/input(r)))):null;
-        return {ok,note,stable,excellent,low};
+        const basis=excellent?(stable?recent:[first]):[];
+        const low=excellent?Math.min(...basis.flatMap(t=>t.dev.map(r=>r.cachedTokens/input(r)))):null;
+        const pickRate=first?.adjusted?.chat.value??x.chat.value;
+        const extra=basis.find(t=>t.adjusted)?.check.delta;
+        return {ok,note,stable,excellent,low,pickRate,extra};
       }
-      const picks=ranked.map(x=>({...x,...insights(x)})).filter(x=>x.excellent).sort((a,b)=>b.low-a.low||b.chat.value-a.chat.value||(a.ms??Infinity)-(b.ms??Infinity));
+      const picks=ranked.map(x=>({...x,...insights(x)})).filter(x=>x.excellent).sort((a,b)=>b.low-a.low||b.pickRate-a.pickRate||(a.ms??Infinity)-(b.ms??Infinity));
       const winners=new Map(),promising=new Map();
       for(const x of picks){const list=x.stable?winners:promising;if(byModel.get(x.b.results[0].id)?.item.enabled&&!list.has(x.model))list.set(x.model,x);}
       function notRecommended(x){
         if(!byModel.get(x.b.results[0].id)?.item.enabled)return say('模型已停用','Model disabled');
-        const recent=x.day;
+        const recent=x.pickRuns;
         if(age(x)>=expiry*60)return say('已超出有效期','Outside validity window');
         if(!current(x))return say('不是最新成绩','Not the latest result');
         if(recent.some(t=>!t.ok))return say('近 24 小时有请求失败或未完成','Failed or incomplete run in the last 24 hours');
@@ -1468,27 +1632,29 @@ window.__ModuleLoader__.load({
           h('article',{className:'cp-route-pick',key:x.id,'data-stable':x.stable},
             h('div',{className:'cp-row cp-between'},h('span',{className:'cp-pick-tier'},x.stable?say('稳定推荐','Stable pick'):say('本次优秀','Excellent now')),h('small',null,relativeTime(x.b.at))),
             h('div',{className:'cp-pick-id'},h('strong',{title:x.model},x.model),h('span',{title:x.b.name},x.b.name)),
-            h('div',{className:'cp-pick-score'},h('b',null,pct(x.chat.value)),h('small',null,say('命中率','Hit rate'))),
+            h('div',{className:'cp-pick-score'},h('b',null,pct(x.pickRate)),h('small',null,x.pickRuns[0].adjusted?say('去注入估算','Adjusted'):say('命中率','Hit rate'))),
+            x.extra!=null&&h('small',{className:'cp-pick-extra',title:say('最近一次去注入估算中，每轮额外输入的中位数。','Median extra input per round in the most recent adjusted run.')},
+              x.pickRuns[0].adjusted?say(`上游额外输入约 ${signed(x.extra)} Token`,`Upstream ≈ ${signed(x.extra)} tokens`):say(`此前上游约 ${signed(x.extra)} Token`,`Earlier: ≈ ${signed(x.extra)} tokens`)),
             h('div',{className:'cp-pick-stats'},h('small',null,say('最低 ','Min '),pct(x.low),x.ms==null?'':' · '+(x.ms/1000).toFixed(1)+'s'),
-              h('small',null,say(`近 24 小时取 ${x.day.length} 次`,`24h: ${x.day.length} run(s)`),x.stable?'':x.day.every(qualifies)?say(' · 样本不足',' · Few samples'):say(' · 近期有波动',' · Inconsistent results')))))),
+              h('small',null,say(`近 24 小时取 ${x.day.length} 次`,`24h: ${x.day.length} ${x.day.length===1?'run':'runs'}`),x.stable?'':x.pickRuns.every(qualifies)?say(' · 样本不足',' · Few samples'):say(' · 近期有波动',' · Inconsistent results')))))),
         [...new Set(ranked.map(x=>x.model))].filter(model=>!winners.has(model)&&!promising.has(model)).map(model=>
           h('details',{key:model,className:'cp-pick-reason'},h('summary',null,model,' · ',say('未推荐原因','Why not selected')),ranked.filter(r=>r.model===model).map(r=>h('div',{key:r.id},r.b.name,' · ',notRecommended(r))))),
-        h('details',{className:'cp-pick-reason'},h('summary',null,say('推荐标准','Selection criteria')),h('small',null,say(`最新成绩须在 ${expiry} 小时内，五轮成功且每轮追加均 ≥90%。稳定推荐要求近 24 小时最近 5 次中至少有 3 次且全部达标，不受时间筛选截断。每个模型每档优选一条。`,`Latest run within ${expiry}h, five successful calls and every follow-up ≥90%. Stable: last 5 runs in 24h, at least 3, all qualifying regardless of time filter. One pick per tier per model.`))));
+        h('details',{className:'cp-pick-reason'},h('summary',null,say('推荐标准','Selection criteria')),h('small',null,say(`最新成绩须在 ${expiry} 小时内，五轮成功且每轮追加均 ≥90%。开启去注入估算后，每次推荐优先使用可用的估算值。稳定推荐要求近 24 小时最近 5 次中至少有 3 次且全部达标，不受时间筛选截断。每个模型每档优选一条。`,`The latest run must be less than ${expiry}h old, with five successful calls and at least 90% on each follow-up. When enabled, adjusted rates are used where available. Stable picks need at least three runs in 24h. The last five in that window must all qualify, regardless of time filters. One pick per tier per model.`))));
       const pictures=pictureIndex(allRuns(data));
       const routes=[...byModel].map(([id,{owner,model,item}])=>{
-        const key=JSON.stringify([owner.key,id,model,item.revision||0,effortOf(owner.group)]);
+        const key=JSON.stringify([owner.key,id,model,item.revision||0,effortOf(owner.group),protocolOf(owner.group)]);
         return {id,name:owner.name,model,enabled:item.enabled,attempt:null,success:null,...pictures.get(key)};
 
       });
-      async function launch(plans){
+      async function launch(plans,skipNote=''){
         if(!plans.length||sending||loading||plans.some(p=>tasks.some(t=>t.groupKey===p.key)))return;
         const problem=planError(plans);if(problem)return setNotice(problem);
         const count=plans.reduce((n,p)=>n+p.requests,0),only=plans[0].svgOnly;
         const label=only?say('鹈鹕单测','Pelican only'):plans[0].svgTest?say('联合测试','Cache + pelican'):say('缓存复测','Cache only');
-        const details=plans.map(p=>p.name+' · '+uiText(effortName(p.effort))+' · '+p.jobs.map(j=>j.c.model).join(', '));
+        const details=plans.map(p=>p.name+' · '+protocolName(p)+' · '+uiText(effortName(p.effort))+' · '+p.jobs.map(j=>j.c.model).join(', '));
         const svg=plans.reduce((n,p)=>n+(p.svgTest?p.jobs.length:0),0);
         const totals=say('缓存 ','Cache ')+(count-svg)+say(' · 鹈鹕 ',' · Pelican ')+svg;
-        if(!window.confirm([label,...details,totals,say('确认发送 '+count+' 次付费请求？','Send '+count+' paid requests?')].join('\n')))return;
+        if(!window.confirm([label,skipNote,...details,totals,say('确认发送 '+count+' 次付费请求？','Send '+count+' paid requests?')].filter(Boolean).join('\n')))return;
         if(await submit(plans))switchPage(only?'gallery':'');
       }
       function single(id,mode){
@@ -1521,13 +1687,12 @@ window.__ModuleLoader__.load({
         const svgTest=tool==='stale'&&staleSvg;
         const selected=list.filter(x=>available(x)&&retryIds.includes(x.id));
         const ids=new Set(selected.map(x=>x.b.results[0].id));
-        const plans=[...new Set(selected.map(x=>x.b.groupKey))].map(key=>{
+        const {plans,requests,count,note:skipNote}=readyBatch([...new Set(selected.map(x=>x.b.groupKey))].map(key=>{
           const {link,group}=byGroup.get(key);
           return plan(link,{...group,svgTest,models:group.models.filter(m=>ids.has(m.id))});
-        });
-        const requests=plans.reduce((sum,t)=>sum+t.requests,0);
+        }));
         const reason=planError(plans);
-        const info=`${plans.length}${say(' 组',' groups')} · ${selected.length}${say(' 条线路',' routes')} · ${requests}${svgTest?say(' 次付费请求，含鹈鹕',' paid calls incl. pelicans'):say(' 次付费请求，不生成鹈鹕',' paid calls, no pelican')}`;
+        const info=`${plans.length}${say(' 组',' groups')} · ${count}${say(' 条线路',' routes')} · ${requests}${svgTest?say(' 次付费请求，含鹈鹕',' paid calls incl. pelicans'):say(' 次付费请求，不生成鹈鹕',' paid calls, no pelican')}`+(skipNote?'\n'+skipNote:'');
         return h('section',{className:'cp-retry'},h('strong',null,tool==='issues'?say('异常复测','Retry issues'):say('过期复测','Retry stale')),
           !list.length&&h('p',null,say('当前筛选内没有符合条件的线路。','No matching routes in this filter.')),
           list.map(x=>h('label',{key:x.id,className:'cp-row'},h('input',{type:'checkbox',checked:available(x)&&retryIds.includes(x.id),disabled:!available(x),onChange:e=>setRetryIds(e.target.checked?[...retryIds,x.id]:retryIds.filter(id=>id!==x.id))}),x.b.name,' · ',x.model,h('small',null,tool==='issues'?issue(x):relativeTime(x.b.at),!available(x)?say(' · 未启用或运行中',' · Disabled or busy'):''))),
@@ -1546,7 +1711,7 @@ window.__ModuleLoader__.load({
       function expireWork(){
         if(freshWork(workRef.current.at,Date.now()))return;
         saveWork(workDefaults());setPreview(null);setTool('');setRetryIds([]);setStaleSvg(false);
-        setBatchOpen(false);setBatchSelection({});setTestMode('cache');setGroupSvg({});setBirdPanel('');scrollMemory.current={};
+        setBatchOpen(false);setBatchSelection({});setTestMode('cache');setBirdPanel('');scrollMemory.current={};
         setConfig(!load().links.some(l=>l.groups.some(g=>g.models.length)));
       }
       function touchWork(e){
@@ -1571,29 +1736,46 @@ window.__ModuleLoader__.load({
         })));
       const rowName=x=>view==='model'?x.b.name:view==='flat'?x.b.name+' · '+x.model:x.model;
       const hitInk=v=>v==null?'#a6b4c8':v>=.9?'#60e6ac':v>=.8?'#82bbff':v>=.6?'#ffbd70':'#ff858e';
-      function hitBar(x){
-        const v=x.chat.value;
-        return h('span',{className:'cp-hitbar','aria-hidden':true,'data-missing':v==null},h('span',{style:{width:v==null?'0%':pct(v),background:hitInk(v)}}));
+      function hitBar(point){
+        const v=point.value;
+        return h('span',{className:'cp-hitbar','aria-hidden':true,'data-missing':v==null,'data-partial':v!=null&&point.n<3},h('span',{style:{width:v==null?'0%':pct(v),backgroundColor:hitInk(v)}}));
       }
-      function peek(x){
-        const en=language==='en',point=trendPoint(x.trend[0]),{ok,stable}=insights(x);
+      function modelReason(b){
+        // A completed group's summary may describe a different model.
+        return b.stops?.find(s=>s.id===b.results[0]?.id)?.detail||b.results.find(r=>r.error)?.error||
+          (b.state==='stopped'&&b.results.length<5?b.reason:'')||'';
+      }
+      function failureLabel(b){
+        const reason=modelReason(b);
+        if(/不存在或不支持/.test(reason))return say('模型不支持','Unsupported model');
+        if(/参数不兼容/.test(reason))return say('参数不兼容','Invalid parameter');
+        if(/认证失败/.test(reason))return say('认证失败','Auth failed');
+        if(/余额或额度不足/.test(reason))return say('额度不足','No quota');
+        if(/限流/.test(reason))return say('请求限流','Rate limited');
+        if(/超时/.test(reason))return say('请求超时','Timeout');
+        if(b.results.some(usageIssue))return say('用量异常','Invalid usage');
+        return reason.match(/HTTP \d{3}/)?.[0]||(reason?say('测试已停止','Stopped'):'');
+      }
+      function peek(x,check=tokenCheck(x.b.results),shown=displayRun(x.trend[0],byGroup.get(x.b.groupKey).group.deductInjection!==false)){
+        const en=language==='en',point=trendPoint(shown),{ok,stable}=insights(x);
+        if(shown.adjusted)point.detail=say('去注入估算 · 原始 ','Adjusted estimate · Raw ')+trendPoint(x.trend[0]).score+'\n'+point.detail;
         const running=tasks.some(t=>t.id===x.b.id)&&x.b.results.length<5;
-        const status=running?(en?'Testing':'测试中'):ok<5?`${ok}/5`+(en?' OK':' 成功'):point.n<3?`${point.n}/3`+(en?' usable':' 有效'):stable?(en?'Stable':'稳定'):freshness(x);
+        const status=running?(en?'Testing':'测试中'):point.n>0&&point.n<3?`${point.n}/3`+(en?' usable':' 有效'):ok<5?`${ok}/5`+(en?' OK':' 成功'):point.n===0?say('无有效数据','No data'):stable?(en?'Stable':'稳定'):freshness(x);
         return h('span',{key:x.id,className:'cp-peek',title:point.detail},
-          h('span',{className:'cp-peek-name',title:rowName(x)},rowName(x)),hitBar(x),
-          h('b',{style:{color:hitInk(x.chat.value)}},point.score,point.n>0&&point.n<3?'†':''),
+          h('span',{className:'cp-peek-name',title:rowName(x)},rowName(x),['notice','high','severe'].includes(check.level)&&h('span',{className:'cp-token-flag'},' ⚠ Token ',signed(check.delta))),hitBar(point),
+          h('b',{style:{color:hitInk(point.value)}},!point.n&&!running?failureLabel(x.b)||point.score:point.score,shown.adjusted&&!point.score.endsWith('*')?'*':''),
           h('span',null,x.ms==null?'—':(x.ms/1000).toFixed(1)+'s'),
           h('span',{style:{color:ok<5||point.n<3?'#ffcf7a':stable?'#55e5b8':'#a9bdd6'}},status));
       }
       function line(x,index){
         const owner=byGroup.get(x.b.groupKey), group=owner?.group, item=group?.models.find(m=>m.model===x.model);
 
-        const {ok,note,stable,excellent}=insights(x),v=x.chat.value,p=catalog(x.model),rate=group?.rate;
+        const {ok,note,stable,excellent}=insights(x),v=x.rankScore,p=catalog(x.model),rate=group?.rate;
         const when=[uiText(relativeTime(x.b.at)),' · ',freshness(x)];
 
         const en=language==='en',proof=owner.zero.models.get(item.id);
         const progress=proof.explicit?(en?'Paused: API reported zero':'暂停：接口明确报零'):proof.silent?(en?'Paused: two runs without cache counts':'暂停：连续两次完全未报告'):item.omitsZero?(en?'Billing inference':'账单推定'):proof.enabled?(en?'Group inference':'分组推定'):owner.zero.n<3?(en?'Observing · group ':'观察中 · 近 7 天本组 ')+owner.zero.n+'/3':(en?'Observing: need hits and missing counts in the same run':'观察中：需同次有正命中和符合条件的缺失值');
-        const hints={'最新开发':language==='en'?'Weighted by valid input in rounds 2–4. Partial scores are for reference only. * includes inferred zeros.':'按第 2–4 轮有效输入量加权，不满三轮仅供参考。星号表示含零值推定。',
+        const hints={'最新开发':language==='en'?'Weighted by input in rounds 2–4. Two usable rounds qualify for ranking, not recommendations.':'按第 2–4 轮有效输入量加权。两轮有效可排名，不参与推荐。',
           '近期加权命中率':'当前筛选内最近最多 5 次测试，每次取 3 轮追加。只用可判断的请求计算，输入越多权重越大。分数旁是可判断数 / 应测数。',
           '追加零命中次数':'最近最多 5 次测试里，完全没命中的追加请求数 / 可判断的追加请求数。越少越好。未知和未执行不当作零。',
           '平均耗时':'本次成功请求的平均用时，包含网络和生成，不含轮间等待。圆点按中位数分档：≤5 秒绿，≤10 秒黄，≤20 秒橙，更慢为红。',
@@ -1605,7 +1787,13 @@ window.__ModuleLoader__.load({
           if(key==='最新开发')label=label.replace(key,en?'Latest hit rate':'本次命中率');
           return h('span',explain(uiText(label)+' '+text,help+(key==='最新开发'?' '+tip:!en&&(key==='部分缺失'||key==='仅参考')?' 缺失可能让平均值偏高，请同时看覆盖率。':'')),h('i',{'aria-hidden':true,style:{background:color(val)}}),text,h('small',null,label));
         };
-        const latest=trendPoint(x.trend[0]),desc=latest.detail;
+        const latest=trendPoint(x.trend[0]);
+        const trend=x.trend.map(t=>displayRun(t,group.deductInjection!==false)),shown=trend[0];
+        const adjusted=shown.adjusted,point=adjusted?trendPoint(shown):latest;
+        const desc=adjusted?[say('去注入估算 ','Adjusted ')+point.score+say(' · 原始 ',' · Raw ')+latest.score,
+          say('估算 / 原始输入（有效追加轮）','Estimated / raw input (usable follow-ups) ')+fmt(shown.dev.filter(valid).reduce((n,r)=>n+input(r),0))+' / '+fmt(x.trend[0].dev.filter(valid).reduce((n,r)=>n+input(r),0)),
+          say('额外输入中位数 ','Median excess ')+signed(shown.check.delta)+' Token',
+          say('按额外输入全部未命中估算。推荐采用估算值，普通排名和费用仍按原始命中率计算。','Assumes all extra input is uncached. Recommendations use adjusted rates. Rankings and costs use raw rates.')].join('\n'):hints['最新开发']+' '+latest.detail;
         const status=(p?.manual?say('本机录入','Manual'):p?.at&&x.b.verified?.includes(x.model)?say('官网核对','Verified'):say('本地参考','Reference'))+' '+(p?.at?new Date(p.at).toLocaleString(language==='en'?'en-US':'zh-CN'):p?.manual?'':'2026-12-20');
         const source=p?`${status} · ${say('每百万输入','Input per million')} ${p.currency}${p.a} / ${say('缓存','cached')} ${p.currency}${p.b}${p.peak?say(' · 高峰 ',' · Peak ')+p.peak+' / '+p.hit:''} · ${say('倍率','Multiplier')} ${rate??uiText('待填')}`:'未找到可核对的单价';
         const tariff=priceFor(x.model,p);
@@ -1615,7 +1803,7 @@ window.__ModuleLoader__.load({
         const raw=x.b.results.filter(r=>valid(r)&&!r.inferred),completeness=raw.length;
         const avg=known.length?known.reduce((a,r)=>a+r.cachedTokens,0)/known.reduce((a,r)=>a+input(r),0):null;
         const coverage=known.length/expected;
-        const ratios=known.map(r=>r.cachedTokens/input(r)),pass=ratios.filter(v=>v>=.9).length;
+        const ratios=trend.flatMap(t=>t.dev).filter(valid).map(r=>r.cachedTokens/input(r)),pass=known.filter(r=>r.cachedTokens/input(r)>=.9).length;
         const enough=x.trend.length>=3&&coverage===1&&x.trend.every(t=>t.ok);
         const stability=enough?pass/expected:null;
         const low=ratios.length?Math.min(...ratios):null;
@@ -1629,43 +1817,49 @@ window.__ModuleLoader__.load({
 
         const inferred=x.b.results.filter(r=>r.inferred).length;
         const judged=x.b.results.filter(valid).length;
-        const statusText=item.omitsZero||owner.zero.on?progress:raw.some(r=>r.cachedTokens===0)?'接口明确报零':raw.length&&raw.length<ok?'待核对零值':raw.length?'已报告缓存':'统计未知';
+        const abnormal=x.b.results.filter(usageIssue);
+        const statusText=abnormal.length?usageIssue(abnormal[0]):item.omitsZero||owner.zero.on?progress:raw.some(r=>r.cachedTokens===0)?'接口明确报零':raw.length&&raw.length<ok?'待核对零值':raw.length?'已报告缓存':'统计未知';
         const priceLabel=!p?'待定价':p.manual?'本机录入':p.at&&x.b.verified?.includes(x.model)?'官网核对':say('本地参考价','Local reference price');
         const progressing=tasks.some(t=>t.id===x.b.id);
         const stop=x.b.stops?.find(t=>t.id===x.b.results[0].id);
-        const missing=x.b.results.length<5,reason=diagnostic(stop?.detail||x.b.reason);
+        const missing=x.b.results.length<5,reason=diagnostic(modelReason(x.b));
         const message=missing?(reason||(progressing?say('后台测试中','Running'):say('最终成绩未确认','Final result not confirmed')))+say(' · 已记录 ',' · Recorded ')+x.b.results.length+'/5':reason||(progressing?'后台测试中':advice===note&&raw.length<5&&x.b.results.some(r=>r.round>1&&!valid(r))?'部分缓存统计未报告，建议核对账单':advice);
 
-        const id=x.id,expanded=folded[id]===false;
+        const id=x.id,expanded=folded[id]===false,check=shown.check||tokenCheck(x.b.results);
         const toggle=language==='en'?(expanded?'Collapse':'Expand'):(expanded?'收起':'展开');
         return h('article',{key:id,className:'cp-result cp-model-card','data-model-key':id,'data-folded':!expanded,'data-top':view==='flat'&&sort==='chat'&&v!=null&&index<3,style:routeStyle(x)},
-          h('div',{className:'cp-row cp-titleline'},h('button',{type:'button',className:'cp-fold',title:toggle,'aria-expanded':expanded,onClick:()=>setFolded(prev=>({...prev,[id]:expanded}))},h('span',{'aria-hidden':true},expanded?'▾ ':'▸ '),view==='flat'&&h('span',{className:'cp-rank'},v==null?'—':index+1),expanded?rowName(x):peek(x)),h('span',{className:'cp-tag'},effortName(x.b.effort)+' · '+pace+'s'),h('small',{title:new Date(x.b.at).toLocaleString(language==='en'?'en-US':'zh-CN')},when)),
+          h('div',{className:'cp-row cp-titleline'},h('button',{type:'button',className:'cp-fold',title:toggle,'aria-expanded':expanded,onClick:()=>setFolded(prev=>({...prev,[id]:expanded}))},h('span',{'aria-hidden':true},expanded?'▾ ':'▸ '),view==='flat'&&h('span',{className:'cp-rank'},v==null?'—':index+1),expanded?rowName(x):peek(x,check,shown)),h('span',{className:'cp-tag'},effortName(x.b.effort)+' · '+pace+'s'),h('small',{title:new Date(x.b.at).toLocaleString(language==='en'?'en-US':'zh-CN')},when)),
           h('div',{className:'cp-performance'},
-            h('small',null,x.b.name,' · ',x.model),
-            h('div',{className:'cp-row cp-between'},h('div',{className:'cp-primary-hit',...explain(latest.score,hints['最新开发']+' '+desc)},
-              h('strong',{style:{color:hitInk(v)}},latest.score,v==null&&latest.n?'†':''),h('small',null,say('对话命中率','Chat hit rate'),' · ',latest.n,'/3')),
-              h('span',{className:'cp-grade',style:{color:hitInk(v)}},stable?say('稳定推荐','Stable pick'):excellent?say('本次优秀','Excellent now'):v==null?say('数据不足','Insufficient data'):freshness(x))),
-            hitBar(x),
-            h('div',{className:'cp-kpis'},[[say('综合命中率','Overall'),metric(x.overall)],[say('重复命中率','Exact repeat'),metric(x.repeat)],[say('平均耗时','Avg. response'),x.ms==null?'—':(x.ms/1000).toFixed(2)+'s']].map(([title,value])=>h('div',{key:title},h('small',null,title),h('strong',null,value))))),
+            h('small',null,x.b.name,' · ',x.model,' · ',protocolName(x.b)),
+            h('div',{className:'cp-row cp-between'},h('div',{className:'cp-primary-hit',...explain(point.score,desc)},
+              h('div',{className:'cp-hit-pair'},h('strong',{style:{color:hitInk(point.value)}},!point.n&&!progressing?failureLabel(x.b)||point.score:point.score),adjusted&&h('small',null,say('原始 ','Raw '),latest.score)),
+              h('small',null,adjusted?say('去注入估算 ⓘ','Adjusted estimate ⓘ'):say('对话命中率','Chat hit rate'),' · ',latest.n,'/3')),
+              h('span',{className:'cp-grade',style:{color:point.n<3?'#ffcf7a':hitInk(v)}},point.n===2?say('缺一轮','One missing'):point.n===1?say('仅参考','Reference'):stable?say('稳定推荐','Stable pick'):excellent?say('本次优秀','Excellent now'):v==null?say('数据不足','Insufficient data'):freshness(x))),
+            hitBar(point),
+            h('div',{className:'cp-kpis'},[[say('综合命中率','Overall'),metric(shown.overall||x.overall)+(shown.overallAdjusted?'*':'')],[say('重复命中率','Exact repeat'),metric(shown.repeat||x.repeat)+(shown.repeatAdjusted?'*':'')],[say('平均耗时','Avg. response'),x.ms==null?'—':(x.ms/1000).toFixed(2)+'s']].map(([title,value])=>h('div',{key:title},h('small',null,title),h('strong',null,value))))),
+          shown.conflict&&h('small',{style:{color:'#ffcf7a'}},say(`第 ${shown.conflicts.join('、')} 轮本地估算缺失或偏差过大，涉及该轮的指标保留原始值。`,`Missing or inconsistent estimate in round(s) ${shown.conflicts.join(', ')}. Affected metrics use raw values.`)),
+          shown.approx&&(adjusted||shown.repeatAdjusted||shown.overallAdjusted)&&h('small',null,say(`第 ${shown.approxRounds.join('、')} 轮命中量略高于本地估算，按命中量作输入下限，接近满命中仅供参考。`,`Round(s) ${shown.approxRounds.join(', ')}: hits slightly exceed the estimate. Hits set an input floor; near-full reuse is approximate.`)),
+          tokenPanel(x.b.results,check),
           (owner.zero.on||item.omitsZero)&&h('small',{style:{display:'block',color:proof.blocked?'#ffac8b':'#a9c9ec'}},(en?'Zero check · ':'零值验证 · ')+progress),
-          latest.n>0&&latest.n<3&&h('small',{style:{color:'#ffd665'}},en?'Only reported rounds inform estimates. Not ranked.':'费用按有效轮次估算，不参与排名和推荐。'),
+          latest.n>0&&latest.n<3&&h('small',{style:{color:'#ffd665'}},latest.n===2?say('缺一轮 · 参与普通排名，不参与推荐。','One missing · ranked, not recommended.'):say('仅一轮有效 · 仅供参考，不参与排名。','One usable round · reference only, not ranked.')),
 
-          h('div',{className:'cp-track'},h('small',null,en?'Last ':'近期 ',x.trend.length,en?' runs · oldest → latest':' 次 · 旧 → 最新'),trendStrip(x.trend),
+          h('div',{className:'cp-track'},h('small',null,en?'Last ':'近期 ',x.trend.length,en?' runs · oldest → latest':' 次 · 旧 → 最新',trend.some(t=>t.adjusted)&&say(' · * 去注入估算',' · * adjusted')),trendStrip(trend),
             h('small',null,en?'Lowest follow-up ':'追加最低 ',low==null?'—':pct(low),en?' · Coverage ':' · 有效覆盖 ',pct(coverage),en?' · Range ':' · 波动 ',spread==null?'—':(spread*100).toFixed(1)+(en?' pp':' 个百分点')),
             dropped>0&&h('small',null,language==='en'?`Zero hits: ${dropped-guesses} reported · ${sharedZeros} group* · ${guesses-sharedZeros} billing*`:`追加零命中次数：接口明确报零 ${dropped-guesses} 轮 · 分组推定 ${sharedZeros} 轮* · 账单推定 ${guesses-sharedZeros} 轮*`)),
-          h('div',{className:'cp-money'},h('small',explain(en?'Estimated cost':'预计单次费用',en?'Based on the latest chat hit rate. Extra cache write fees excluded.':'按本次对话命中率外推，不含另收的缓存写入费。'),en?'Estimated cost':'预计单次费用',' · ×',rate??'待填',' · ',p?.at&&((!p.out&&tariff?.out)||(tariff?.long&&!p.long))?'含本地参考价':priceLabel),costs(tariff,rate,latest)),
+          h('div',{className:'cp-money'},h('small',explain(en?'Estimated cost':'预计单次费用',en?'Based on the raw hit rate. Extra cache write fees excluded.':'按原始命中率外推，不含另收的缓存写入费。'),en?'Estimated cost':'预计单次费用',adjusted&&say(' · 按原始值',' · raw rate'),' · ×',rate??'待填',' · ',p?.at&&((!p.out&&tariff?.out)||(tariff?.long&&!p.long))?'含本地参考价':priceLabel),costs(tariff,rate,latest)),
           quickActions(item),
-          h('div',{className:'cp-verdict'},dot(stop?'#ff717c':color(v),message),message),
+          h('div',{className:'cp-verdict'},dot(stop?'#ff717c':abnormal.length?'#ffcf7a':color(v),message),adjusted&&say('原始数据 · ','Raw · '),abnormal.length&&!reason?abnormal.map(r=>say(`第 ${r.round} 轮`,`Round ${r.round}: `)+usageIssue(r)).join(' · ')+say('，已排除，未自动补测。',' · Excluded without retry.'):message),
 
           h('details',{className:'cp-rounds'},h('summary',null,say('测试详情','Test details'),h('small',null,say('缓存报告 ','Reported '),completeness,'/5 · ',statusText)),
             h('div',{className:'cp-round-list'},
               h('div',{className:'cp-row cp-between'},h('strong',null,say('本次请求','This run')),usageLine(x.b)),
               labels.map((label,i)=>{
                 const r=x.b.results.find(r=>r.round===i+1),ratio=r&&valid(r)?r.cachedTokens/input(r):null;
-                const result=!r?say('未执行','Not run'):r.error||!r.hasResponse?say('失败','Failed'):ratio==null?say('未报告','Not reported'):pct(ratio)+(r.inferred?'*':'');
+                const issue=usageIssue(r);
+                const result=!r?say('未执行','Not run'):issue||(r.error||!r.hasResponse?say('失败','Failed'):ratio==null?say('未报告','Not reported'):pct(ratio)+(r.inferred?'*':''));
                 return h('div',{className:'cp-round-row',key:i},
                   h('strong',null,i+1,' · ',uiText(label)),h('b',{style:{color:r?.error?'#ff858e':i?hitInk(ratio):'#a6b4c8'}},result),
-                  h('small',null,r?.error?diagnostic(r.error):r&&say('命中 / 输入 ','Hit / input ')+(ratio==null?'—':fmt(r.cachedTokens))+' / '+(Number.isFinite(input(r))?fmt(input(r)):'—')),
+                  h('small',null,issue?say('用量异常 · 不计入成绩','Invalid usage · excluded'):r?.error?diagnostic(r.error):r&&say('命中 / 输入 ','Hit / input ')+(ratio==null?'—':fmt(r.cachedTokens))+' / '+(Number.isFinite(input(r))?fmt(input(r)):'—')),
                   h('small',null,r?.gap!=null?say('间隔 ','Gap ')+r.gap+'s · ':'',Number.isFinite(r?.elapsedMs)?fmt(r.elapsedMs)+' ms':'—'));
               }),
               h('small',null,say('预热不评分 · 可判断 ','Warm-up excluded · Usable '),judged,'/5',say(' · 推定 ',' · Inferred '),inferred)),
@@ -1718,7 +1912,7 @@ window.__ModuleLoader__.load({
       const zeroAlerts=view==='group'?[]:[...new Set(ranked.map(x=>x.b.groupKey))].map(key=>zeroBanner(key,ranked)).filter(Boolean);
       const filterText=[links.get(linkId),groupOptions.get(groupId),modelId].filter(Boolean).join(' · ');
       const modes=[['cache',say('缓存测试','Cache test')],['bird',say('鹈鹕测试','Pelican test')],['both',say('联合测试','Cache + pelican')]];
-      const batchProblem=planError(treePlans),occupied=treePlans.some(p=>tasks.some(t=>t.groupKey===p.key));
+      const batchProblem=planError(treePlans);
       const composer=batchOpen&&h('section',{className:'cp-card cp-batch-tree'},
         h('div',{className:'cp-row cp-between'},h('div',{className:'cp-test-modes'},modes.map(([id,label])=>h('button',{key:id,type:'button','aria-pressed':testMode===id,onClick:()=>setTestMode(id)},label))),button(say('关闭','Close'),()=>setBatchOpen(false))),
         h('div',{className:'cp-row'},button(say('全选线路','Select all routes'),()=>setBatchSelection(Object.fromEntries([...byGroup.values()].map(({key,group})=>[key,group.models.filter(m=>m.enabled).map(m=>m.id)])))),button(say('清空选择','Clear selection'),()=>setBatchSelection({}))),
@@ -1727,16 +1921,16 @@ window.__ModuleLoader__.load({
             const key=link.id+':'+group.id,ids=selectedIds(key,group),enabled=group.models.filter(m=>m.enabled);
             return h('details',{key:group.id,open:true,className:'cp-batch-group'},h('summary',null,h('label',{className:'cp-batch-select',onClick:e=>e.stopPropagation()},h('input',{type:'checkbox',disabled:!enabled.length,checked:ids.length===enabled.length&&enabled.length>0,onClick:e=>e.stopPropagation(),onChange:e=>{
               const next=e.target.checked?enabled.map(m=>m.id):[];setBatchSelection(s=>({...s,[key]:next}));
-            }}),h('span',null,group.name||'未命名分组'),h('small',{className:'cp-batch-count'},`${ids.length}/${enabled.length}`))),
+            }}),h('span',null,group.name||'未命名分组',' · ',protocolName(group)),h('small',{className:'cp-batch-count'},`${ids.length}/${enabled.length}`))),
               h('div',{className:'cp-batch-models'},enabled.map(m=>h('label',{key:m.id,className:'cp-batch-model'},h('input',{type:'checkbox',checked:ids.includes(m.id),onChange:e=>{
               const next=e.target.checked?[...new Set([...ids,m.id])]:ids.filter(id=>id!==m.id);setBatchSelection(s=>({...s,[key]:next}));
             }}),h('span',null,m.model||'未设置模型')))));
           })))
         ),
         h('div',{className:'cp-batch-footer'},h('div',null,
-          h('strong',null,say('已选 ','Selected '),treePlans.length,say(' 组 · ',' groups · '),treeCount,say(' 个模型 · ',' models · '),treeRequests,say(' 次请求',' calls')),
-          usageHint(treePlans), (batchProblem||occupied)&&h('small',{className:'cp-error'},batchProblem||say('所选分组正在运行','Selected group is busy'))),
-          button(say('开始测试','Start test'),()=>launch(treePlans),'cp-primary',!treeCount||!!batchProblem||occupied||sending||!!loading)));
+          h('strong',null,say('将测试 ','Ready: '),treePlans.length,say(' 组 · ',' groups · '),treeCount,say(' 个模型 · ',' models · '),treeRequests,say(' 次请求',' calls')),
+          usageHint(treePlans),treeSkip&&h('small',{style:{display:'block',color:'#ffcf7a',overflowWrap:'anywhere'}},treeSkip),batchProblem&&h('small',{className:'cp-error'},batchProblem)),
+          button(say('开始测试','Start test'),()=>launch(treePlans,treeSkip),'cp-primary',!treeCount||!!batchProblem||sending||!!loading)));
       function expandResults(open){
         if(view!=='flat')setFamilies(prev=>({...prev,...Object.fromEntries(ranked.map(x=>[view+category(x),open]))}));
         setFolded(prev=>({...prev,...Object.fromEntries(ranked.map(x=>[x.id,!open]))}));
@@ -1758,7 +1952,7 @@ window.__ModuleLoader__.load({
           h('label',{className:'cp-time'},h('select',{className:'cp-models','aria-label':'时间',value:hours,onChange:e=>setHours(periods.find(([v])=>String(v)===e.target.value)[0])},periods.map(([v,label])=>h('option',{key:v,value:v},label)))),
           h('button',{type:'button',className:'cp-filter-toggle','aria-expanded':filterOpen,onClick:()=>setFilterOpen(!filterOpen)},say('筛选','Filters'),filterText?' · '+[linkId,groupId,modelId].filter(Boolean).length:'',filterOpen?' ▴':' ▾'),
           h('select',{className:'cp-models','aria-label':'排序',value:sort,onChange:e=>setSort(e.target.value)},h('option',{value:'chat'},say('命中率 ↓','Hit rate ↓')),h('option',{value:'low'},say('命中率 ↑','Hit rate ↑')),h('option',{value:'ms'},'平均耗时 ↑'),h('option',{value:'time'},say('最新优先','Newest first'))),
-          h('span',{className:'cp-guide',...explain(say('指标说明','Metrics'),say('对话命中率按第 2–4 轮输入加权。* 含推定零值，† 数据不全，仅供参考，不参与排名。耗时为成功请求的平均值。','Chat hit rate is input-weighted over rounds 2–4. * inferred zeros; † partial, unranked. Time averages successful calls.'))},'ⓘ')),
+          h('span',{className:'cp-guide',...explain(say('指标说明','Metrics'),say('第 2–4 轮按有效输入加权。两轮有效即可按原始值排名，推荐需三轮完整。* 去注入估算或含推定零值。耗时取成功请求平均值。','Rounds 2–4 are input-weighted. Two usable rounds rank by raw rate; recommendations require three. * Adjusted estimate or inferred zeros. Time averages successful calls.'))},'ⓘ')),
         (hours!==4||filterText)&&h('div',{className:'cp-row cp-filter-reset'},filterText&&h('small',null,filterText),button(say('重置筛选','Reset filters'),resetFilters)),
         filterOpen&&h('div',{className:'cp-filterbar'},
           picker('连接',links,linkId,v=>setFilters([v,'',''])),
@@ -1768,7 +1962,7 @@ window.__ModuleLoader__.load({
         modelId&&h('div',{className:'cp-edit'},button('测此模型全部分组 · 预览',()=>setPreview(targets.filter(t=>t.selected).map(t=>t.id)),'cp-primary',busy||!!loading||!targets.length),
           preview&&h('div',{className:'cp-preview'},h('strong',null,modelId+' · '+pace+' 秒 · 无缓存输入估价，不含输出'),
             targets.map(t=>h('label',{key:t.id},h('input',{type:'checkbox',checked:preview.includes(t.id),onChange:e=>setPreview(e.target.checked?[...preview,t.id]:preview.filter(k=>k!==t.id))}),t.task.name+' · '+effortName(t.task.effort)+' · ×'+(byGroup.get(t.task.key).group.rate||'待填')+' · '+t.cost)),
-            h('p',null,block||say('预计 '+chosen.reduce((n,t)=>n+t.task.requests,0)+' 次请求','Calls: '+chosen.reduce((n,t)=>n+t.task.requests,0))),usageHint(chosen.map(t=>t.task)),
+            h('p',null,block||say('预计 '+comparison.requests+' 次请求','Calls: '+comparison.requests)),comparison.note&&h('small',null,comparison.note),usageHint(comparison.plans),
             button('取消',()=>setPreview(null)),button('确认测试',compareAll,'cp-primary',busy||!!block||!chosen.length))),
         !ranked.length&&!busy&&hours===4&&!linkId&&!groupId&&!modelId&&data.links.some(l=>l.groups.some(g=>g.models.length))?
           h('div',{className:'cp-row'},h('small',null,say('近 4 小时暂无匹配成绩','No matching results in the last 4 hours')),!batchOpen&&button(say('开始批量测试','Open batch test'),openTest,'cp-primary'),button(say('查看最近 24 小时','View last 24 hours'),()=>setHours(24))):
@@ -1777,31 +1971,35 @@ window.__ModuleLoader__.load({
         h('div',{className:'cp-viewbar'},h('div',{className:'cp-segments'},...['flat','model','group'].map(k=>h('button',{key:k,'aria-pressed':view===k,onClick:()=>setView(k)},k==='flat'?say('全部线路','All routes'):k==='model'?say('按模型','By model'):'按分组'))),h('small',null,priceState)),
         view==='flat'?h('div',{className:'cp-flat'},
           ranked.length>0&&h('div',{className:'cp-rank-head'},say('#　线路 / 模型','#　Route / model'),h('span',null,say('命中率　　耗时　　状态','Hit rate　 Time　 Status'))),
-          ranked.filter(x=>x.chat.value!=null).map(line),
-          ranked.some(x=>x.chat.value==null)&&h('div',{className:'cp-unranked'},say('数据不足 · 不参与排名','Insufficient data · Unranked')),
-          ranked.filter(x=>x.chat.value==null).map(line)):[...new Set(ranked.map(category))].map(key=>{
+          ranked.filter(x=>x.rankScore!=null).map(line),
+          ranked.some(x=>x.rankScore==null)&&h('div',{className:'cp-unranked'},say('数据不足 · 不参与排名','Insufficient data · Unranked')),
+          ranked.filter(x=>x.rankScore==null).map(line)):[...new Set(ranked.map(category))].map(key=>{
           const members=ranked.filter(x=>category(x)===key);
           const latest=members.reduce((best,x)=>Math.max(best,timeValue(x.b.at)||0),0);
           const banner=view==='group'&&zeroBanner(key,members),z=banner&&byGroup.get(key).zero;
           const badge=z&&(language==='en'?(z.paused?'Paused':z.on?'Authorized':z.ready?'Review zeros':`Zeros ${z.n}/3`):(z.paused?'推定暂停':z.on?'已授权':z.ready?'待确认零值':`零值识别 ${z.n}/3`));
           return h('details',{className:'cp-family',key:view+key,open:families[view+key]===true,onToggle:e=>{if(e.target!==e.currentTarget)return;const open=e.currentTarget.open;if(open!==(workRef.current.families[view+key]===true))setFamilies(prev=>({...prev,[view+key]:open}))},style:routeStyle(members[0])},
             h('summary',null,h('span',null,view==='group'?members[0].b.name:key,badge&&h('span',{className:'cp-zero-badge'},badge)),h('small',{title:latest?new Date(latest).toLocaleString(language==='en'?'en-US':'zh-CN'):'尚无测试记录'},latest?relativeTime(latest):'尚无测试',' · ',members.length+(view==='group'?' 个模型':' 个分组')),
-              h('span',{className:'cp-family-preview'},members.slice(0,2).map(peek),members.length>2&&h('span',{className:'cp-more'},'＋ ',members.length-2,language==='en'?' more':' 条'))),banner,members.map(line));
+              h('span',{className:'cp-family-preview'},members.slice(0,2).map(x=>peek(x)),members.length>2&&h('span',{className:'cp-more'},'＋ ',members.length-2,language==='en'?' more':' 条'))),banner,members.map(line));
         }),
         h('details',null,h('summary',null,'怎么看这些数字？'),h('small',null,language==='en'?'Warm-up → task → read → fix → repeat. Each model waits at least 11s after its reply. Pelicans run last.':'预热 → 需求 → 模拟读文件 → 修复 → 重复。同一模型响应后至少等 11 秒，期间可测其他模型。最后生成鹈鹕。'),h('br'),h('small',null,'批量测试可勾选多个连接、分组和模型；后台最多同时运行 3 组，其余排队。'),h('br'),h('small',null,language==='en'?'Chat: rounds 2–4. Overall: rounds 2–5. Each circle is one run, newest on the right. Color shows hit rate; fill shows usable rounds. Partial rates use valid input only, for reference. Dashed: no test. × failed, ? unknown, ! incomplete run. * Inferred zeros count toward scores and estimates, not raw coverage.':'开发看第 2–4 轮，综合看第 2–5 轮。每个圆代表一次测试，右侧最新。颜色表示命中率，填充比例表示有效轮数。不足三轮仅按有效输入量加权，供参考。虚线未测，× 有失败，? 统计未知，! 请求未全部成功。未报告默认不算零。* 推定零值参与评分和估价，不计入原始完整度。')),
         h('small',null,'本地模拟 · 输入与输出同倍率。旧节奏与其他配置记录请在历史中查看。'));
       function archive(title,batches){return batches.length>0 && h('details',{className:'cp-card'},h('summary',null,`${title} · ${batches.length} 批`),batches.map(b=>h('div',{className:'cp-group',key:b.at},
-        h('div',{className:'cp-row cp-between'},h('strong',null,`${new Date(b.at).toLocaleString(language==='en'?'en-US':'zh-CN')} · ${b.name||'历史测试'} · 推理 ${effortName(b.effort)} · ${typeof b.pace==='number'?b.pace+' 秒':'旧节奏'}`,b.schedule==='interleaved-v1'&&b.five?(language==='en'?' · Interleaved':' · 交错'):''),button('删除整批',()=>removeHistory(b),'cp-error',busy)),
+        h('div',{className:'cp-row cp-between'},h('strong',null,protocolName(b),' · ',`${new Date(b.at).toLocaleString(language==='en'?'en-US':'zh-CN')} · ${b.name||'历史测试'} · 推理 ${effortName(b.effort)} · ${typeof b.pace==='number'?b.pace+' 秒':'旧节奏'}`,b.schedule==='interleaved-v1'&&b.five?(language==='en'?' · Interleaved':' · 交错'):''),button('删除整批',()=>removeHistory(b),'cp-error',busy)),
         h('details',null,h('summary',null,`查看详情 · ${b.results.length} 次请求`),usageLine(b),report(b)))));}
       function usageLine(b){
-        const values=b.results.map(input).filter(Number.isFinite);
-        return h('small',null,values.length?`实测输入合计 ${fmt(values.reduce((a,v)=>a+v,0))} token · ${values.length}/${b.results.length} 次已报告`:'等待接口报告输入用量');
+        const values=b.results.filter(validInput).map(input),invalid=b.results.filter(usageIssue).length;
+        const stopped=b.state==='stopped'||b.stops?.some(s=>b.results.some(r=>r.id===s.id));
+        const active=!terminal(b)&&tasks.some(t=>t.id===b.id);
+        if(!values.length&&!invalid)return h('small',null,stopped?say('测试已停止','Test stopped'):active?say('等待接口报告输入用量','Waiting for usage'):say('无有效输入用量','No valid input usage'));
+        const total=fmt(values.reduce((a,v)=>a+v,0)),coverage=`${values.length}/${b.results.length}`;
+        return h('small',null,say(`实测输入合计 ${total} token · ${coverage} 有效`,`Input: ${total} tokens · ${coverage} valid`),invalid>0&&say(` · ${invalid} 次异常`,` · ${invalid} invalid`));
       }
       return h('div',{className:'cp-page',ref:root,onClickCapture:touchWork,onChangeCapture:touchWork,onPointerOver:showActionTip,onFocus:showActionTip,onPointerOut:hideActionTip,onBlur:hideActionTip,onScrollCapture:hideActionTip,onPointerDownCapture:hideActionTip,onKeyDown:e=>{if(e.key==='Escape')hideActionTip(e)}},h('div',{className:'cp-action-tip',popover:'manual',role:'tooltip'}),h('style',null,css+surface),h('div',{className:'cp-wrap'},
         notice&&h(Notice,{message:notice,close:()=>showNotice(null)}),
         h('div',{className:'cp-row cp-between cp-main-heading'},h('h2',null,'缓存率测试 + 鹈鹕智商测试'),h('button',{type:'button',className:'cp-language-toggle','aria-label':uiLanguage==='zh'?'切换到英文':'Switch to Chinese',onClick:toggleLanguage},uiLanguage==='zh'?'English':'中文')),
         !data.links.length&&h('section',{className:'cp-card cp-onboarding'},h('strong',null,say('开始第一次缓存测试','Run your first cache test')),
-          h('ol',null,h('li',null,say('在下方添加连接，填写 OpenAI 兼容接口地址。','Add an OpenAI-compatible endpoint below.')),h('li',null,say('为分组填写 API Key 和价格倍率，选择模型。','Enter the group API key and price multiplier, then select models.')),h('li',null,say('点击「测试本组」。每个模型发送 5 次请求，勾选鹈鹕再加 1 次，可能产生费用。','Run the group. Each model sends five requests, plus one optional pelican request. Charges may apply.')))),
+          h('ol',null,h('li',null,say('在下方添加连接，填写 OpenAI 兼容接口地址。','Add an OpenAI-compatible endpoint below.')),h('li',null,say('为分组填写 API Key 和价格倍率，选择模型。','Enter the group API key and price multiplier, then select models.')),h('li',null,say('「测试本组」只测缓存。点右侧箭头可直接发起缓存、鹈鹕或联合测试，每个模型分别发送 5、1 或 6 次请求，可能产生费用。','Run group tests cache only. Use the arrow to start cache, pelican or combined tests (5, 1 or 6 calls per model). Charges may apply.')))),
         h('style',null,'.cp-page summary.cp-compare{display:grid;grid-template-columns:2.2fr 1.2fr repeat(4,1fr);gap:10px;align-items:center;font-size:16px;font-variant-numeric:tabular-nums;padding:6px 0}.cp-compare small{display:block;font-weight:400;margin-top:3px}.cp-compare:hover{background:#223451}@media(max-width:760px){.cp-page summary.cp-compare{grid-template-columns:repeat(3,1fr);font-size:14px}}'),
 
         h('style',null,`
@@ -1826,7 +2024,9 @@ window.__ModuleLoader__.load({
           .cp-page .cp-art button,.cp-page .cp-art input{max-width:100%}.cp-page .cp-art summary{margin:9px 0}.cp-page .cp-art small{margin-bottom:8px}
           .cp-page .cp-quick{gap:5px;flex-wrap:wrap}.cp-page .cp-quick button{font-size:13px;padding:6px 9px}
           .cp-page .cp-svg-preview{container-type:inline-size}.cp-page .cp-pictures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:10px}
-          @container(max-width:500px){.cp-page .cp-pictures{grid-template-columns:minmax(0,1fr)}}
+          .cp-page .cp-picture{min-width:0;display:flex;flex-direction:column}
+          .cp-page .cp-picture .cp-frame{margin-top:auto}
+          @container(max-width:399px){.cp-page .cp-pictures{grid-template-columns:minmax(0,1fr)}}
           .cp-page .cp-frame{position:relative;isolation:isolate}.cp-page .cp-frame :is(iframe,img,.cp-svg-empty){box-sizing:border-box;width:100%!important;height:clamp(180px,40cqi,310px)!important}
           .cp-page .cp-wrap .cp-frame button.cp-zoom{position:absolute;inset:0;width:100%;height:100%;background:transparent;border:0;cursor:zoom-in;display:flex;justify-content:flex-end;align-items:flex-start;padding:6px}
           .cp-page .cp-zoom span{background:#122036c9;color:white;border-radius:6px;padding:2px 7px;font-size:18px}
@@ -1868,6 +2068,19 @@ window.__ModuleLoader__.load({
           .cp-page .cp-family .cp-model-card{margin:10px 0 0;background:color-mix(in srgb,var(--tint) 44%,#263446);border:1px solid #ffffff1f;container-type:inline-size}
           .cp-page .cp-family .cp-model-card[data-folded=true]{container-type:normal}
           .cp-page .cp-model-card[data-folded="true"] > :not(.cp-titleline){display:none!important}
+          .cp-page .cp-token-flag{font-size:12px;color:#ffc178;white-space:nowrap}
+          .cp-page .cp-deduct{display:flex;flex-wrap:wrap;align-items:center;gap:3px 12px;margin-top:9px}
+          .cp-page .cp-deduct label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600}
+          .cp-page .cp-deduct small{flex:1 1 260px;line-height:1.5}
+          .cp-page .cp-hit-pair{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap}
+          .cp-page .cp-hit-pair small{white-space:nowrap;color:#bdcde4}
+          .cp-page .cp-token-check{margin:6px 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+          .cp-page .cp-token-check summary{cursor:pointer;font-size:13px;font-weight:600;padding:4px 0}
+          .cp-page .cp-token-check[open]{background:#0b1624;border-radius:9px;padding:6px 10px}
+          .cp-page .cp-token-check small{display:block;margin:4px 0;color:#b8c9de;line-height:1.5}
+          .cp-page .cp-token-check table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0}
+          .cp-page .cp-token-check :is(th,td){padding:4px 2px;text-align:right;border-bottom:1px solid #ffffff16}
+          .cp-page .cp-token-check :is(th,td):first-child{text-align:left}
           .cp-page .cp-wrap .cp-titleline button.cp-fold{flex:1 1 auto;min-width:0;max-width:100%;text-align:left;overflow-wrap:anywhere;background:transparent;border:0;color:inherit;font-size:inherit;font-weight:700;padding:6px 0}
           .cp-page .cp-wrap .cp-titleline button.cp-fold:hover{color:#9bcaff}.cp-page .cp-titleline small{margin-left:auto}.cp-page .cp-nine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px;background:#0913219c;border-radius:12px;margin:10px 0;padding:14px;font-size:19px;font-weight:650;line-height:1.3;font-variant-numeric:tabular-nums;align-items:end}
           .cp-page .cp-nine>span:nth-child(-n+3){font-size:22px}.cp-page .cp-nine>span:first-child{font-size:28px}.cp-page .cp-nine small{display:block;font-weight:400;margin-top:4px;color:#bed0e4}
@@ -1923,6 +2136,15 @@ window.__ModuleLoader__.load({
           .cp-page .cp-alerts{padding:7px 10px;margin:6px 0;color:#accff8;background:#101f30;border-radius:8px;font-size:14px}
           .cp-page .cp-wrap .cp-settings .cp-pack[data-open=false]{padding:6px 10px;margin:7px 0}
           .cp-page .cp-pack[data-open=false]>:not(.cp-pack-top):not(progress){display:none!important}
+          .cp-page .cp-split{display:inline-flex;flex:none;align-items:stretch;white-space:nowrap}
+          @container(max-width:550px){.cp-page .cp-effort.cp-protocol{grid-template-columns:1.5fr 1fr}}
+          .cp-page .cp-wrap .cp-split>button.cp-primary{width:auto;min-width:82px;padding:9px 11px;border-radius:8px 0 0 8px}
+          .cp-page .cp-wrap .cp-split>button.cp-primary+button{min-width:34px;padding:6px;border-radius:0 8px 8px 0;border-left:1px solid #ffffff55;font-size:16px}
+          .cp-page .cp-split>button[aria-expanded=true]{filter:brightness(1.2)}
+          .cp-page .cp-run-options{position:fixed;inset:auto;margin:0;padding:5px;width:min(222px,calc(100vw - 12px));box-sizing:border-box;max-height:calc(100vh - 12px);background:#162439;color:#f0f6ff;border:1px solid #415a78;border-radius:11px;box-shadow:0 10px 28px #0006}
+          .cp-page .cp-wrap .cp-run-options button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px;border:none;background:transparent;font-size:14px;color:inherit}
+          .cp-page .cp-run-options button span:last-child{color:#aac7ed;font-variant-numeric:tabular-nums}
+          .cp-page .cp-wrap .cp-run-options button:is(:hover,:focus-visible){background:#294363}
           .cp-page .cp-pack[data-open=true]>.cp-pack-top{margin-bottom:9px;border-bottom:1px solid #ffffff1c;padding-bottom:6px}
           .cp-page .cp-pack-toggle span{font-size:14px}.cp-page .cp-wrap .cp-pack-toggle:hover,.cp-page .cp-wrap .cp-filter-toggle:hover{background:#ffffff0a}
           .cp-page .cp-recommendations{margin:9px 0;color:#b3d6fc}.cp-page .cp-recommendations>.cp-row,.cp-page .cp-estimates>.cp-row{padding:7px 0;border-bottom:1px solid #ffffff15;font-size:14px}.cp-page .cp-estimates b{color:#68dfb6;font-variant-numeric:tabular-nums}.cp-page .cp-tools{gap:6px;margin:7px 0}
@@ -1930,7 +2152,11 @@ window.__ModuleLoader__.load({
           .cp-page .cp-legend{display:block;margin:12px 0 8px;color:#b8cae3;font-size:13px;line-height:1.55}
           .cp-page .cp-wrap .cp-dashboard>.cp-family>summary{flex-wrap:wrap;gap:6px 10px;font-size:19px;min-height:44px}
           .cp-page .cp-wrap .cp-dashboard>.cp-family>summary>small{font-size:13px;white-space:normal}
-          .cp-page .cp-picture-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0}.cp-page .cp-picture-head .cp-svg-heading{margin:0}.cp-page .cp-wrap .cp-picture-head button{font-size:12px;padding:3px 8px;color:#afd4ff;border-radius:7px}
+          .cp-page .cp-picture-head{display:flex;align-items:center;gap:3px 6px;flex-wrap:wrap;margin:6px 0}.cp-page .cp-picture-head .cp-svg-heading{margin:0}
+          .cp-page .cp-picture-footer{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;color:#b4c6de}
+          .cp-page .cp-wrap .cp-picture-footer button.cp-reference-accept{margin:0 0 0 auto;min-height:30px;padding:4px 10px;font-size:12px;color:#b8d9ff;background:#1b304a;border:1px solid #415e7f;border-radius:7px;box-shadow:none}
+          .cp-page .cp-wrap .cp-picture-footer button.cp-reference-accept:hover{background:#28466a}
+          .cp-page .cp-picture-time{font-size:12px;font-weight:400;color:#b4c6de;font-variant-numeric:tabular-nums}
           .cp-page .cp-rounds{margin-top:12px;border-top:1px solid #ffffff1c;padding:10px 0}.cp-page .cp-rounds>summary small{font-weight:400;margin-left:8px;color:#a5b7cd;font-size:12px}
           .cp-page .cp-round-list{background:#0e1825;border-radius:12px;padding:12px;margin-top:10px}.cp-page .cp-round-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 8px;padding:9px 0;border-top:1px solid #ffffff12;font-variant-numeric:tabular-nums}.cp-page .cp-round-row>:nth-child(even){text-align:right}.cp-page .cp-round-list small{font-size:12px;color:#acbdd1}.cp-page .cp-round-list>.cp-row{margin-bottom:9px}
           .cp-page .cp-rounds>.cp-breakdown,.cp-page .cp-rounds>.cp-bill-panel{padding:10px 0;margin:0;border:0;border-bottom:1px solid #ffffff17}.cp-page .cp-rounds details summary{font-size:14px}.cp-page .cp-bill-panel>summary{color:#9aceff}.cp-page .cp-remove-record{display:flex;justify-content:flex-end;padding-top:12px}.cp-page .cp-remove-record button{font-size:12px}
@@ -1957,6 +2183,7 @@ window.__ModuleLoader__.load({
           .cp-page .cp-filterbar{grid-template-columns:repeat(3,minmax(0,1fr))}
           .cp-page .cp-wrap .cp-peek{grid-template-columns:minmax(90px,1.6fr) minmax(48px,1fr) 80px 58px 78px;gap:8px}
           .cp-page .cp-hitbar{display:block;height:5px;border-radius:6px;overflow:hidden;background:#ffffff16;width:100%}
+          .cp-page .cp-hitbar[data-partial=true]>span{background-image:repeating-linear-gradient(125deg,#08122270 0 3px,transparent 3px 6px)}
           .cp-page .cp-hitbar>span{display:block;height:100%;border-radius:inherit}.cp-page .cp-hitbar[data-missing=true]{background:repeating-linear-gradient(125deg,#8693a455 0 3px,transparent 3px 6px)}
           .cp-page .cp-wrap .cp-rank{font-size:13px;color:#a4b6cd;min-width:20px;text-align:center;font-variant-numeric:tabular-nums}
           .cp-page .cp-flat .cp-model-card[data-top=true]{background:linear-gradient(100deg,#1d3744,#162332);border-left-color:#67c9c3}
@@ -1977,6 +2204,7 @@ window.__ModuleLoader__.load({
           .cp-page .cp-pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,204px),1fr));gap:12px;margin:10px 0;justify-items:center}
           .cp-page .cp-route-pick{--pick:#76efad;--base:#123b30;display:flex;flex-direction:column;justify-content:space-between;gap:5px;width:100%;max-width:256px;min-width:0;aspect-ratio:1;padding:14px;border:1px solid color-mix(in srgb,var(--pick) 30%,transparent);border-radius:15px;background:linear-gradient(140deg,var(--base),#101d24);color:#effaf9;font-variant-numeric:tabular-nums}
           .cp-page .cp-route-pick[data-stable=true]{--pick:#6ddaff;--base:#153754}
+          .cp-page .cp-route-pick:has(.cp-pick-extra){gap:3px;padding:11px;min-height:min-content}.cp-page .cp-route-pick .cp-pick-extra{color:#ffda91;line-height:1.35;overflow-wrap:anywhere}
           .cp-page .cp-route-pick .cp-pick-tier{color:var(--pick);background:color-mix(in srgb,var(--pick) 12%,transparent);border-radius:20px;font-size:12px;font-weight:650;padding:3px 9px}
           .cp-page .cp-pick-id>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cp-page .cp-pick-id strong{font-size:16px}.cp-page .cp-pick-id span{font-size:14px;color:#cee2df}
           .cp-page .cp-route-pick b{color:var(--pick);font:700 32px/1.12 system-ui;font-variant-numeric:tabular-nums;letter-spacing:-1px;margin-right:7px}

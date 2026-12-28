@@ -68,8 +68,14 @@ export function scheduler(signal,request,validate,pause=sleep){
   }
   signal.addEventListener('abort',()=>{for(const t of active.values())stop(t,'后台退出');},{once:true});
   function limited(t,row,reason){
-    if(row.status!==429&&row.stop!=='group')return false;
-    if(row.status===429)for(const other of active.values())if(other!==t&&other.origin===t.origin)stop(other,'同一站点限流，已停止');
+    const limited=row.status===429||row.rateLimited;
+    if(!limited&&row.stop!=='group')return false;
+    if(limited)for(const other of active.values()){
+      if(other===t||other.origin!==t.origin)continue;
+      // Compare credentials only in the live queue. Never expose them in snapshots.
+      if(row.siteLimited)stop(other,'同一站点限流，已停止');
+      else if(other.jobs[0].key===t.jobs[0].key)stop(other,'此 Key 请求限流，已停止');
+    }
     end(t,'stopped',reason);return true;
   }
   function observe(batch,key,ms){batch[key]=batch[key]?batch[key]*.75+ms*.25:ms;}
@@ -94,17 +100,13 @@ export function scheduler(signal,request,validate,pause=sleep){
       const reason=job.title+' · '+(row.error||'无有效响应');
       if(limited(t,row,reason))return;
       lane.streak=!row.error&&row.hasResponse?0:lane.streak+1;
-      if(row.stop==='model'||lane.streak>=2){
+      if(row.stop==='model'||lane.streak>=3){
         const skipped=job.rounds.length-lane.i;
-        v.stops.push({id:job.id,detail:reason+'，跳过剩余 '+skipped+' 轮'});
+        v.stops.push({id:job.id,detail:reason+(skipped?'，跳过剩余 '+skipped+' 轮':'')});
         v.skipped+=skipped;lane.done=true;
         const svg=v.svgResults.find(r=>r.id===job.id);
-        if(svg){Object.assign(svg,{status:'not-run',error:reason});v.skipped++;}
-        if(row.stop!=='model'){
-          lane.failure=String(row.status||row.error||'empty');
-          const k=lanes.indexOf(lane);
-          if([lanes[k-1],lanes[k+1]].some(l=>l?.failure===lane.failure))return end(t,'stopped','连续两个模型出现相同服务故障');
-        }
+        // An empty cache probe does not invalidate a separately requested drawing.
+        if(svg&&row.stop==='model'){Object.assign(svg,{status:'not-run',error:reason});v.skipped++;}
       }else if(lane.i===job.rounds.length)lane.done=true;
       else lane.due=lane.last+job.rounds[lane.i].wait*1000;
     }
@@ -163,6 +165,8 @@ export function scheduler(signal,request,validate,pause=sleep){
         if(!Array.isArray(g.jobs)||!g.jobs.length||g.pace!==11||g.standard==='delay-pair-v1')throw Error('测试计划无效');
         if(g.svgTest!==undefined&&typeof g.svgTest!=='boolean')throw Error('SVG 测试标记无效');
         const svgOnly=g.svgOnly===true;
+        const protocol=g.protocol===undefined?'chat':g.protocol;
+        if(!['chat','responses'].includes(protocol))throw Error('无效接口协议');
         if((g.svgOnly!==undefined&&typeof g.svgOnly!=='boolean')||(svgOnly&&(!g.svgTest||g.pace!==11||g.standard!=='pelican-v1'))||(!svgOnly&&g.standard==='pelican-v1'))throw Error('测试模式不一致');
         const origin=new URL(g.jobs[0].baseUrl).origin;
         const ids=new Set(),models=new Set();
@@ -178,9 +182,10 @@ export function scheduler(signal,request,validate,pause=sleep){
           const svgTest=g.svgTest===true;
           if(svgTest)validate({jobs:[drawing({...j,reasoning_effort:g.effort})]});
           if(svgTest&&++total>200)throw Error('请求数量超过 200');
-          return {...j,rounds,svgMode:false,svgTest,reasoning_effort:g.effort};
+          return {...j,protocol,rounds,svgMode:false,svgTest,reasoning_effort:g.effort};
         });
         const view={svgOnly,phase:svgOnly?'svg':'cache',schedule:'interleaved-v1',skipped:0,id:randomUUID(),groupKey:g.key,name:g.name,pace:g.pace,effort:g.effort,standard:g.standard,five:true,svgTest:jobs.some(j=>j.svgTest),requests:jobs.reduce((n,j)=>n+j.rounds.length+(j.svgTest?1:0),0),completedRequests:0,results:[],svgResults:jobs.filter(j=>j.svgTest).map(j=>({id:j.id,model:j.model,title:j.title,revision:j.revision||0,status:'pending'})),stops:[],state:'queued',rate:g.rate,rates:g.rates,verified:g.verified};
+        view.protocol=protocol;
         const lanes=jobs.map(job=>({job,i:0,due:0,streak:0}));
         return {view,owner,origin,batch,lanes,link:g.key.split(':')[0],jobs,parallel:input.parallel===true,controller:new AbortController()};
       });
