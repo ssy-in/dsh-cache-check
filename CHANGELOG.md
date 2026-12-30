@@ -1,5 +1,11 @@
 # 版本说明 / Release Notes
 
+## v1.3.3 · 长上下文费用估算 / Long-context cost estimates
+
+去注入估算可用时，费用模拟按每次请求固定增加的输入量计费，并按计费总输入选档。注入费用已含在总价中，悬停可查看明细。鹈鹕绘图请求不再由插件设置输出 Token 上限。
+
+When an adjusted rate is available, cost estimates include a fixed number of extra input tokens per request. Total billable input determines the price tier. Hover to see the breakdown. The plugin no longer caps output tokens for pelican drawings.
+
 ## v1.3.2 · 去注入命中率估算 / Adjusted cache hit rates
 
 新增去注入命中率估算。假设上游额外输入均未命中，面板会并排显示扣除后的估算值和原始值。达标线路可进入推荐，卡片标注每轮约多出的 Token 数。普通排名和费用估算仍用原始值。

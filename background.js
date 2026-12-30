@@ -129,7 +129,7 @@ export function scheduler(signal,request,validate,pause=sleep){
     controller.signal.throwIfAborted();
     observe(t.batch,'svgMean',Date.now()-result.startedAt);v.completedRequests++;
     const issue=row.error?null:row.svgIssue||(!row.svgContent?'blank':null);
-    const error=row.error||(issue==='oversize'?'返回内容超过 200000 字符':issue==='filtered'?'上游拦截了输出':!row.svgContent?(issue==='length'?'达到输出上限，未返回 SVG':'模型未返回文字 SVG'):null);
+    const error=row.error||(issue==='oversize'?'返回内容超过 200000 字符':issue==='filtered'?'上游拦截了输出':!row.svgContent?(issue==='length'?'接口报告输出被截断，未返回 SVG':'模型未返回文字 SVG'):null);
     const output=row.usage?.completion_tokens??row.usage?.output_tokens;
     Object.assign(result,{elapsedMs:row.elapsedMs??Date.now()-result.startedAt,outputTokens:Number.isSafeInteger(output)&&output>=0?output:null,status:row.error?'failed':error?'missing':'received',svgContent:error?'':row.svgContent,svgIssue:issue,error});
     if(limited(t,row,job.title+' · '+(row.error||'SVG 请求失败')))return;

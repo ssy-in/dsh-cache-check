@@ -8,7 +8,7 @@ A cache-route testing panel in the DeepSeek Harness sidebar. Quickly compare cac
 
 [五轮测试分析 · Cache analysis](https://cdn.jsdelivr.net/gh/ssy-in/dsh-cache-check@v1.3.1/docs/02-analysis.png)　/　[鹈鹕对比 · Pelican gallery](https://cdn.jsdelivr.net/gh/ssy-in/dsh-cache-check@v1.3.1/docs/03-gallery.png)　/　[发起测试 · Test setup](https://cdn.jsdelivr.net/gh/ssy-in/dsh-cache-check@v1.3.1/docs/04-launch.png)
 
-[使用指南 · Guide](https://github.com/ssy-in/dsh-cache-check/blob/main/docs/DETAIL.md)　/　[v1.3.2 · 去注入命中率估算 / Adjusted cache hit rates](https://github.com/ssy-in/dsh-cache-check/blob/main/CHANGELOG.md)
+[使用指南 · Guide](https://github.com/ssy-in/dsh-cache-check/blob/main/docs/DETAIL.md)　/　[v1.3.3 · 长上下文费用估算 / Long-context cost estimates](https://github.com/ssy-in/dsh-cache-check/blob/main/CHANGELOG.md)
 
 ## 开工前看这三项 · What to compare
 

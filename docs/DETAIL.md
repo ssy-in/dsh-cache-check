@@ -14,7 +14,7 @@
 
 默认开启，可按分组关闭。插件在本机估算各轮输入，与接口报告的总输入比较，不额外发请求。至少有 3 轮可比、额外输入中位数超过 100 Token 且偏差比例中位数至少为 2% 时，才尝试调整。假设额外输入全部未命中，保留命中量，按各轮估算输入重算命中率。数据不足或偏差冲突时，相关指标保留原始值。
 
-结果卡同时显示估算值和原始值。推荐可采用估算值，卡片标注最近一次调整时每轮额外输入的中位数。普通排名和费用估算仍用原始值。分词方式和协议转换也可能造成差异，不能据此认定注入或多收费。
+结果卡同时显示估算值和原始值。推荐可采用估算值，卡片标注最近一次调整时每轮额外输入的中位数。普通排名仍用原始值。分词方式和协议转换也可能造成差异，不能据此认定注入或多收费。
 
 ## 开工前怎么选线路
 
@@ -23,12 +23,12 @@
 - **时间筛选**：可看近 2、4、8、24 小时，今天、昨天、7 天或全部。筛选决定展示哪些成绩，但不截断稳定性统计。仅查看昨天时，不会把已被今天成绩替代的旧记录推荐或列入过期复测。
 - **工作记忆**：筛选、连接分组和结果卡展开状态保留到本地跨天或连续 4 小时未操作。语言、视图、排序、成绩有效期和模拟用量长期保存。「重置筛选」回到今天和全部线路；「恢复显示默认值」还恢复按分组、命中率降序、展开状态和模拟用量，不清除配置、有效期、历史或参考图。
 - **单次选择**：分组、批量及复测的鹈鹕选项彼此独立，不会自动发起测试。
-- **费用模拟**：填写预计输入和输出 Token，结合本次命中率、已知价格档位和倍率估算，不含另收的缓存写入费，不发请求。
+- **费用模拟**：填写不含注入的输入量和预计输出量。去注入估算可用时，按估算命中率计算正常输入，每次另加固定的额外输入中位数，假设这部分全部未命中。总价已包含这部分费用，计费总输入超过门槛时整次按长档计价。关闭或无法估算时使用原始命中率。模拟不发请求，不含另收的缓存写入费。
 - **过期复测**：最近测试已达到有效期时可手动复测。每条线路默认 5 次请求，确认前勾选「鹈鹕测试」变为 6 次，仅本次有效。**异常复测**：请求未完成、追加数据不全或命中率低于 80%，只测缓存。两者都受当前筛选限制。
 - **协议切换**：历史记录保留，推荐和排名只使用当前协议下的成绩。
 - **零值推定**：默认缺失不算零。授权分组后仍逐模型检查近 7 天的证据。推定值带星号，参与评分和估算，不改原始用量。遇到明确报零或连续两次完全未报告会暂停推定。
 
-鹈鹕提示词：`Generate an SVG of a pelican riding a bicycle. You do not need to run any tests.` SVG 请求最多等待 300 秒，输出上限为 16,384 Token。
+鹈鹕提示词：`Generate an SVG of a pelican riding a bicycle. You do not need to run any tests.` 插件不限制绘图输出 Token，模型和服务商仍可能限制输出，较长输出可能增加费用。请求最多等待 300 秒，本地预览最多处理 200,000 个字符。
 
 ![鹈鹕 SVG 参考图](pelican-bicycle.svg)
 
@@ -64,13 +64,15 @@ Compare models and routes in the DeepSeek Harness sidebar. Choose Chat Completio
 
 **Adjusted cache hit rates** are on by default and can be turned off per group. The panel compares local input estimates with provider counts without sending more requests. It needs at least three comparable rounds, a median excess above 100 tokens and a median relative difference of at least 2%. Assuming the extra input was uncached, it keeps the hit count and adjusts the input count for each eligible round. If data is insufficient or inconsistent, affected metrics keep their raw values.
 
-The result card shows adjusted and raw rates side by side. Recommendations can use adjusted rates. The extra token count is the median per request in the most recent adjusted run. Rankings and cost estimates use raw rates. Tokenization and protocol conversion can also explain a difference. The estimate does not prove that a relay added input or overcharged you.
+The result card shows adjusted and raw rates side by side. Recommendations can use adjusted rates. The extra token count is the median per request in the most recent adjusted run. Rankings use raw rates. Tokenization and protocol conversion can also explain a difference. The estimate does not prove that a relay added input or overcharged you.
+
+**Cost estimates** use your input before any extra tokens. When available, the adjusted rate applies to your input, and the total includes the median extra input once per request at the uncached price. If total billable input exceeds the threshold, the long tier applies to the entire request. Disabled or unavailable adjustments fall back to the raw rate. Estimates run locally and exclude separate cache write fees.
 
 The five-round game development task ends with an exact repeat. Models can take turns while each waits at least 11 seconds after a reply. The follow-up rate is weighted by input tokens in rounds 2–4. Two usable follow-ups qualify for ranking; one is for reference only. Results remain current for 2, 4 (default), 8 or 12 hours. “Excellent now” requires five successful calls with at least 90% on each follow-up. “Stable pick” requires at least three runs in 24 hours, with all of the latest five available runs in that window qualifying. Time filters do not shorten this window.
 
 Filters and panel expansion reset at local midnight or after four idle hours. Language, view, sorting, result validity and estimated token counts are saved. Resetting the display keeps validity settings, connections, history and reference images. Retrying stale routes takes five calls per model, or six with Pelican. Retrying incomplete runs, missing counts or hit rates below 80% runs the cache test only.
 
-The pelican prompt is `Generate an SVG of a pelican riding a bicycle. You do not need to run any tests.` Each drawing request has a 300-second timeout and a 16,384-token output limit. You can save a drawing as a shared local reference for that model. This is a visual comparison, not an intelligence score. Listing models and running tests send the group’s API key to the configured provider. Keys are stored in plain text in browser storage. Use a dedicated key with a spending limit. Price checks access OpenAI or DeepSeek documentation without your API key and may include the model ID.
+The pelican prompt is `Generate an SVG of a pelican riding a bicycle. You do not need to run any tests.` The plugin sets no output token cap for drawings. Model and provider limits still apply, and longer responses may cost more. Requests time out after 300 seconds. Local previews accept up to 200,000 characters. You can save a drawing as a shared local reference for that model. This is a visual comparison, not an intelligence score. Listing models and running tests send the group’s API key to the configured provider. Keys are stored in plain text in browser storage. Use a dedicated key with a spending limit. Price checks access OpenAI or DeepSeek documentation without your API key and may include the model ID.
 
 Settings, keys and history remain in the current DSH browser profile. Reference files use IndexedDB. Existing legacy and published storage keys are read and merged without deleting either key. Clearing browser site data removes local data. Results are samples, not provider guarantees, and upstream requests may incur charges.
 

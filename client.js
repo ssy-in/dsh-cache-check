@@ -147,15 +147,21 @@ window.__ModuleLoader__.load({
       ['费用模拟','按输入和输出 Token 数估算单次费用。只在本机计算，不发送请求。','Estimate a single request locally from token counts. No calls are made.']
     ].flatMap(([zh,tip,en])=>[zh,uiText(zh),...({'设为参考图':['Use as reference'],'紧凑对比':['Compact'],'异常复测':['Retry issues'],'过期复测':['Retry stale'],'费用模拟':['Estimate cost'],'账单核对':['Check bill']}[zh]||[])].map(k=>[k,[tip,en]])));
     function showActionTip(e){
-      const el=e.target.closest?.('[data-action-tip]'),tip=e.currentTarget.querySelector('.cp-action-tip');
+      const el=e.target.closest?.('[data-action-tip],[data-help]'),tip=e.currentTarget.querySelector('.cp-action-tip');
       if(!tip||!el)return;
-      if(!tip.showPopover){tip.hidden=true;el.title=el.dataset.actionTip;return;}
+      const text=el.dataset.help||el.dataset.actionTip;
+      if(!tip.showPopover){tip.hidden=true;el.title=text;return;}
       const rect=el.getBoundingClientRect(),panel=e.currentTarget.getBoundingClientRect();
-      tip.textContent=el.dataset.actionTip;
-      tip.style.width=Math.max(1,Math.min(460,panel.width-20,window.innerWidth-20))+'px';
+      const left=Math.max(0,panel.left)+8,right=Math.min(window.innerWidth,panel.right)-8;
+      const top=Math.max(0,panel.top)+8,bottom=Math.min(window.innerHeight,panel.bottom)-8;
+      tip.textContent=text;
+      tip.style.width=Math.max(1,Math.min(460,right-left))+'px';
+      tip.style.maxHeight=Math.max(1,bottom-top)+'px';
       if(!tip.matches(':popover-open'))tip.showPopover();
-      tip.style.left=Math.max(8,Math.min(rect.left,panel.right-tip.offsetWidth-10,window.innerWidth-tip.offsetWidth-8))+'px';
-      tip.style.top=Math.max(8,rect.bottom+tip.offsetHeight+14>window.innerHeight?rect.top-tip.offsetHeight-6:rect.bottom+6)+'px';
+      const height=tip.offsetHeight,below=bottom-rect.bottom,above=rect.top-top;
+      const y=below>=height+6||below>=above?rect.bottom+6:rect.top-height-6;
+      tip.style.left=Math.max(left,Math.min(rect.left,right-tip.offsetWidth))+'px';
+      tip.style.top=Math.max(top,Math.min(y,bottom-height))+'px';
     }
     function hideActionTip(e){e.currentTarget.querySelector('.cp-action-tip')?.hidePopover?.();}
     const h=(type,props,...children)=>{
@@ -273,7 +279,7 @@ window.__ModuleLoader__.load({
       return {samples,delta,ratio,level};
     }
     const signed=n=>(n>0?'+':'')+fmt(n);
-    // Display and recommendations only. Billing, ordinary rankings and storage keep raw usage.
+    // Derived rows inform display, recommendations and simulations, never stored usage or ordinary rankings.
     function displayRun(run,enabled){
       if(!enabled)return run;
       const check=tokenCheck(run.rows);
@@ -400,7 +406,7 @@ window.__ModuleLoader__.load({
       blank:['模型没有返回可显示的文字或 SVG','No text or SVG returned by the model'],
       filtered:['上游拦截了图片输出','The provider filtered the image output'],
       oversize:['上游返回内容超过 200000 字符','Response exceeds 200,000 characters'],
-      length:['达到输出上限，SVG 未完成','Output limit reached before the SVG was complete'],
+      length:['接口报告输出被截断，SVG 未完成','The API reported truncated output before the SVG was complete'],
       truncated:['SVG 缺少结束标签','Incomplete SVG: missing closing tag'],
       xml:['SVG 格式错误，无法解析','Invalid SVG markup'],
       empty:['过滤后没有可绘制的图形','No drawable elements after filtering'],
@@ -841,7 +847,7 @@ window.__ModuleLoader__.load({
         if(!t)return h('span',{key:i,className:'cp-slot cp-empty',title:language==='en'?'No test':'未测'},h('i'), '—');
         const p=trendPoint(t);
         if(t.adjusted){if(!p.score.endsWith('*'))p.score+='*';p.detail=(language==='en'?'Adjusted estimate · Raw ':'去注入估算 · 原始 ')+trendPoint({dev:t.rows,ok:t.ok}).score+'\n'+p.detail;}
-        return h('span',{key:i,...explain(p.score,p.detail),onClick:e=>{e.currentTarget.focus({preventScroll:true});e.currentTarget.dataset.closed='no';},className:'cp-slot',style:{'--ink':p.ink}},
+        return h('span',{key:i,...explain(p.score,p.detail),className:'cp-slot',style:{'--ink':p.ink}},
           h('i',{'aria-hidden':true,style:{background:p.n?`conic-gradient(var(--ink) ${p.n*120}deg,transparent 0)`:'transparent'}},p.symbol),
           h('b',null,p.score),h('span',null,`${p.n}/3`+(!t.ok?' !':'')));
       }));
@@ -853,13 +859,13 @@ window.__ModuleLoader__.load({
       return {...p,out:p.out??(same?ref.out:undefined),boundary:p.boundary??ref?.boundary,long:p.long??(same?ref.long:undefined)};
     }
     function explain(label,text){
-      const close=e=>{e.currentTarget.dataset.closed='yes';};
       return {tabIndex:0,role:'button','aria-label':label+'。'+text,'data-help':text,
-        onKeyDown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.currentTarget.dataset.closed=e.currentTarget.dataset.closed==='no'?'yes':'no';}else if(e.key==='Escape'){e.currentTarget.blur();close(e);}},
-        onPointerEnter:e=>{if(e.pointerType!=='touch')e.currentTarget.dataset.closed='no';},
-        onPointerLeave:e=>{if(document.activeElement!==e.currentTarget)close(e);},
-        onFocus:e=>{e.currentTarget.dataset.closed='no';},onBlur:close,
-        onClick:e=>{e.currentTarget.focus({preventScroll:true});e.currentTarget.dataset.closed=e.currentTarget.dataset.closed==='no'?'yes':'no';}};
+        onKeyDown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.currentTarget.click();}},
+        onClick:e=>{const el=e.currentTarget;el.focus({preventScroll:true});showActionTip({target:el,currentTarget:el.closest('.cp-page')});}};
+    }
+    function feePoint(run){
+      const point=trendPoint(run);
+      return run.adjusted?{...point,extra:Math.round(run.check.delta)}:point;
     }
     function costs(p,rate,point,detail=false,custom=null){
       if(!p)return h('div',null,'待定价');
@@ -869,29 +875,39 @@ window.__ModuleLoader__.load({
       const annotation=v==null?(en?'Theoretical range · 0/3':'理论范围 · 0/3'):partial?(count===1?(en?'Rough estimate':'粗略估算'):(en?'Partial estimate':'参考估算'))+' '+count+'/3 · '+pct(v):'';
       const output=custom?.output??2000;
       const money=n=>p.currency+Number(n.toPrecision(5));
-      const scenario=(n,t,label)=>{
+      const extra=point.extra??0;
+      const scenario=n=>{
+        const billed=n+extra,hits=n*v,misses=billed-hits;
+        const long=p.boundary&&billed>p.boundary,t=long?p.long:p,label=p.boundary?(long?'长档':'短档'):'';
+        const contributions=[];
         const calc=(a,b,out)=>{
           const missing=(en?['input','cached input','output']:['普通输入','缓存输入','输出']).filter((_,i)=>!Number.isFinite([a,b,out][i])||[a,b,out][i]<0);
           if(missing.length)return (en?'Missing price: ':'缺少单价：')+missing.join(' / ');
           if(b>a)return '单价待核对';
           if(v==null)return money((n*b+out*output)*rate/1e6)+' – '+money((n*a+out*output)*rate/1e6);
-          const read=n*((1-v)*a+v*b)*rate/1e6,write=out*output*rate/1e6;
+          const read=(misses*a+hits*b)*rate/1e6,write=out*output*rate/1e6;
           if(!Number.isFinite(read+write))return '单价待核对';
-          return detail?'输入 '+money(read)+' · 输出 '+money(write)+' · 全未命中 '+money(n*a*rate/1e6+write)+' · 每百万普通/缓存/输出 '+[a,b,out].join('/') : money(read+write);
+          if(extra)contributions.push(money(extra*a*rate/1e6));
+          return detail?(en?'Input ':'输入 ')+money(read)+(en?' · Output ':' · 输出 ')+money(write)+(en?' · All misses ':' · 全未命中 ')+money(billed*a*rate/1e6+write)+(en?' · Regular/cached/output per million ':' · 每百万普通/缓存/输出 ')+[a,b,out].join('/') : money(read+write);
         };
         const result=!t?'长档待核对':rate==null||String(rate).trim()===''||!Number.isFinite(+rate)||+rate<0?'待填倍率':calc(t.a,t.b,t.out)+(t.peak!=null?' – '+calc(t.peak,t.hit,t.peakOut):'');
         const name=custom?label:language==='en'?`${n/1000}K in + 2K out ${label==='长档'?'· Long tier':label?'· Short tier':''}`:n/1000+'K 输入 + 2K 输出 '+label;
         const shown=partial&&typeof result==='string'&&result.startsWith(p.currency)?'≈ '+result:result;
-        if(custom)return h('b',null,annotation&&annotation+' · ',shown);
+        const included=contributions.length?h('small',null,en?'Extra input included: ':'其中注入 ',contributions.join(' – ')):null;
+        if(custom)return h('span',null,h('small',null,extra?(en?`+${fmt(extra)} extra · ${fmt(billed)} billed · `:`注入 +${fmt(extra)} · 计费 ${fmt(billed)} · `):'',label?(en?(long?'Long tier':'Short tier'):label)+' · ':''),h('b',null,annotation&&annotation+' · ',shown),included&&h('div',null,included));
         const rule=p.boundary?`输入超过 ${p.boundary/1000}K 才进入长档，整次请求按长档价计算。${label==='长档'?'这里取超过门槛的第一个整 K，方便估算刚进入长档时的费用。':'100K 在短档内。'}`:'100K 是统一比较用量。未列长档不代表一定没有分档。';
         const rates=t&&[t.a,t.b,t.out].every(Number.isFinite)?`每百万普通输入 ${p.currency}${t.a}、缓存输入 ${p.currency}${t.b}、输出 ${p.currency}${t.out}。`:'单价不完整时不套用其他档位。';
         const tip=v==null?(en?'All hits to all misses, including output. No measured rate.':'按输入全命中到全未命中计算，含输出费用。没有实测命中率。'):language==='en'?`${p.boundary?'Above '+p.boundary/1000+'K input tokens, the entire call uses the long tier. ':''}${t?'Regular / cached / output per million: '+p.currency+[t.a,t.b,t.out].join(' / ')+'. ':''}Uses ${pct(v)} cache hits, 2K output and group multiplier. Excludes cache write fees.`:rule+rates+`按最新开发命中率（${pct(v)}）拆分输入，加 2K 计费输出，再乘分组倍率。仅模拟，不含另计的缓存写入费。`;
-        return h('div',detail?null:explain(name+' '+shown,tip),h('small',null,name,annotation&&' · '+annotation),h(detail?'span':'b',null,shown));
+        const breakdown=extra?(en?
+          `Input ${fmt(n)} + ${fmt(extra)} uncached extra = ${fmt(billed)} billed. Hits ${fmt(Math.round(hits))}, misses ${fmt(billed-Math.round(hits))}. Adjusted ${pct(v)}; billed hit rate ${pct(hits/billed)}. Output ${fmt(output)} · ×${rate}. `:
+          `正常输入 ${fmt(n)} + 注入 ${fmt(extra)}（全未命中）= 计费输入 ${fmt(billed)}。缓存命中 ${fmt(Math.round(hits))}，普通输入 ${fmt(billed-Math.round(hits))}。去注入命中率 ${pct(v)}，预计计费命中率 ${pct(hits/billed)}。输出 ${fmt(output)} · ×${rate}。`):'';
+        const help=extra?breakdown+(en?`${t?'Regular / cached / output per million: '+p.currency+[t.a,t.b,t.out].join(' / ')+'. ':''}Excludes cache write fees.`:rates+'不含另计的缓存写入费。'):tip;
+        return h('div',detail?null:explain(name+' '+shown,help),h('small',null,name,annotation&&' · '+annotation),h(detail?'span':'b',null,shown),included);
       };
-      if(custom)return scenario(custom.input,p.boundary&&custom.input>p.boundary?p.long:p,'');
-      return h('div',{className:'cp-scenarios'},scenario(100000,p,p.boundary?'短档':''),p.boundary&&scenario((Math.floor(p.boundary/1000)+1)*1000,p.long,'长档'));
+      if(custom)return scenario(custom.input);
+      return h('div',{className:'cp-scenarios'},scenario(100000),p.boundary&&scenario((Math.floor(p.boundary/1000)+1)*1000));
     }
-    function report(batch) {
+    function report(batch,adjustFees=false) {
       const modern=batch.standard===standard||batch.standard===prior, labels=names(batch);
       const groups = new Map();
       for(const r of batch.results){
@@ -929,7 +945,7 @@ window.__ModuleLoader__.load({
               ratio!=null && h('progress',{value:ratio,max:1,'aria-label':'缓存占比'}),
               h('small',null,diagnostic(r.error) || `${fmt(r.cachedTokens)} / ${fmt(input(r))} · ${fmt(r.elapsedMs)} ms`));
           })),
-          batch.rates?.[rows[0].model]&&h('details',null,h('summary',null,'测试时估价 · ×'+(batch.rate??'待填')),costs(priceFor(rows[0].model,batch.rates[rows[0].model]),batch.rate,batch.standard===standard?trendPoint({at:batch.at,dev:rows}):{value:s.chat.value,n:3},true)),
+          batch.rates?.[rows[0].model]&&h('details',null,h('summary',null,'测试时估价 · ×'+(batch.rate??'待填')),costs(priceFor(rows[0].model,batch.rates[rows[0].model]),batch.rate,batch.standard===standard?feePoint(displayRun({at:batch.at,rows,dev:rows.filter(r=>r.round>=2&&r.round<=4)},adjustFees)):{value:s.chat.value,n:3},true)),
           h('details',null,h('summary',null,'查看各轮 usage'),h('pre',null,rows.map(r=>`${language==='en'?String(r.caseName).replace(/[^/]+$/,s=>' '+uiText(s.trim())):r.caseName}\n${diagnostic(r.error) || JSON.stringify(r.usage,null,2) || uiText('未报告')}`).join('\n\n'))));
       });
     }
@@ -1728,11 +1744,12 @@ window.__ModuleLoader__.load({
       const simulation=tool==='cost'&&h('section',{className:'cp-preview'},
         h('strong',null,say('仅估算单次请求，不是整段会话。长上下文的实际命中率可能不同。','One request, not the entire session. Hit rates may differ with longer contexts.')),
         h('div',{className:'cp-row'},[say('输入 Token','Input tokens'),say('输出 Token','Output tokens')].map((name,i)=>h('label',{key:i},name,' ',h('input',{type:'number',min:i?0:1,step:1,style:{width:114},'aria-label':name,value:amounts[i],onChange:e=>setAmounts(amounts.map((n,k)=>i===k?e.target.value:n))})))),
-        h('small',null,say('单次本地估算 · 按本次命中率及分组倍率计算，超过已知门槛整次按长档计价。不含额外缓存写入费，不校验模型上下文上限。','Local estimate using latest hit rate and group multiplier. Above known thresholds the long tier applies to the entire call. Excludes cache write fees; context limits not checked.')),
+        h('small',null,say('填写未含注入的输入量。可用时按去注入命中率估算，每次另计固定的未命中输入。计费输入超过门槛整次按长档计价，不含缓存写入费。','Enter input before extra tokens. When available, estimates use the adjusted rate plus a fixed uncached amount per request. Total billed input determines the tier for the entire call. Cache write fees excluded.')),
         button(say('恢复模拟默认值','Reset estimate'),()=>setAmounts(['100000','2000'])),
         !validAmounts?h('p',{className:'cp-error'},say('输入须为正整数，输出可为零。','Use whole tokens: input > 0, output ≥ 0.')):h('div',{className:'cp-estimates'},ranked.map(x=>{
           const p=priceFor(x.model,catalog(x.model)),rate=byGroup.get(x.b.groupKey).group.rate;
-          return h('div',{key:x.id,className:'cp-row cp-between'},h('span',null,x.b.name,' · ',x.model,h('small',null,' ×',rate??'—',p?.boundary&&+amounts[0]>p.boundary?say(' · 长档',' · Long tier'):'')),costs(p,rate,trendPoint(x.trend[0]),false,{input:+amounts[0],output:+amounts[1]}));
+          const run=displayRun(x.trend[0],byGroup.get(x.b.groupKey).group.deductInjection!==false);
+          return h('div',{key:x.id,className:'cp-row cp-between'},h('span',null,x.b.name,' · ',x.model,h('small',null,' ×',rate??'—')),costs(p,rate,feePoint(run),false,{input:+amounts[0],output:+amounts[1]}));
         })));
       const rowName=x=>view==='model'?x.b.name:view==='flat'?x.b.name+' · '+x.model:x.model;
       const hitInk=v=>v==null?'#a6b4c8':v>=.9?'#60e6ac':v>=.8?'#82bbff':v>=.6?'#ffbd70':'#ff858e';
@@ -1792,11 +1809,12 @@ window.__ModuleLoader__.load({
         const adjusted=shown.adjusted,point=adjusted?trendPoint(shown):latest;
         const desc=adjusted?[say('去注入估算 ','Adjusted ')+point.score+say(' · 原始 ',' · Raw ')+latest.score,
           say('估算 / 原始输入（有效追加轮）','Estimated / raw input (usable follow-ups) ')+fmt(shown.dev.filter(valid).reduce((n,r)=>n+input(r),0))+' / '+fmt(x.trend[0].dev.filter(valid).reduce((n,r)=>n+input(r),0)),
-          say('额外输入中位数 ','Median excess ')+signed(shown.check.delta)+' Token',
-          say('按额外输入全部未命中估算。推荐采用估算值，普通排名和费用仍按原始命中率计算。','Assumes all extra input is uncached. Recommendations use adjusted rates. Rankings and costs use raw rates.')].join('\n'):hints['最新开发']+' '+latest.detail;
+          say('预计上游注入（中位数）','Estimated extra input (median) ')+signed(shown.check.delta)+say(' Token',' tokens'),
+          say('按第 2–4 轮有效输入加权，假设额外输入全部未命中。','Weighted by usable input in rounds 2–4. All extra input is assumed uncached.'),
+          say('推荐和费用采用去注入命中率，费用另计每次固定的未命中注入量。普通排名仍用原始值。','Recommendations and costs use adjusted rates. Costs include fixed uncached extra input per request. Rankings use raw rates.')].join('\n'):hints['最新开发']+' '+latest.detail;
         const status=(p?.manual?say('本机录入','Manual'):p?.at&&x.b.verified?.includes(x.model)?say('官网核对','Verified'):say('本地参考','Reference'))+' '+(p?.at?new Date(p.at).toLocaleString(language==='en'?'en-US':'zh-CN'):p?.manual?'':'2026-12-20');
         const source=p?`${status} · ${say('每百万输入','Input per million')} ${p.currency}${p.a} / ${say('缓存','cached')} ${p.currency}${p.b}${p.peak?say(' · 高峰 ',' · Peak ')+p.peak+' / '+p.hit:''} · ${say('倍率','Multiplier')} ${rate??uiText('待填')}`:'未找到可核对的单价';
-        const tariff=priceFor(x.model,p);
+        const tariff=priceFor(x.model,p),estimate=feePoint(shown);
         const expected=x.trend.length*3;
         const dev=x.trend.flatMap(t=>t.dev),known=dev.filter(valid),dropped=known.filter(r=>r.cachedTokens===0).length;
         const guesses=known.filter(r=>r.inferred).length,sharedZeros=known.filter(r=>r.groupInferred).length;
@@ -1846,7 +1864,7 @@ window.__ModuleLoader__.load({
           h('div',{className:'cp-track'},h('small',null,en?'Last ':'近期 ',x.trend.length,en?' runs · oldest → latest':' 次 · 旧 → 最新',trend.some(t=>t.adjusted)&&say(' · * 去注入估算',' · * adjusted')),trendStrip(trend),
             h('small',null,en?'Lowest follow-up ':'追加最低 ',low==null?'—':pct(low),en?' · Coverage ':' · 有效覆盖 ',pct(coverage),en?' · Range ':' · 波动 ',spread==null?'—':(spread*100).toFixed(1)+(en?' pp':' 个百分点')),
             dropped>0&&h('small',null,language==='en'?`Zero hits: ${dropped-guesses} reported · ${sharedZeros} group* · ${guesses-sharedZeros} billing*`:`追加零命中次数：接口明确报零 ${dropped-guesses} 轮 · 分组推定 ${sharedZeros} 轮* · 账单推定 ${guesses-sharedZeros} 轮*`)),
-          h('div',{className:'cp-money'},h('small',explain(en?'Estimated cost':'预计单次费用',en?'Based on the raw hit rate. Extra cache write fees excluded.':'按原始命中率外推，不含另收的缓存写入费。'),en?'Estimated cost':'预计单次费用',adjusted&&say(' · 按原始值',' · raw rate'),' · ×',rate??'待填',' · ',p?.at&&((!p.out&&tariff?.out)||(tariff?.long&&!p.long))?'含本地参考价':priceLabel),costs(tariff,rate,latest)),
+          h('div',{className:'cp-money'},h('small',explain(en?'Estimated cost':'预计单次费用',adjusted?say('按去注入命中率估算，注入部分全按未命中计费，已含在总价内。','Uses the adjusted hit rate. Extra input is billed as uncached and included in the total.'):say('按原始命中率外推，不含另收的缓存写入费。','Based on the raw hit rate. Extra cache write fees excluded.')),en?'Estimated cost':'预计单次费用',adjusted&&say(' · 含上游注入',' · Includes extra input'),' · ×',rate??'待填',' · ',p?.at&&((!p.out&&tariff?.out)||(tariff?.long&&!p.long))?'含本地参考价':priceLabel),costs(tariff,rate,estimate)),
           quickActions(item),
           h('div',{className:'cp-verdict'},dot(stop?'#ff717c':abnormal.length?'#ffcf7a':color(v),message),adjusted&&say('原始数据 · ','Raw · '),abnormal.length&&!reason?abnormal.map(r=>say(`第 ${r.round} 轮`,`Round ${r.round}: `)+usageIssue(r)).join(' · ')+say('，已排除，未自动补测。',' · Excluded without retry.'):message),
 
@@ -1873,7 +1891,7 @@ window.__ModuleLoader__.load({
             cell('追加零命中次数',known.length?dropped+'/'+known.length:'—',!known.length?null:dropped?0:coverage===1?1:null,'近五次中已知的追加请求'),
             cell('请求成功',ok+'/'+x.b.results.length,ok/x.b.results.length,'成功 / 已发请求'))),
             h('details',{className:'cp-breakdown'},h('summary',null,say('计价明细与单价设置','Pricing & rates')),
-            costs(tariff,rate,latest,true),
+            costs(tariff,rate,estimate,true),
 
             h('small',null,source,' ',h('a',{href:p?.url||priceSearch(x.model),target:'_blank',rel:'noreferrer',style:{color:'#96c6ff'}},p?'官方价目表':'搜索官方价格')),
             (!p||p.manual)&&h('details',{className:'cp-edit'},h('summary',null,'录入查到的官方价格 · 每百万 token'),
@@ -1986,7 +2004,7 @@ window.__ModuleLoader__.load({
         h('small',null,'本地模拟 · 输入与输出同倍率。旧节奏与其他配置记录请在历史中查看。'));
       function archive(title,batches){return batches.length>0 && h('details',{className:'cp-card'},h('summary',null,`${title} · ${batches.length} 批`),batches.map(b=>h('div',{className:'cp-group',key:b.at},
         h('div',{className:'cp-row cp-between'},h('strong',null,protocolName(b),' · ',`${new Date(b.at).toLocaleString(language==='en'?'en-US':'zh-CN')} · ${b.name||'历史测试'} · 推理 ${effortName(b.effort)} · ${typeof b.pace==='number'?b.pace+' 秒':'旧节奏'}`,b.schedule==='interleaved-v1'&&b.five?(language==='en'?' · Interleaved':' · 交错'):''),button('删除整批',()=>removeHistory(b),'cp-error',busy)),
-        h('details',null,h('summary',null,`查看详情 · ${b.results.length} 次请求`),usageLine(b),report(b)))));}
+        h('details',null,h('summary',null,`查看详情 · ${b.results.length} 次请求`),usageLine(b),report(b,byGroup.get(b.groupKey)?.group.deductInjection!==false)))));}
       function usageLine(b){
         const values=b.results.filter(validInput).map(input),invalid=b.results.filter(usageIssue).length;
         const stopped=b.state==='stopped'||b.stops?.some(s=>b.results.some(r=>r.id===s.id));
@@ -2033,8 +2051,6 @@ window.__ModuleLoader__.load({
           .cp-page .cp-zoom-dialog{width:min(90vw,1200px);padding:12px;background:#101a2a;color:white;border:1px solid #55708f;border-radius:14px}
           .cp-page .cp-zoom-dialog::backdrop{background:#030b18cf}.cp-page .cp-svg-preview .cp-zoom-dialog :is(iframe,img){width:100%!important;height:76vh!important;box-sizing:border-box;margin-top:10px}
           .cp-page .cp-reference-edit{margin-top:12px}.cp-page .cp-svg-controls label{min-width:0;flex-wrap:wrap}.cp-page .cp-svg-controls input{max-width:100%;min-width:0}
-          .cp-page .cp-trend [data-help]:not([data-closed=yes]):is(:hover,:focus)::after{white-space:pre-line;top:auto;bottom:100%}
-          .cp-page .cp-trend:has([data-help]:hover) [data-help]:focus:not(:hover)::after{display:none}
           .cp-page .cp-secondary{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-top:1px solid #38506e;padding-top:12px}
           @container(max-width:430px){.cp-page .cp-secondary>span{display:flex;flex-wrap:wrap;align-items:center;font-size:15px}.cp-page .cp-secondary small{width:100%;order:-1;margin:0 0 4px}}
           .cp-page .cp-wrap .cp-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 8px;padding:12px 8px;margin:8px 0;background:#101b2c;border-radius:10px;font-size:16px;font-weight:600;line-height:1.35;font-variant-numeric:tabular-nums}
@@ -2102,9 +2118,7 @@ window.__ModuleLoader__.load({
           .cp-page .cp-nine [data-help]>i{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:5px;vertical-align:middle}
           .cp-page .cp-nine [data-help]:first-child>i{width:18px;height:18px}
           .cp-page [data-help]:is(:hover,:focus){background:#ffffff0b}
-          .cp-page [data-help]:not([data-closed=yes]):is(:hover,:focus)::after{content:attr(data-help);position:absolute;left:0;right:0;top:100%;z-index:6;pointer-events:none;box-sizing:border-box;padding:12px 14px;color:#edf5ff;background:#1b2c40;border:1px solid #6688ac;border-radius:10px;box-shadow:0 6px 18px #0008;font:500 15px/1.6 system-ui;overflow-wrap:anywhere}
-          .cp-page .cp-scenarios [data-help]:not([data-closed=yes]):is(:hover,:focus)::after{top:auto;bottom:100%}
-          .cp-page :is(.cp-nine,.cp-scenarios):has([data-help]:hover) [data-help]:focus:not(:hover)::after{display:none}
+          .cp-page .cp-action-tip{white-space:pre-line}
           .cp-page .cp-scenarios{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:10px;width:100%}.cp-page .cp-scenarios small{display:block}.cp-page .cp-wrap .cp-money b{font-size:22px}.cp-page .cp-wrap .cp-money{gap:6px}
           .cp-page .cp-money{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;border-top:1px solid #ffffff1c;margin:8px 0;padding:10px 0;color:#dce8f8}.cp-page .cp-money small{width:100%;color:#aebed2}.cp-page .cp-money span{font-size:14px}.cp-page .cp-money b{font-size:18px;color:#fff}
           .cp-page .cp-pace{margin:8px 0 12px;padding:8px 10px;background:#121b28;border:1px solid #2d3949;border-radius:10px}.cp-page .cp-pace button[aria-pressed=true]{background:#31537e!important;color:#fff!important;border-color:#6c9ed4}
@@ -2225,6 +2239,7 @@ window.__ModuleLoader__.load({
           .cp-page .cp-tree-scroll{max-height:42vh;overflow:auto}.cp-page .cp-batch-footer{padding-top:12px;border-top:1px solid #394a60;margin-top:10px}.cp-page .cp-usage-hint{display:block;color:#a5c8fa}
           .cp-page .cp-batch-tree>.cp-row{margin-bottom:8px}.cp-page .cp-batch-tree .cp-batch-group>summary{display:flex}
           @container(max-width:520px){.cp-page .cp-wrap :is(.cp-pagenav,.cp-segments,.cp-test-modes) button{font-size:13px;padding:7px 6px}.cp-page .cp-pagenav{gap:3px}.cp-page .cp-segments{width:100%}.cp-page .cp-viewbar small{display:none}}
+          @container(max-width:540px){.cp-page .cp-wrap .cp-main-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:4px 0}.cp-page .cp-main-heading h2{font-size:20px;letter-spacing:0;text-wrap:balance}.cp-page .cp-main-heading .cp-language-toggle{font-size:13px;padding:6px 9px}}
           @container(max-width:330px){.cp-page .cp-pagenav{position:static}.cp-page .cp-viewbar{top:0}}
         `),
         h('details',{className:'cp-card cp-settings',open:config,onToggle:e=>setConfig(e.currentTarget.open)},h('summary',null,say('线路配置','Route settings')),
@@ -2238,7 +2253,7 @@ window.__ModuleLoader__.load({
         h('small',null,'倍率按小数填写，如 0.04 表示官方价的 4%。'))),
         h('div',{className:'cp-row cp-between'},h('small',null,say('历史 ','History '),data.history.length,' / 100 · ',say('配置与记录约 ','Settings & records ≈ '),fmt(storageSize.index),' KiB · ',say('生成图 ','Generated SVGs '),storageSize.count,' · ',fmt(storageSize.svg),' KiB'),button('清空全部历史',()=>removeHistory(),'cp-error',busy||!allRuns(data).length)),
         h('small',null,say('保留 100 批测试记录，另保留各配置最近尝试和成功图。清空历史不删除参考图。','Keeps 100 test runs, plus the latest attempt and successful image per configuration. Clearing history keeps references.')),
-        live && !live.svgOnly && h('div',{className:'cp-card'},h('h3',null,'实时结果 · ',live.name),usageLine(live),report(live)),
+        live && !live.svgOnly && h('div',{className:'cp-card'},h('h3',null,'实时结果 · ',live.name),usageLine(live),report(live,byGroup.get(live.groupKey)?.group.deductInjection!==false)),
         archive('开发对话历史',recent),archive('旧版记录 · 不参与对比',old)));
     }
     return {inject:['slots'],apply(ctx){

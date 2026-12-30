@@ -103,9 +103,10 @@ export function apply(ctx) {
   try {
     const resMode=job.protocol==='responses';
     const effort=job.reasoning_effort==='none'?undefined:(job.reasoning_effort??'medium');
-    const outputLimit=job.svgMode?16384:128;
-    const params=resMode?{input:job.messages,store:false,reasoning:effort?{effort}:undefined,max_output_tokens:outputLimit}
-      :{messages:job.messages,reasoning_effort:effort,max_tokens:outputLimit};
+    const params=resMode?{input:job.messages,store:false,reasoning:effort?{effort}:undefined}
+      :{messages:job.messages,reasoning_effort:effort};
+    // Only cache probes need a short answer. Leave SVG output to the provider.
+    if(!job.svgMode)params[resMode?'max_output_tokens':'max_tokens']=128;
     const response = await fetch(endpointFor(job.baseUrl,job.protocol), {
       method: 'POST', redirect: 'error',
       signal: AbortSignal.any([lifetime.signal, cancelSignal, deadline]),
